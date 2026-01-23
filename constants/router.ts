@@ -8,4 +8,11 @@ const APP_ROUTER_PATH = {
   profile: "ProfileScreen",
   tabs:'TabsScreen'
 } as const;
+
+export const ROUTE_TITLES: Record<string, string> = {
+  [APP_ROUTER_PATH.home]: "Home",
+  [APP_ROUTER_PATH.topicList]: "Topic",
+  [APP_ROUTER_PATH.profile]: "Profile",
+};
+
 export {APP_ROUTER_PATH,AUTH_ROUTER_PATH}

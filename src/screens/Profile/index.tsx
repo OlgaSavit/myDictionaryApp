@@ -11,7 +11,6 @@ const ProfileScreen=()=>{
   const navigation = useNavigation<Navigation>();
   const routes = useNavigationState((state) => state.routeNames);
   console.log("ProfileScreen", routes);
-  console.log("N", navigation);
   useLayoutEffect(() => {
     navigation.setOptions({
       headerLeft: () => (
