@@ -1,23 +1,25 @@
-import { View,Text } from "react-native";
-import { Appbar } from "react-native-paper";
-import { useTheme } from "hooks/useTheme";
+import { Appbar, useTheme } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 
 
+
 const HeaderPanel=({...props})=>{
-  const {paperTheme} = useTheme();
   const navigation = useNavigation();
   const canGoBack = navigation.canGoBack();
+  const theme = useTheme();
   const _goBack = () =>{
     navigation.goBack();
   }
   return (
     <Appbar.Header
-      style={{ backgroundColor: paperTheme.colors.primaryContainer,paddingHorizontal:12 }}
+      style={{
+        backgroundColor: theme.colors.onSecondary,
+        paddingHorizontal: 12,
+      }}
     >
       {canGoBack && (
         <Appbar.BackAction
-          iconColor={paperTheme.colors.onBackground}
+          iconColor={theme.colors.onBackground}
           size={15}
           onPress={_goBack}
         />
