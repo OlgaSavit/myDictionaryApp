@@ -1,20 +1,23 @@
-import { Text, View } from "react-native";
-import {  TextInput } from "react-native-paper";
-import { useState } from "react";
-import ScreenLayout from "@/shared/ui/ScreenLayout";
+import { Button } from "react-native-paper";
+import FormScreenLayout from "@/components/ui/layout/FormScreenLayout";
+import LoginForm from "@/features/auth/login/components/LoginForm";
+import { FormProvider } from "react-hook-form";
+import { useLogin } from "@/features/auth/login/hooks/useLogin";
 
 function LoginScreen() {
-  const [text,setText]=useState("");
+const { methods, submit } = useLogin();
   return (
-    <ScreenLayout>
-      <Text>Auth Screen 📘</Text>
-      <TextInput
-        label="Email"
-        value={text}
-        onChangeText={(text) => setText(text)}
-      />
-
-    </ScreenLayout>
+    <FormProvider {...methods}>
+      <FormScreenLayout
+        footer={
+          <Button mode="outlined" onPress={submit}>
+            Submit
+          </Button>
+        }
+      >
+        <LoginForm />
+      </FormScreenLayout>
+    </FormProvider>
   );
 
 }

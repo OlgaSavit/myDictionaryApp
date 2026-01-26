@@ -1,7 +1,7 @@
 
 import { useColorScheme } from "react-native";
 import { useUIStore } from "@/store/ui/store";
-import { darkTheme, lightTheme } from "@/shared/theme/index";
+import { darkTheme, lightTheme } from "@/theme/index";
 
 export const useThemeMode = () => {
   const system = useColorScheme();

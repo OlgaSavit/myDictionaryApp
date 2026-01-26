@@ -9,7 +9,7 @@ const Stack = createNativeStackNavigator();
 
 
 export default function RootNavigator( ) {
-  const isAuth = true;
+  const isAuth = false;
   return (
     <NavigationContainer>
       {isAuth ? <AppNavigator  /> : <AuthNavigator />}

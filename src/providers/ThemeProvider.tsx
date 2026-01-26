@@ -1,7 +1,7 @@
 
 import { PropsWithChildren } from "react";
 import { PaperProvider } from "react-native-paper";
-import { useThemeMode } from "@/shared/theme/useThemeMode";
+import { useThemeMode } from "@/theme/useThemeMode";
 
 
 

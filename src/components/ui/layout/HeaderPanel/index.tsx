@@ -13,7 +13,7 @@ const HeaderPanel=({...props})=>{
   return (
     <Appbar.Header
       style={{
-        backgroundColor: theme.colors.onSecondary,
+        backgroundColor: theme.colors.secondaryContainer,
         paddingHorizontal: 12,
       }}
     >

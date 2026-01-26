@@ -1,10 +1,10 @@
 import { View, Text } from "react-native";
-import ScreenLayout from "@/shared/ui/ScreenLayout";
+import ScreenLayout from "@/components/ui/layout/ScreenLayout";
 import { Button, Switch } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
-import { APP_ROUTER_PATH } from "../../../constants/router";
+import { APP_ROUTER_PATH } from "@/constants/router";
 import { Navigation } from "@/types/navigation";
-import { useTheme } from "../../../hooks/useTheme";
+import { useTheme } from "@/hooks/useTheme";
 import { useUIStore } from "@/store/ui/store";
 
 const HomeScreen=()=>{

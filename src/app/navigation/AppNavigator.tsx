@@ -1,12 +1,14 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import ProfileScreen from "@/screens/Profile";
-import TabsNavigator from "@/shared/ui/BottomTabs";
+import TabsNavigator from "@/components/ui/BottomTabs";
 import {  getHeaderTitle } from "@react-navigation/elements";
-import HeaderPanel from "@/shared/ui/HeaderPanel";
+
 import {  TouchableOpacity } from "react-native";
 import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
 import {  Avatar } from "react-native-paper";
-import { APP_ROUTER_PATH, ROUTE_TITLES } from "constants/router";
+
+import HeaderPanel from "@/components/ui/layout/HeaderPanel";
+import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 
 const Stack = createNativeStackNavigator();
 
