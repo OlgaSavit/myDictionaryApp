@@ -5,12 +5,12 @@ import { FormProvider } from "react-hook-form";
 import { useLogin } from "@/features/auth/login/hooks/useLogin";
 
 function LoginScreen() {
-const { methods, submit } = useLogin();
+const { methods, submit, isLoading } = useLogin();
   return (
     <FormProvider {...methods}>
       <FormScreenLayout
         footer={
-          <Button mode="outlined" onPress={submit}>
+          <Button mode="outlined" onPress={submit} loading={isLoading} disabled={isLoading}>
             Submit
           </Button>
         }

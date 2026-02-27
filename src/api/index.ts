@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { BASE_URL } from "@/config/env";
+import { useAuthStore } from "@/store/auth/store";
 
 const http = axios.create({
   baseURL: `${BASE_URL}/api/v1`,
@@ -10,10 +11,11 @@ const http = axios.create({
 });
 http.interceptors.request.use(
   async (config) => {
+    const token = useAuthStore.getState().token;
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
     console.log(config);
-    // тут можна додати токен
-    // const token = await getToken()
-    // if (token) config.headers.Authorization = `Bearer ${token}`
     return config;
   },
   (error) => Promise.reject(error)

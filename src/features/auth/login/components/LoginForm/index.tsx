@@ -1,10 +1,20 @@
 import {  View } from "react-native";
 import { styles } from "./styles";
 import FormTextInput from "@/components/ui/form/FormTextInput";
+import { HelperText } from "react-native-paper";
+import { useFormContext } from "react-hook-form";
 
 
 
 const LoginForm = () => {
+  const {
+    formState: { errors },
+  } = useFormContext();
+  const serverMessage =
+    typeof errors.root?.server?.message === "string"
+      ? errors.root.server.message
+      : undefined;
+
   return (
     <View style={styles.wrapperGroup}>
       <FormTextInput
@@ -18,9 +28,13 @@ const LoginForm = () => {
         label="Password"
         secureTextEntry
       />
+      {!!serverMessage && (
+        <HelperText type="error" visible>
+          {serverMessage}
+        </HelperText>
+      )}
     </View>
   );
 }
 export default LoginForm
-
 

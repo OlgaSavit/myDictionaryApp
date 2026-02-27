@@ -26,6 +26,7 @@ const FormTextInput=({name,label,rules,...props}:Props)=>{
           <TextInput
             label={label}
             value={value}
+            mode={props.mode ?? "outlined"}
             onChangeText={onChange}
             onBlur={onBlur}
             error={!!error}
