@@ -55,7 +55,7 @@ function RegistrationScreen() {
         <RegistrationForm />
         <View style={{flex:1}}>
         <Snackbar
-          visible={true}
+          visible={successVisible}
           onDismiss={() => setSuccessVisible(false)}
           duration={1500}
           style={{ backgroundColor: colors.success }}
