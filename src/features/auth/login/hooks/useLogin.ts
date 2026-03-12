@@ -35,7 +35,6 @@ export const useLogin = () => {
       if (token) {
         setToken(token);
       }
-      console.log("response", response);
     }catch (e) {
       const responseData = (e as any)?.response?.data;
       const fields: (keyof LoginFormType)[] = ["email", "password"];

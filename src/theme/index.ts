@@ -4,6 +4,8 @@ export const lightTheme = {
   ...MD3LightTheme,
   colors: {
     ...MD3LightTheme.colors,
+    success: "#2E7D32",
+    onSuccess: "#E8F5E9",
   },
 };
 
@@ -22,6 +24,8 @@ export const darkTheme = {
     onSecondaryContainer: "#D3E4FF",
     tertiary: "#D7BDEB",
     onTertiary: "#3B284D",
+    success: "#2E7D32",
+    onSuccess: "#E8F5E9",
     background: "#111418",
     onBackground: "#E5E9EF",
     surface: "#171B21",
