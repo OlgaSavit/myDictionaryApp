@@ -1,11 +1,10 @@
-import { Button, Snackbar, Text, useTheme } from "react-native-paper";
+import { Button, Portal, Snackbar, Text, useTheme } from "react-native-paper";
 import FormScreenLayout from "@/components/ui/layout/FormScreenLayout";
 import RegistrationForm from "@/features/auth/registration/components/RegistrationForm";
 import { FormProvider } from "react-hook-form";
 import { useRegistration } from "@/features/auth/registration/hooks/useRegistration";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect, useRef, useState } from "react";
-import { View } from "react-native";
 
 function RegistrationScreen() {
   const navigation = useNavigation();
@@ -53,18 +52,24 @@ function RegistrationScreen() {
         }
       >
         <RegistrationForm />
-        <View style={{flex:1}}>
-        <Snackbar
-          visible={successVisible}
-          onDismiss={() => setSuccessVisible(false)}
-          duration={1500}
-          style={{ backgroundColor: colors.success }}
-        >
-          <Text style={{ color: colors.onSuccess }}>
-            Registration successful. Redirecting to login…
-          </Text>
-        </Snackbar>
-        </View>
+        <Portal>
+          <Snackbar
+            visible={successVisible}
+            onDismiss={() => setSuccessVisible(false)}
+            duration={1500}
+            style={{
+              backgroundColor: colors.success,
+              position: "absolute",
+              left: 16,
+              right: 16,
+              bottom: 24,
+            }}
+          >
+            <Text style={{ color: colors.onSuccess }}>
+              Registration successful. Redirecting to login…
+            </Text>
+          </Snackbar>
+        </Portal>
       </FormScreenLayout>
     </FormProvider>
   );
