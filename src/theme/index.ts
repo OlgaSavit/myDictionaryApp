@@ -1,9 +1,19 @@
 import { MD3DarkTheme, MD3LightTheme } from "react-native-paper";
 
+export const defaultColors = {
+  blue: "#007bff",
+  lightBlue: "#90caf9",
+  gray: "#6c757d",
+  green: "#28a745",
+  yellow: "#ffc107",
+  red: "#dc3545",
+};
+
 export const lightTheme = {
   ...MD3LightTheme,
   colors: {
     ...MD3LightTheme.colors,
+    ...defaultColors,
     success: "#2E7D32",
     onSuccess: "#E8F5E9",
   },
@@ -14,6 +24,7 @@ export const darkTheme = {
   roundness: 3,
   colors: {
     ...MD3DarkTheme.colors,
+    ...defaultColors,
     primary: "#9CCAFF",
     onPrimary: "#003258",
     primaryContainer: "#0F4A77",
