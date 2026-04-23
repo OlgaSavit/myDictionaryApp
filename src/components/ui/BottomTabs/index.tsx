@@ -1,16 +1,31 @@
 import HomeScreen from "@/screens/home/HomeScreen";
-import { Icon, MD3Colors, useTheme } from "react-native-paper";
+import { Icon, useTheme } from "react-native-paper";
 import { createMaterialBottomTabNavigator } from "react-native-paper/react-navigation";
-import TopicScreen from "@/screens/topic/HomeScreen";
+import TopicScreen from "@/screens/topic/TopicScreen";
 import { APP_ROUTER_PATH } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
+import { getTabsScreenOptions } from "@/app/navigation/getTabsScreenOptions";
+import { NavigationProp, ParamListBase } from "@react-navigation/native";
 
 const Tab = createMaterialBottomTabNavigator();
 export default function TabsNavigator() {
   const theme=useTheme();
   return (
     <Tab.Navigator
-
+      screenListeners={({
+        route,
+        navigation,
+      }: {
+        route: { name: string };
+        navigation: NavigationProp<ParamListBase>;
+      }) => ({
+        focus: () => {
+          const parentNavigation = navigation.getParent() ?? navigation;
+          parentNavigation.setOptions(
+            getTabsScreenOptions(route.name, parentNavigation),
+          );
+        },
+      })}
     >
       <Tab.Screen
         name={APP_ROUTER_PATH.home}

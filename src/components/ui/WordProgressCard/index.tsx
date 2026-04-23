@@ -1,7 +1,7 @@
-import {  Button, Card, Text } from "react-native-paper";
+import {   Card, Text } from "react-native-paper";
 import { View } from "react-native";
 import { PROGRESS_COLORS } from "@/constants/colors";
-import { PROGRESS_STATUS, WORD_STATUS } from "@/constants/status";
+import { PROGRESS_STATUS } from "@/constants/status";
 type IProps = {
   username: string;
   wordsDone?: number;

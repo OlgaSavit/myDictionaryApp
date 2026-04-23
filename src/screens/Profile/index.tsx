@@ -1,29 +1,25 @@
 import { Avatar, Button, Card, Text } from "react-native-paper";
 import ScreenLayout from "@/components/ui/layout/ScreenLayout";
-import { useNavigation, useNavigationState } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
 import { Navigation } from "@/types/navigation";
 import { APP_ROUTER_PATH } from "@/constants/router";
-import { useLayoutEffect } from "react";
+import useAppHeaderOptions from "@/hooks/useAppHeaderOptions";
 
 
 
 const ProfileScreen=()=>{
   const navigation = useNavigation<Navigation>();
-  const routes = useNavigationState((state) => state.routeNames);
-  console.log("ProfileScreen", routes);
-  useLayoutEffect(() => {
-    navigation.setOptions({
+  useAppHeaderOptions(() => ({
       headerLeft: () => (
         <Text
           onPress={() => {
-            console.log("p");
+            console.log("profile left");
           }}
         >
           99
         </Text>
       ),
-    });
-  },[navigation])
+    }));
 
   return (
     <ScreenLayout>

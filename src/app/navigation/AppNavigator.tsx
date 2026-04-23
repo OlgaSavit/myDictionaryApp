@@ -3,12 +3,11 @@ import ProfileScreen from "@/screens/Profile";
 import TabsNavigator from "@/components/ui/BottomTabs";
 import {  getHeaderTitle } from "@react-navigation/elements";
 
-import {  TouchableOpacity } from "react-native";
 import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
-import {  Avatar } from "react-native-paper";
 
 import HeaderPanel from "@/components/ui/layout/HeaderPanel";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
+import { getTabsScreenOptions } from "@/app/navigation/getTabsScreenOptions";
 
 const Stack = createNativeStackNavigator();
 
@@ -16,10 +15,12 @@ export default function AppNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{
-        header: ({ options, route }) => {
+        header: ({ options, route, back }) => {
           return (
             <HeaderPanel
               {...options}
+              back={back}
+              routeName={route.name}
               title={getHeaderTitle(options, route.name)}
             />
           );
@@ -32,20 +33,7 @@ export default function AppNavigator() {
         options={({ route, navigation }) => {
           const routeName =
             getFocusedRouteNameFromRoute(route) ?? APP_ROUTER_PATH.home;
-          return {
-            title: ROUTE_TITLES[routeName],
-            headerLeft: (props) => {
-              return (
-                <TouchableOpacity
-                  onPress={() => {
-                    navigation.navigate(APP_ROUTER_PATH.profile);
-                  }}
-                >
-                  <Avatar.Icon size={24} icon="account" />
-                </TouchableOpacity>
-              );
-            },
-          };
+          return getTabsScreenOptions(routeName, navigation);
         }}
       />
       <Stack.Screen

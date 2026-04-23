@@ -7,6 +7,7 @@ export const defaultColors = {
   green: "#28a745",
   yellow: "#ffc107",
   red: "#dc3545",
+  violet: "#663399",
 };
 
 export const lightTheme = {

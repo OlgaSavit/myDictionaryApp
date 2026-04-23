@@ -5,7 +5,6 @@ import { HomeLayout } from "@/features/home/HomeLayout";
 
 const HomeScreen=()=>{
   const theme = useTheme();
-  console.log("theme1", theme);
 
   return (
     <ScreenLayout>
