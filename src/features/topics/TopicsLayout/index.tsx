@@ -2,6 +2,7 @@ import { FlatList, ListRenderItem, View } from "react-native";
 import { ActivityIndicator, Card, MD2Colors, Text } from "react-native-paper";
 import { styles } from "./styles";
 import { TopicItem, useTopics } from "@/features/topics/hooks/useTopics";
+import { TopicCard } from "@/features/topics/TopicCard";
 
 type TopicsLayoutProps = {
   onlyMy: boolean;
@@ -38,12 +39,7 @@ export const TopicsLayout = ({ onlyMy, showPinned }: TopicsLayoutProps) => {
   });
 
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
-    <Card style={styles.topicCard}>
-      <Card.Content>
-        <Text variant="titleMedium">{item.title ?? `Topic ${index + 1}`}</Text>
-        <Text variant="bodyMedium">Words: {item.wordsCount ?? 0}</Text>
-      </Card.Content>
-    </Card>
+    <TopicCard topic={item} index={index} />
   );
 
   const renderFooter = () => {

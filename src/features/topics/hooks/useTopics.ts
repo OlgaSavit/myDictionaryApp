@@ -9,6 +9,17 @@ export type TopicItem = {
   fasten?: boolean;
   pinned?: boolean;
   wordsCount?: number;
+  wordsDoneCount?: number;
+  wordKnowTranslateCount?: number;
+  wordsDone?: number;
+  wordsTranslate?: number;
+  done?: number;
+  doneCount?: number;
+  translate?: number;
+  translateCount?: number;
+  translatedCount?: number;
+  allCount?: number;
+  total?: number;
   words?: unknown[];
   [key: string]: unknown;
 };

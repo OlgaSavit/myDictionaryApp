@@ -1,30 +1,26 @@
 import { ReactNode } from "react";
-import { SafeAreaView, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import { useTheme } from "react-native-paper";
 
 type Props = {
   children: ReactNode;
 };
 export default function ScreenLayout({ children }: Props) {
+  const theme = useTheme();
+
   return (
-    <SafeAreaView style={styles.safe}>
-      <View
-        style={{
-          flex: 1,
-        }}
-      >
-        {children}
-      </View>
-    </SafeAreaView>
+    <View
+      style={[
+        styles.container,
+      ]}
+    >
+      {children}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: {
-    flex: 1,
-
-  },
   container: {
     flex: 1,
-    padding: 16,
   },
 });
