@@ -1,17 +1,20 @@
 import { Appbar, useTheme } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
+import { NativeStackHeaderProps } from "@react-navigation/native-stack";
 import { View } from "react-native";
 import { APP_ROUTER_PATH } from "@/constants/router";
 
+type HeaderPanelProps = NativeStackHeaderProps;
 
-
-const HeaderPanel=({...props})=>{
+const HeaderPanel = ({ back, options, route }: HeaderPanelProps) => {
   const navigation = useNavigation();
-  const canGoBack = !!props.back && props.routeName !== APP_ROUTER_PATH.tabs;
+  const canGoBack = !!back && route.name !== APP_ROUTER_PATH.tabs;
   const theme = useTheme();
-  const _goBack = () =>{
+
+  const handleGoBack = () => {
     navigation.goBack();
-  }
+  };
+
   return (
     <Appbar.Header
       style={{
@@ -20,8 +23,8 @@ const HeaderPanel=({...props})=>{
       }}
     >
       <View style={{ minWidth: 80, justifyContent: "center" }}>
-        {props.headerLeft
-          ? props.headerLeft({
+        {options.headerLeft
+          ? options.headerLeft({
               tintColor: theme.colors.onBackground,
               canGoBack,
             })
@@ -29,11 +32,14 @@ const HeaderPanel=({...props})=>{
               <Appbar.BackAction
                 iconColor={theme.colors.onBackground}
                 size={20}
-                onPress={_goBack}
+                onPress={handleGoBack}
               />
             )}
       </View>
-      <Appbar.Content title={props.title} mode={"center-aligned"}  />
+      <Appbar.Content
+        title={typeof options.headerTitle === "string" ? options.headerTitle : options.title ?? route.name}
+        mode={"center-aligned"}
+      />
       <View
         style={{
           minWidth: 80,
@@ -41,12 +47,13 @@ const HeaderPanel=({...props})=>{
           justifyContent: "center",
         }}
       >
-        {props.headerRight?.({
+        {options.headerRight?.({
           tintColor: theme.colors.onBackground,
           canGoBack,
         })}
       </View>
     </Appbar.Header>
   );
-}
+};
+
 export default HeaderPanel;

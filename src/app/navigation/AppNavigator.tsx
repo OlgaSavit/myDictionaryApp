@@ -1,27 +1,23 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import ProfileScreen from "@/screens/Profile";
 import TabsNavigator from "@/components/ui/BottomTabs";
-import {  getHeaderTitle } from "@react-navigation/elements";
-
-import { getFocusedRouteNameFromRoute } from "@react-navigation/native";
-
 import HeaderPanel from "@/components/ui/layout/HeaderPanel";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
-import { getTabsScreenOptions } from "@/app/navigation/getTabsScreenOptions";
+import { RootStackParamList } from "@/types/navigation";
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function AppNavigator() {
   return (
     <Stack.Navigator
       screenOptions={{
-        header: ({ options, route, back }) => {
+        header: ({ options, route, back, navigation }) => {
           return (
             <HeaderPanel
-              {...options}
+              options={options}
+              route={route}
               back={back}
-              routeName={route.name}
-              title={getHeaderTitle(options, route.name)}
+              navigation={navigation}
             />
           );
         },
@@ -30,11 +26,7 @@ export default function AppNavigator() {
       <Stack.Screen
         name={APP_ROUTER_PATH.tabs}
         component={TabsNavigator}
-        options={({ route, navigation }) => {
-          const routeName =
-            getFocusedRouteNameFromRoute(route) ?? APP_ROUTER_PATH.home;
-          return getTabsScreenOptions(routeName, navigation);
-        }}
+        options={{ headerShown: false }}
       />
       <Stack.Screen
         name={APP_ROUTER_PATH.profile}

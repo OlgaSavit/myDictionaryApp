@@ -2,50 +2,130 @@ import HomeScreen from "@/screens/home/HomeScreen";
 import { Icon, useTheme } from "react-native-paper";
 import { createMaterialBottomTabNavigator } from "react-native-paper/react-navigation";
 import TopicScreen from "@/screens/topic/TopicScreen";
-import { APP_ROUTER_PATH } from "@/constants/router";
+import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
-import { getTabsScreenOptions } from "@/app/navigation/getTabsScreenOptions";
-import { NavigationProp, ParamListBase } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import HeaderPanel from "@/components/ui/layout/HeaderPanel";
+import {
+  HomeStackParamList,
+  SettingsStackParamList,
+  TopicStackParamList,
+} from "@/types/navigation";
 
 const Tab = createMaterialBottomTabNavigator();
-export default function TabsNavigator() {
-  const theme=useTheme();
+const HomeStack = createNativeStackNavigator<HomeStackParamList>();
+const TopicStack = createNativeStackNavigator<TopicStackParamList>();
+const SettingsStack = createNativeStackNavigator<SettingsStackParamList>();
+
+function HomeTabStack() {
   return (
-    <Tab.Navigator
-      screenListeners={({
-        route,
-        navigation,
-      }: {
-        route: { name: string };
-        navigation: NavigationProp<ParamListBase>;
-      }) => ({
-        focus: () => {
-          const parentNavigation = navigation.getParent() ?? navigation;
-          parentNavigation.setOptions(
-            getTabsScreenOptions(route.name, parentNavigation),
+    <HomeStack.Navigator
+      screenOptions={{
+        header: ({ options, route, back, navigation }) => {
+          return (
+            <HeaderPanel
+              options={options}
+              route={route}
+              back={back}
+              navigation={navigation}
+            />
           );
         },
-      })}
+      }}
     >
-      <Tab.Screen
+      <HomeStack.Screen
         name={APP_ROUTER_PATH.home}
         component={HomeScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.home],
+        }}
+      />
+    </HomeStack.Navigator>
+  );
+}
+
+function TopicTabStack() {
+  return (
+    <TopicStack.Navigator
+      screenOptions={{
+        header: ({ options, route, back, navigation }) => {
+          return (
+            <HeaderPanel
+              options={options}
+              route={route}
+              back={back}
+              navigation={navigation}
+            />
+          );
+        },
+      }}
+    >
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.topicList}
+        component={TopicScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicList],
+        }}
+      />
+    </TopicStack.Navigator>
+  );
+}
+
+function SettingsTabStack() {
+  return (
+    <SettingsStack.Navigator
+      screenOptions={{
+        header: ({ options, route, back, navigation }) => {
+          return (
+            <HeaderPanel
+              options={options}
+              route={route}
+              back={back}
+              navigation={navigation}
+            />
+          );
+        },
+      }}
+    >
+      <SettingsStack.Screen
+        name={APP_ROUTER_PATH.settings}
+        component={SettingsScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.settings],
+        }}
+      />
+    </SettingsStack.Navigator>
+  );
+}
+
+export default function TabsNavigator() {
+  const theme = useTheme();
+
+  return (
+    <Tab.Navigator
+      activeColor={theme.colors.primary}
+      inactiveColor={theme.colors.onSurfaceVariant}
+      barStyle={{ backgroundColor: theme.colors.elevation.level2 }}
+    >
+      <Tab.Screen
+        component={HomeTabStack}
+        name={APP_ROUTER_PATH.home}
         options={{
           title: "Home",
           tabBarIcon: () => <Icon source={"home"} size={20} />,
         }}
       />
       <Tab.Screen
+        component={TopicTabStack}
         name={APP_ROUTER_PATH.topicList}
-        component={TopicScreen}
         options={{
           title: "Topic",
           tabBarIcon: () => <Icon source={"account"} size={20} />,
         }}
       />
       <Tab.Screen
+        component={SettingsTabStack}
         name={APP_ROUTER_PATH.settings}
-        component={SettingsScreen}
         options={{
           title: "Settings",
           tabBarIcon: () => <Icon source={"cog"} size={20} />,

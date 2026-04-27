@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
-import { SafeAreaView, StatusBar, StyleSheet, View } from "react-native";
-
+import { SafeAreaView, StyleSheet, View } from "react-native";
 
 type Props = {
   children: ReactNode;
@@ -11,11 +10,11 @@ export default function ScreenLayout({ children }: Props) {
       <View
         style={{
           flex: 1,
-
         }}
       >
         {children}
       </View>
+
     </SafeAreaView>
   );
 }

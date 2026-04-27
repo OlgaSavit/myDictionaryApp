@@ -1,26 +1,12 @@
-import { Avatar, Button, Card, Text } from "react-native-paper";
+import { Button, Card, Text } from "react-native-paper";
 import ScreenLayout from "@/components/ui/layout/ScreenLayout";
 import { useNavigation } from "@react-navigation/native";
-import { Navigation } from "@/types/navigation";
+import { RootNavigation } from "@/types/navigation";
 import { APP_ROUTER_PATH } from "@/constants/router";
-import useAppHeaderOptions from "@/hooks/useAppHeaderOptions";
 
 
-
-const ProfileScreen=()=>{
-  const navigation = useNavigation<Navigation>();
-  useAppHeaderOptions(() => ({
-      headerLeft: () => (
-        <Text
-          onPress={() => {
-            console.log("profile left");
-          }}
-        >
-          99
-        </Text>
-      ),
-    }));
-
+const ProfileScreen = () => {
+  const navigation = useNavigation<RootNavigation>();
   return (
     <ScreenLayout>
       <Card>
@@ -48,5 +34,6 @@ const ProfileScreen=()=>{
       </Card>
     </ScreenLayout>
   );
-}
+};
+
 export default ProfileScreen;
