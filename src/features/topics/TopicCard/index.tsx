@@ -11,29 +11,15 @@ type TopicCardProps = {
   onPin?: (topic: TopicItem) => void;
 };
 
-const getFirstNumber = (values: unknown[]) => {
-  for (const value of values) {
-    if (typeof value === "number" && Number.isFinite(value)) {
-      return value;
-    }
-  }
 
-  return 0;
-};
 
 const getTopicTitle = (topic: TopicItem, index?: number) =>
   topic.title ?? topic.name ?? topic.topic ?? `Topic ${index ? index + 1 : 1}`;
 
 const getTopicStats = (topic: TopicItem) => ({
-  all: getFirstNumber([topic.wordsCount]),
-  done: getFirstNumber([topic.wordsDoneCount, topic.wordsDone, topic.doneCount, topic.done]),
-  translate: getFirstNumber([
-    topic.wordKnowTranslateCount,
-    topic.wordsTranslate,
-    topic.translateCount,
-    topic.translatedCount,
-    topic.translate,
-  ]),
+  all: topic.wordsCount,
+  done: topic.wordsDoneCount,
+  translate: topic.wordKnowTranslateCount,
 });
 
 export const TopicCard = ({
