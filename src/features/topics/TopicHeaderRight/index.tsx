@@ -1,27 +1,29 @@
 import { View } from "react-native";
-
-import { useState } from "react";
 import { IconButton } from "@/components/ui/IconButton";
 
-export const TopicHeaderRight=()=>{
-  const [onlyMy, setOnlyMy] = useState<Boolean>(true);
-  const [showPinned, setShowPinned] = useState<Boolean>(true);
+type TopicHeaderRightProps = {
+  onlyMy: boolean;
+  showPinned: boolean;
+  onToggleOnlyMy: () => void;
+  onToggleShowPinned: () => void;
+};
 
+export const TopicHeaderRight = ({
+  onlyMy,
+  showPinned,
+  onToggleOnlyMy,
+  onToggleShowPinned,
+}: TopicHeaderRightProps) => {
   return (
     <View style={{ flexDirection: "row", flexShrink: 1 }}>
       <IconButton
-        onPress={() => {
-          setShowPinned((prevState) => !prevState);
-        }}
+        onPress={onToggleShowPinned}
         icon={showPinned ? "eye-outline" : "eye-off-outline"}
       />
       <IconButton
-        onPress={() => {
-          setOnlyMy((prevState) => !prevState);
-        }}
+        onPress={onToggleOnlyMy}
         icon={onlyMy ? "account" : "account-group"}
       />
     </View>
   );
-
-}
+};

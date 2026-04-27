@@ -14,7 +14,6 @@ export default function ScreenLayout({ children }: Props) {
       >
         {children}
       </View>
-
     </SafeAreaView>
   );
 }
@@ -22,6 +21,7 @@ export default function ScreenLayout({ children }: Props) {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
+
   },
   container: {
     flex: 1,
