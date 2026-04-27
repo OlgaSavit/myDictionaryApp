@@ -1,6 +1,6 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import ProfileScreen from "@/screens/Profile";
-import TabsNavigator from "@/components/ui/BottomTabs";
+import TabsNavigator from "@/components/ui/layout/BottomTabs";
 import HeaderPanel from "@/components/ui/layout/HeaderPanel";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import { RootStackParamList } from "@/types/navigation";

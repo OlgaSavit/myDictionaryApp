@@ -120,7 +120,7 @@ export default function TabsNavigator() {
         name={APP_ROUTER_PATH.topicList}
         options={{
           title: "Topic",
-          tabBarIcon: () => <Icon source={"account"} size={20} />,
+          tabBarIcon: () => <Icon source={"list-box"} size={20} />,
         }}
       />
       <Tab.Screen

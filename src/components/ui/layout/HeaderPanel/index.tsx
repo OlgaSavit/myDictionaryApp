@@ -18,11 +18,11 @@ const HeaderPanel = ({ back, options, route }: HeaderPanelProps) => {
   return (
     <Appbar.Header
       style={{
-        backgroundColor: theme.colors.secondaryContainer,
+        backgroundColor: theme.colors.elevation.level2,
         paddingHorizontal: 12,
       }}
     >
-      <View style={{ minWidth: 80, justifyContent: "center" }}>
+      <View style={{ minWidth: 100,    justifyContent: "center" }}>
         {options.headerLeft
           ? options.headerLeft({
               tintColor: theme.colors.onBackground,
@@ -37,12 +37,18 @@ const HeaderPanel = ({ back, options, route }: HeaderPanelProps) => {
             )}
       </View>
       <Appbar.Content
-        title={typeof options.headerTitle === "string" ? options.headerTitle : options.title ?? route.name}
+        titleStyle={{ color: theme.colors.onPrimaryContainer }}
+
+        title={
+          typeof options.headerTitle === "string"
+            ? options.headerTitle
+            : options.title ?? route.name
+        }
         mode={"center-aligned"}
       />
       <View
         style={{
-          minWidth: 80,
+          minWidth: 100,
           alignItems: "flex-end",
           justifyContent: "center",
         }}

@@ -1,8 +1,7 @@
 import { View } from "react-native";
 
 import { useState } from "react";
-import { IconButton } from "react-native-paper";
-import { defaultColors } from "@/theme";
+import { IconButton } from "@/components/ui/IconButton";
 
 export const TopicHeaderRight=()=>{
   const [onlyMy, setOnlyMy] = useState<Boolean>(true);

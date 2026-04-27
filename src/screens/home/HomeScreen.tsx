@@ -3,9 +3,9 @@ import { HomeLayout } from "@/features/home/HomeLayout";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { TouchableOpacity } from "react-native";
 import { APP_ROUTER_PATH } from "@/constants/router";
-import { Avatar } from "react-native-paper";
 import { useNavigation } from "@react-navigation/native";
 import { HomeScreenNavigation } from "@/types/navigation";
+import { IconButton } from "@/components/ui/IconButton";
 
 const HomeScreen = () => {
   const navigation = useNavigation<HomeScreenNavigation>();
@@ -19,7 +19,7 @@ const HomeScreen = () => {
             navigation.navigate(APP_ROUTER_PATH.profile);
           }}
         >
-          <Avatar.Icon size={24} icon="account" />
+          <IconButton size={24} icon="account" />
         </TouchableOpacity>
       );
     },
