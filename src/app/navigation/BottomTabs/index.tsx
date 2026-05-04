@@ -1,7 +1,9 @@
 import HomeScreen from "@/screens/home/HomeScreen";
 import { Icon, useTheme } from "react-native-paper";
 import { createMaterialBottomTabNavigator } from "react-native-paper/react-navigation";
-import TopicScreen from "@/screens/topic/TopicScreen";
+import TopicScreen from "@/screens/topic/TopicScreen/TopicScreen";
+import PinnedTopicsScreen from "@/screens/topic/PinnedTopicsScreen/PinnedTopicsScreen";
+import TopicFilterScreen from "@/screens/topic/TopicFilterScreen/TopicFilterScreen";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -9,10 +11,11 @@ import HeaderPanel from "@/components/ui/layout/HeaderPanel";
 import {
   HomeStackParamList,
   SettingsStackParamList,
+  TabsParamList,
   TopicStackParamList,
 } from "@/types/navigation";
 
-const Tab = createMaterialBottomTabNavigator();
+const Tab = createMaterialBottomTabNavigator<TabsParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
 const TopicStack = createNativeStackNavigator<TopicStackParamList>();
 const SettingsStack = createNativeStackNavigator<SettingsStackParamList>();
@@ -67,6 +70,20 @@ function TopicTabStack() {
           headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicList],
         }}
       />
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.topicPinned}
+        component={PinnedTopicsScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicPinned],
+        }}
+      />
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.topicFilter}
+        component={TopicFilterScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicFilter],
+        }}
+      />
     </TopicStack.Navigator>
   );
 }
@@ -117,7 +134,7 @@ export default function TabsNavigator() {
       />
       <Tab.Screen
         component={TopicTabStack}
-        name={APP_ROUTER_PATH.topicList}
+        name={APP_ROUTER_PATH.topic}
         options={{
           title: "Topic",
           tabBarIcon: () => <Icon source={"list-box"} size={20} />,

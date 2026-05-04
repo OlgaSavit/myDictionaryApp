@@ -4,7 +4,10 @@ const AUTH_ROUTER_PATH = {
 } as const;
 const APP_ROUTER_PATH = {
   home: "HomeScreen",
+  topic: "TopicScreen",
   topicList: "TopicListScreen",
+  topicPinned: "TopicPinnedScreen",
+  topicFilter: "TopicFilterScreen",
   profile: "ProfileScreen",
   tabs:'TabsScreen',
   settings:'SettingsScreen'
@@ -12,7 +15,10 @@ const APP_ROUTER_PATH = {
 
 export const ROUTE_TITLES: Record<string, string> = {
   [APP_ROUTER_PATH.home]: "Home",
+  [APP_ROUTER_PATH.topic]: "Topic",
   [APP_ROUTER_PATH.topicList]: "Topic",
+  [APP_ROUTER_PATH.topicPinned]: "Pinned Topics",
+  [APP_ROUTER_PATH.topicFilter]: "Topic Filter",
   [APP_ROUTER_PATH.profile]: "Profile",
   [APP_ROUTER_PATH.settings]: "Settings",
 };

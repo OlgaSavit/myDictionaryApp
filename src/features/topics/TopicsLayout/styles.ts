@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   },
   emptyContainer: {
     flexGrow: 1,
-    justifyContent: "center",
+    paddingBottom: 16,
   },
   topicCard: {
     marginBottom: 12,

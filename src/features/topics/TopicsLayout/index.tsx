@@ -6,7 +6,6 @@ import { TopicCard } from "@/features/topics/TopicCard";
 
 type TopicsLayoutProps = {
   onlyMy: boolean;
-  showPinned: boolean;
 };
 
 const TOPIC_SKELETON_ITEMS = Array.from({ length: 6 }, (_, index) => `topic-skeleton-${index}`);
@@ -20,7 +19,7 @@ const TopicCardSkeleton = () => (
   </Card>
 );
 
-export const TopicsLayout = ({ onlyMy, showPinned }: TopicsLayoutProps) => {
+export const TopicsLayout = ({ onlyMy }: TopicsLayoutProps) => {
   const {
     topics,
     isLoading,
@@ -30,13 +29,7 @@ export const TopicsLayout = ({ onlyMy, showPinned }: TopicsLayoutProps) => {
     refresh,
   } = useTopics({ onlyMy });
 
-  const filteredTopics = topics.filter((topic) => {
-    if (showPinned) {
-      return true;
-    }
-
-    return !topic.fasten && !topic.pinned;
-  });
+  const filteredTopics = topics.filter((topic) => !topic.fasten && !topic.pinned);
 
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
     <TopicCard topic={item} index={index} />
@@ -78,7 +71,7 @@ export const TopicsLayout = ({ onlyMy, showPinned }: TopicsLayoutProps) => {
         style={styles.list}
         data={filteredTopics}
         renderItem={renderTopic}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => String(item.id)}
         contentContainerStyle={filteredTopics.length === 0 ? styles.emptyContainer : styles.listContainer}
         onEndReached={loadMore}
         onEndReachedThreshold={0.4}

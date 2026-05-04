@@ -3,10 +3,15 @@ import { TopicsLayout } from "@/features/topics/TopicsLayout";
 import { TopicHeaderRight } from "@/features/topics/TopicHeaderRight";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { IconButton } from "@/components/ui/IconButton";
-import { useTopicsFilters } from "@/features/topics/hooks/useTopicsFilters";
+import { useNavigation } from "@react-navigation/native";
+import { TopicNavigation } from "@/types/navigation";
+import { APP_ROUTER_PATH } from "@/constants/router";
+import { useTopicStore } from "@/store/topic/store";
 
 const TopicScreen = () => {
-  const { onlyMy, showPinned, toggleOnlyMy, toggleShowPinned } = useTopicsFilters();
+  const navigation = useNavigation<TopicNavigation>();
+  const onlyMy = useTopicStore((state) => state.onlyMy);
+  const toggleOnlyMy = useTopicStore((state) => state.toggleOnlyMy);
 
   useCustomHeader({
     title: "Topic",
@@ -19,16 +24,16 @@ const TopicScreen = () => {
     headerRight: () => (
       <TopicHeaderRight
         onlyMy={onlyMy}
-        showPinned={showPinned}
         onToggleOnlyMy={toggleOnlyMy}
-        onToggleShowPinned={toggleShowPinned}
+        onOpenPinned={() => navigation.navigate(APP_ROUTER_PATH.topicPinned)}
+        onOpenFilter={() => navigation.navigate(APP_ROUTER_PATH.topicFilter)}
       />
     ),
   });
 
   return (
     <ScreenLayout>
-      <TopicsLayout onlyMy={onlyMy} showPinned={showPinned} />
+      <TopicsLayout onlyMy={onlyMy} />
     </ScreenLayout>
   );
 };

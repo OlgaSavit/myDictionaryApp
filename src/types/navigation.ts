@@ -11,6 +11,8 @@ export type HomeStackParamList = {
 
 export type TopicStackParamList = {
   [APP_ROUTER_PATH.topicList]: undefined;
+  [APP_ROUTER_PATH.topicPinned]: undefined;
+  [APP_ROUTER_PATH.topicFilter]: undefined;
 };
 
 export type SettingsStackParamList = {
@@ -19,7 +21,7 @@ export type SettingsStackParamList = {
 
 export type TabsParamList = {
   [APP_ROUTER_PATH.home]: NavigatorScreenParams<HomeStackParamList> | undefined;
-  [APP_ROUTER_PATH.topicList]: NavigatorScreenParams<TopicStackParamList> | undefined;
+  [APP_ROUTER_PATH.topic]: NavigatorScreenParams<TopicStackParamList> | undefined;
   [APP_ROUTER_PATH.settings]: NavigatorScreenParams<SettingsStackParamList> | undefined;
 };
 
@@ -29,6 +31,7 @@ export type RootStackParamList = {
 };
 
 export type RootNavigation = NativeStackNavigationProp<RootStackParamList>;
+export type TopicNavigation = NativeStackNavigationProp<TopicStackParamList>;
 
 export type HomeScreenNavigation = CompositeNavigationProp<
   NativeStackNavigationProp<HomeStackParamList, typeof APP_ROUTER_PATH.home>,

@@ -23,7 +23,7 @@ export const getTopicsRequest = ({ page, onlyMy }: GetTopicsRequestParams) =>
   });
 
 export const getTopicsFastenRequest = ({ page, onlyMy }: GetTopicsRequestParams) =>
-  http.get("/topics/fasten", {
+  http.get("/dictionary/topics/fasten", {
     params: {
       langDirect: "en-uk",
       page,

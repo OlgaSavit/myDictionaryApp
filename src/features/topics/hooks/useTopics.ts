@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { getTopicsRequest } from "@/api/requests/topic";
 
 export type TopicItem = {
-  id: string;
+  id: string | number;
   name?: string;
   title?: string;
   topic?: string;
@@ -113,7 +113,7 @@ const normalizeTopicsResponse = (response: TopicsResponse, page: number): Normal
 };
 
 const mergeTopics = (previousTopics: TopicItem[], nextTopics: TopicItem[]) => {
-  const topicsMap = new Map<string, TopicItem>();
+  const topicsMap = new Map<string | number, TopicItem>();
 
   [...previousTopics, ...nextTopics].forEach((topic) => {
     topicsMap.set(topic.id, topic);
