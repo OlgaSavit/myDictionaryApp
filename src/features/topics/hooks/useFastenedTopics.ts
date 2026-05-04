@@ -3,9 +3,11 @@ import { getTopicsFastenRequest } from "@/api/requests/topic";
 import { usePaginatedTopics } from "@/features/topics/hooks/usePaginatedTopics";
 import {
   NormalizedTopicsResponse,
+  TopicItem,
   TopicsApiResponse,
 } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
+import { useUserStore } from "@/store/user/store";
 
 type UseFastenedTopicsParams = {
   onlyMy: boolean;
@@ -35,6 +37,7 @@ const normalizeFastenedTopicsResponse = (
 export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) => {
   const refreshVersion = useTopicStore((state) => state.refreshVersion);
   const editedTopic = useTopicStore((state) => state.editedTopic);
+  const currentUserId = useUserStore((state) => state.user?.id ?? null);
   const fetchPage = useCallback(
     (page: number) =>
       getTopicsFastenRequest({ page, onlyMy }) as Promise<TopicsApiResponse>,
@@ -44,6 +47,14 @@ export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) 
     (response: TopicsApiResponse, page: number) =>
       normalizeFastenedTopicsResponse(response, page),
     []
+  );
+  const withIsMyTopic = useCallback(
+    (topic: TopicItem): TopicItem => ({
+      ...topic,
+      isMyTopic:
+        String(topic.userId ?? topic.user_id ?? "") === String(currentUserId ?? ""),
+    }),
+    [currentUserId]
   );
 
   const topicsState = usePaginatedTopics({
@@ -56,13 +67,15 @@ export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) 
 
   const topics = useMemo(() => {
     if (!editedTopic) {
-      return topicsState.topics;
+      return topicsState.topics.map(withIsMyTopic);
     }
 
     return topicsState.topics.map((topic) =>
-      topic.id === editedTopic.id ? { ...topic, ...editedTopic } : topic
+      withIsMyTopic(
+        topic.id === editedTopic.id ? { ...topic, ...editedTopic } : topic
+      )
     );
-  }, [editedTopic, topicsState.topics]);
+  }, [editedTopic, topicsState.topics, withIsMyTopic]);
 
   return {
     ...topicsState,

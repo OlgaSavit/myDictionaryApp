@@ -1,5 +1,8 @@
 export type TopicItem = {
   id: string | number;
+  userId?: string | number;
+  user_id?: string | number;
+  isMyTopic?: boolean;
   name?: string;
   title?: string;
   topic?: string;

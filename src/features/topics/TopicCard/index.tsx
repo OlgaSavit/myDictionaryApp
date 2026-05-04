@@ -28,6 +28,7 @@ export const TopicCard = ({
   const theme = useTheme();
   const stats = getTopicStats(topic);
   const [isMenuVisible, setIsMenuVisible] = useState(false);
+  const isMyTopic = topic.isMyTopic !== false;
 
   const handleCloseMenu = () => setIsMenuVisible(false);
 
@@ -74,29 +75,40 @@ export const TopicCard = ({
             </Text>
           </View>
         </View>
-        <Menu
-          visible={isMenuVisible}
-          onDismiss={handleCloseMenu}
-          anchor={(
-            <IconButton
-              icon="dots-vertical"
-              size={20}
-              mode="contained-tonal"
-              containerColor={theme.colors.surfaceVariant}
-              iconColor={theme.colors.onSurfaceVariant}
-              onPress={() => setIsMenuVisible(true)}
+        {isMyTopic ? (
+          <Menu
+            visible={isMenuVisible}
+            onDismiss={handleCloseMenu}
+            anchor={(
+              <IconButton
+                icon="dots-vertical"
+                size={20}
+                mode="contained-tonal"
+                containerColor={theme.colors.surfaceVariant}
+                iconColor={theme.colors.onSurfaceVariant}
+                onPress={() => setIsMenuVisible(true)}
+              />
+            )}
+            contentStyle={{ backgroundColor: theme.colors.elevation.level3 }}
+          >
+            <Menu.Item leadingIcon="delete-outline" onPress={handleDelete} title="Delete" />
+            <Menu.Item leadingIcon="pencil" onPress={handleEdit} title="Edit" />
+            <Menu.Item
+              leadingIcon={topic.fasten || topic.pinned ? "pin" : "pin-outline"}
+              onPress={handlePin}
+              title={topic.fasten || topic.pinned ? "Unpin" : "Pin"}
             />
-          )}
-          contentStyle={{ backgroundColor: theme.colors.elevation.level3 }}
-        >
-          <Menu.Item leadingIcon="delete-outline" onPress={handleDelete} title="Delete" />
-          <Menu.Item leadingIcon="pencil" onPress={handleEdit} title="Edit" />
-          <Menu.Item
-            leadingIcon={topic.fasten || topic.pinned ? "pin" : "pin-outline"}
+          </Menu>
+        ) : (
+          <IconButton
+            icon={topic.fasten || topic.pinned ? "pin" : "pin-outline"}
+            size={20}
+            mode="contained-tonal"
+            containerColor={theme.colors.surfaceVariant}
+            iconColor={theme.colors.onSurfaceVariant}
             onPress={handlePin}
-            title={topic.fasten || topic.pinned ? "Unpin" : "Pin"}
           />
-        </Menu>
+        )}
       </Card.Content>
     </Card>
   );
