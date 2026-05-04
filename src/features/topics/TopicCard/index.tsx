@@ -2,6 +2,7 @@ import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
 import { TopicItem } from "@/features/topics/types";
+import { getTopicTitle } from "@/features/topics/utils";
 
 type TopicCardProps = {
   topic: TopicItem;
@@ -10,11 +11,6 @@ type TopicCardProps = {
   onEdit?: (topic: TopicItem) => void;
   onPin?: (topic: TopicItem) => void;
 };
-
-
-
-const getTopicTitle = (topic: TopicItem, index?: number) =>
-  topic.title ?? topic.name ?? topic.topic ?? `Topic ${index ? index + 1 : 1}`;
 
 const getTopicStats = (topic: TopicItem) => ({
   all: topic.wordsCount,

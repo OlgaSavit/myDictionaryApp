@@ -5,6 +5,7 @@ import {
   NormalizedTopicsResponse,
   TopicsApiResponse,
 } from "@/features/topics/types";
+import { useTopicStore } from "@/store/topic/store";
 
 type UseFastenedTopicsParams = {
   onlyMy: boolean;
@@ -32,6 +33,7 @@ const normalizeFastenedTopicsResponse = (
 };
 
 export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) => {
+  const refreshVersion = useTopicStore((state) => state.refreshVersion);
   const fetchPage = useCallback(
     (page: number) =>
       getTopicsFastenRequest({ page, onlyMy }) as Promise<TopicsApiResponse>,
@@ -48,6 +50,6 @@ export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) 
     fetchPage,
     normalizeResponse,
     errorMessage: "Failed to load pinned topics",
-    resetDeps: [onlyMy],
+    resetDeps: [onlyMy, refreshVersion],
   });
 };

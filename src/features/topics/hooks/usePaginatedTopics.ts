@@ -169,14 +169,9 @@ export const usePaginatedTopics = <TResponse,>({
     setHasMoreState(true);
     setFirstPageLoading(true);
     setNextPageLoading(false);
-
-    if (page === 1) {
-      setTopics([]);
-      setReloadKey((prevState) => prevState + 1);
-      return;
-    }
-
+    setTopics([]);
     setPage(1);
+    setReloadKey((prevState) => prevState + 1);
   };
 
   return {

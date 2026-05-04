@@ -7,8 +7,11 @@ export const useTopicStore = create<TopicStore>()(
   persist(
     (set) => ({
       onlyMy: true,
+      refreshVersion: 0,
       setOnlyMy: (onlyMy) => set({ onlyMy }),
       toggleOnlyMy: () => set((state) => ({ onlyMy: !state.onlyMy })),
+      bumpRefreshVersion: () =>
+        set((state) => ({ refreshVersion: state.refreshVersion + 1 })),
     }),
     {
       name: "topic-store",

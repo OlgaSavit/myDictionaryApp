@@ -5,6 +5,7 @@ import {
   NormalizedTopicsResponse,
   TopicsApiResponse,
 } from "@/features/topics/types";
+import { useTopicStore } from "@/store/topic/store";
 
 type UseTopicsParams = {
   onlyMy: boolean;
@@ -31,6 +32,7 @@ const normalizeTopicsResponse = (
 };
 
 export const useTopics = ({ onlyMy }: UseTopicsParams) => {
+  const refreshVersion = useTopicStore((state) => state.refreshVersion);
   const fetchPage = useCallback(
     (page: number) =>
       getTopicsRequest({ page, onlyMy }) as Promise<TopicsApiResponse>,
@@ -46,6 +48,6 @@ export const useTopics = ({ onlyMy }: UseTopicsParams) => {
     fetchPage,
     normalizeResponse,
     errorMessage: "Failed to load topics",
-    resetDeps: [onlyMy],
+    resetDeps: [onlyMy, refreshVersion],
   });
 };

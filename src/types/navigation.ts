@@ -4,6 +4,7 @@ import {
 } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { APP_ROUTER_PATH } from "@/constants/router";
+import { TopicItem } from "@/features/topics/types";
 
 export type HomeStackParamList = {
   [APP_ROUTER_PATH.home]: undefined;
@@ -13,6 +14,9 @@ export type TopicStackParamList = {
   [APP_ROUTER_PATH.topicList]: undefined;
   [APP_ROUTER_PATH.topicPinned]: undefined;
   [APP_ROUTER_PATH.topicFilter]: undefined;
+  [APP_ROUTER_PATH.topicForm]:
+    | { mode: "create" }
+    | { mode: "edit"; topic: TopicItem };
 };
 
 export type SettingsStackParamList = {

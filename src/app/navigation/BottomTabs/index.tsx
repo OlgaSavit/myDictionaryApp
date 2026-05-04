@@ -4,6 +4,7 @@ import { createMaterialBottomTabNavigator } from "react-native-paper/react-navig
 import TopicScreen from "@/screens/topic/TopicScreen/TopicScreen";
 import PinnedTopicsScreen from "@/screens/topic/PinnedTopicsScreen/PinnedTopicsScreen";
 import TopicFilterScreen from "@/screens/topic/TopicFilterScreen/TopicFilterScreen";
+import TopicFormScreen from "@/screens/topic/TopicFormScreen/TopicFormScreen";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -82,6 +83,13 @@ function TopicTabStack() {
         component={TopicFilterScreen}
         options={{
           headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicFilter],
+        }}
+      />
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.topicForm}
+        component={TopicFormScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicForm],
         }}
       />
     </TopicStack.Navigator>

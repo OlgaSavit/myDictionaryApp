@@ -8,17 +8,22 @@ import { TopicNavigation } from "@/types/navigation";
 import { APP_ROUTER_PATH } from "@/constants/router";
 import { useTopicStore } from "@/store/topic/store";
 import { View } from "react-native";
+import { TopicItem } from "@/features/topics/types";
 
 const TopicScreen = () => {
   const navigation = useNavigation<TopicNavigation>();
   const onlyMy = useTopicStore((state) => state.onlyMy);
   const toggleOnlyMy = useTopicStore((state) => state.toggleOnlyMy);
+  const handleCreateTopic = () =>
+    navigation.navigate(APP_ROUTER_PATH.topicForm, { mode: "create" });
+  const handleEditTopic = (topic: TopicItem) =>
+    navigation.navigate(APP_ROUTER_PATH.topicForm, { mode: "edit", topic });
 
   useCustomHeader({
     title: "Topic",
     headerLeft: () => (
       <View style={{ flexDirection: "row", flexShrink: 1 }}>
-        <IconButton icon="plus" onPress={() => console.log("add")} />
+        <IconButton icon="plus" onPress={handleCreateTopic} />
         <IconButton
           onPress={() => navigation.navigate(APP_ROUTER_PATH.topicFilter)}
           icon="filter-variant"
@@ -36,7 +41,7 @@ const TopicScreen = () => {
 
   return (
     <ScreenLayout>
-      <TopicsList onlyMy={onlyMy} />
+      <TopicsList onlyMy={onlyMy} onEdit={handleEditTopic} />
     </ScreenLayout>
   );
 };

@@ -5,6 +5,12 @@ export type GetTopicsRequestParams = {
   onlyMy?: boolean | 0 | 1;
 };
 
+export type TopicPayload = {
+  title: string;
+  subtitle?: string;
+  description?: string;
+};
+
 const normalizeOnlyMyParam = (onlyMy?: boolean | 0 | 1): 0 | 1 | undefined => {
   if (typeof onlyMy === "boolean") {
     return onlyMy ? 1 : 0;
@@ -29,4 +35,16 @@ export const getTopicsFastenRequest = ({ page, onlyMy }: GetTopicsRequestParams)
       page,
       onlyMy: normalizeOnlyMyParam(onlyMy),
     },
+  });
+
+export const createTopicRequest = (payload: TopicPayload) =>
+  http.post("/dictionary/topics", {
+    langDirect: "en-uk",
+    ...payload,
+  });
+
+export const updateTopicRequest = (topicId: string | number, payload: TopicPayload) =>
+  http.patch(`/dictionary/topics/${topicId}`, {
+    langDirect: "en-uk",
+    ...payload,
   });

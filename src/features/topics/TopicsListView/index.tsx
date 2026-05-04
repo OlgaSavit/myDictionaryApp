@@ -9,6 +9,7 @@ type TopicsListViewProps = {
   isLoading: boolean;
   error: string | null;
   refresh: () => void;
+  onEdit?: (topic: TopicItem) => void;
   emptyText: string;
   isLoadingMore?: boolean;
   onEndReached?: () => void;
@@ -34,13 +35,14 @@ export const TopicsListView = ({
   isLoading,
   error,
   refresh,
+  onEdit,
   emptyText,
   isLoadingMore = false,
   onEndReached,
   onEndReachedThreshold = 0.4,
 }: TopicsListViewProps) => {
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
-    <TopicCard topic={item} index={index} />
+    <TopicCard topic={item} index={index} onEdit={onEdit} />
   );
 
   const renderFooter = () => {
