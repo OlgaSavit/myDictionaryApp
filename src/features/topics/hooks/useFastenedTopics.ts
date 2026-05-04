@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { getTopicsFastenRequest } from "@/api/requests/topic";
 import { usePaginatedTopics } from "@/features/topics/hooks/usePaginatedTopics";
 import {
@@ -34,6 +34,7 @@ const normalizeFastenedTopicsResponse = (
 
 export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) => {
   const refreshVersion = useTopicStore((state) => state.refreshVersion);
+  const editedTopic = useTopicStore((state) => state.editedTopic);
   const fetchPage = useCallback(
     (page: number) =>
       getTopicsFastenRequest({ page, onlyMy }) as Promise<TopicsApiResponse>,
@@ -45,11 +46,26 @@ export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) 
     []
   );
 
-  return usePaginatedTopics({
+  const topicsState = usePaginatedTopics({
     enabled,
     fetchPage,
     normalizeResponse,
     errorMessage: "Failed to load pinned topics",
     resetDeps: [onlyMy, refreshVersion],
   });
+
+  const topics = useMemo(() => {
+    if (!editedTopic) {
+      return topicsState.topics;
+    }
+
+    return topicsState.topics.map((topic) =>
+      topic.id === editedTopic.id ? { ...topic, ...editedTopic } : topic
+    );
+  }, [editedTopic, topicsState.topics]);
+
+  return {
+    ...topicsState,
+    topics,
+  };
 };

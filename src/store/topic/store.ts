@@ -8,10 +8,12 @@ export const useTopicStore = create<TopicStore>()(
     (set) => ({
       onlyMy: true,
       refreshVersion: 0,
+      editedTopic: null,
       setOnlyMy: (onlyMy) => set({ onlyMy }),
       toggleOnlyMy: () => set((state) => ({ onlyMy: !state.onlyMy })),
       bumpRefreshVersion: () =>
         set((state) => ({ refreshVersion: state.refreshVersion + 1 })),
+      setEditedTopic: (editedTopic) => set({ editedTopic }),
     }),
     {
       name: "topic-store",

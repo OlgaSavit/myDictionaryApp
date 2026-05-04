@@ -81,7 +81,10 @@ export const usePaginatedTopics = <TResponse,>({
     setTopics([]);
     setPage(1);
     setHasMoreState(true);
+    setError(null);
+    setFirstPageLoading(true);
     setNextPageLoading(false);
+    setReloadKey((prevState) => prevState + 1);
   }, [enabled, ...resetDeps]);
 
   useEffect(() => {

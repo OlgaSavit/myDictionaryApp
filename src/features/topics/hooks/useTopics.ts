@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { getTopicsRequest } from "@/api/requests/topic";
 import { usePaginatedTopics } from "@/features/topics/hooks/usePaginatedTopics";
 import {
@@ -33,6 +33,7 @@ const normalizeTopicsResponse = (
 
 export const useTopics = ({ onlyMy }: UseTopicsParams) => {
   const refreshVersion = useTopicStore((state) => state.refreshVersion);
+  const editedTopic = useTopicStore((state) => state.editedTopic);
   const fetchPage = useCallback(
     (page: number) =>
       getTopicsRequest({ page, onlyMy }) as Promise<TopicsApiResponse>,
@@ -44,10 +45,25 @@ export const useTopics = ({ onlyMy }: UseTopicsParams) => {
     []
   );
 
-  return usePaginatedTopics({
+  const topicsState = usePaginatedTopics({
     fetchPage,
     normalizeResponse,
     errorMessage: "Failed to load topics",
     resetDeps: [onlyMy, refreshVersion],
   });
+
+  const topics = useMemo(() => {
+    if (!editedTopic) {
+      return topicsState.topics;
+    }
+
+    return topicsState.topics.map((topic) =>
+      topic.id === editedTopic.id ? { ...topic, ...editedTopic } : topic
+    );
+  }, [editedTopic, topicsState.topics]);
+
+  return {
+    ...topicsState,
+    topics,
+  };
 };

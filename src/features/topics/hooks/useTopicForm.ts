@@ -26,14 +26,23 @@ const getMessage = (value: unknown): string | undefined => {
 
 const normalizePayload = (data: TopicFormValues): TopicPayload => ({
   title: data.title.trim(),
+  subtitle: data.subtitle?.trim() || undefined,
+  description: data.description?.trim() || undefined,
 });
 
 export const useTopicForm = (options?: UseTopicFormOptions) => {
   const bumpRefreshVersion = useTopicStore((state) => state.bumpRefreshVersion);
+  const setEditedTopic = useTopicStore((state) => state.setEditedTopic);
   const methods = useForm<TopicFormValues>({
     resolver: yupResolver(topicFormSchema),
     defaultValues: {
       title: options?.topic ? getTopicTitle(options.topic) : "",
+      subtitle:
+        typeof options?.topic?.subtitle === "string" ? options.topic.subtitle : "",
+      description:
+        typeof options?.topic?.description === "string"
+          ? options.topic.description
+          : "",
     },
   });
 
@@ -45,11 +54,14 @@ export const useTopicForm = (options?: UseTopicFormOptions) => {
 
       if (options?.topic?.id != null) {
         await updateTopicRequest(options.topic.id, payload);
+        setEditedTopic({
+          ...options.topic,
+          ...payload,
+        });
       } else {
         await createTopicRequest(payload);
+        bumpRefreshVersion();
       }
-
-      bumpRefreshVersion();
       options?.onSuccess?.();
     } catch (e) {
       const responseData = (e as any)?.response?.data;

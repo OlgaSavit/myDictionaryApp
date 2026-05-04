@@ -44,7 +44,7 @@ export const createTopicRequest = (payload: TopicPayload) =>
   });
 
 export const updateTopicRequest = (topicId: string | number, payload: TopicPayload) =>
-  http.patch(`/dictionary/topics/${topicId}`, {
+  http.put(`/dictionary/topics/${topicId}`, {
     langDirect: "en-uk",
     ...payload,
   });
