@@ -1,5 +1,5 @@
 import ScreenLayout from "@/components/ui/layout/ScreenLayout";
-import { TopicsLayout } from "@/features/topics/TopicsLayout";
+import { TopicsList } from "@/features/topics/TopicsList";
 import { TopicHeaderRight } from "@/features/topics/TopicHeaderRight";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { IconButton } from "@/components/ui/IconButton";
@@ -33,7 +33,7 @@ const TopicScreen = () => {
 
   return (
     <ScreenLayout>
-      <TopicsLayout onlyMy={onlyMy} />
+      <TopicsList onlyMy={onlyMy} />
     </ScreenLayout>
   );
 };

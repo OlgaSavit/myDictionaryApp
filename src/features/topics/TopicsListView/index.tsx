@@ -1,14 +1,24 @@
 import { FlatList, ListRenderItem, View } from "react-native";
 import { ActivityIndicator, Card, MD2Colors, Text } from "react-native-paper";
-import { styles } from "./styles";
-import { TopicItem, useTopics } from "@/features/topics/hooks/useTopics";
 import { TopicCard } from "@/features/topics/TopicCard";
+import { TopicItem } from "@/features/topics/types";
+import { styles } from "./styles";
 
-type TopicsLayoutProps = {
-  onlyMy: boolean;
+type TopicsListViewProps = {
+  topics: TopicItem[];
+  isLoading: boolean;
+  error: string | null;
+  refresh: () => void;
+  emptyText: string;
+  isLoadingMore?: boolean;
+  onEndReached?: () => void;
+  onEndReachedThreshold?: number;
 };
 
-const TOPIC_SKELETON_ITEMS = Array.from({ length: 6 }, (_, index) => `topic-skeleton-${index}`);
+const TOPIC_SKELETON_ITEMS = Array.from(
+  { length: 6 },
+  (_, index) => `topic-skeleton-${index}`
+);
 
 const TopicCardSkeleton = () => (
   <Card style={styles.topicCard}>
@@ -19,18 +29,16 @@ const TopicCardSkeleton = () => (
   </Card>
 );
 
-export const TopicsLayout = ({ onlyMy }: TopicsLayoutProps) => {
-  const {
-    topics,
-    isLoading,
-    isLoadingMore,
-    error,
-    loadMore,
-    refresh,
-  } = useTopics({ onlyMy });
-
-  const filteredTopics = topics.filter((topic) => !topic.fasten && !topic.pinned);
-
+export const TopicsListView = ({
+  topics,
+  isLoading,
+  error,
+  refresh,
+  emptyText,
+  isLoadingMore = false,
+  onEndReached,
+  onEndReachedThreshold = 0.4,
+}: TopicsListViewProps) => {
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
     <TopicCard topic={item} index={index} />
   );
@@ -62,22 +70,24 @@ export const TopicsLayout = ({ onlyMy }: TopicsLayoutProps) => {
       return <Text variant="bodyLarge">{error}</Text>;
     }
 
-    return <Text variant="bodyLarge">No topics found</Text>;
+    return <Text variant="bodyLarge">{emptyText}</Text>;
   };
 
   return (
     <View style={styles.wrapperLayout}>
       <FlatList
         style={styles.list}
-        data={filteredTopics}
+        data={topics}
         renderItem={renderTopic}
         keyExtractor={(item) => String(item.id)}
-        contentContainerStyle={filteredTopics.length === 0 ? styles.emptyContainer : styles.listContainer}
-        onEndReached={loadMore}
-        onEndReachedThreshold={0.4}
+        contentContainerStyle={
+          topics.length === 0 ? styles.emptyContainer : styles.listContainer
+        }
+        onEndReached={onEndReached}
+        onEndReachedThreshold={onEndReachedThreshold}
         ListEmptyComponent={renderEmpty}
         ListFooterComponent={renderFooter}
-        refreshing={isLoading && filteredTopics.length > 0}
+        refreshing={isLoading && topics.length > 0}
         onRefresh={refresh}
         showsVerticalScrollIndicator={false}
         initialNumToRender={8}

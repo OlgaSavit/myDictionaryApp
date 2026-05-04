@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
-import { TopicItem } from "@/features/topics/hooks/useTopics";
+import { TopicItem } from "@/features/topics/types";
 
 type TopicCardProps = {
   topic: TopicItem;
