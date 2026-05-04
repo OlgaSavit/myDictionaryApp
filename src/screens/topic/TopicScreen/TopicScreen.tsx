@@ -7,6 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import { TopicNavigation } from "@/types/navigation";
 import { APP_ROUTER_PATH } from "@/constants/router";
 import { useTopicStore } from "@/store/topic/store";
+import { View } from "react-native";
 
 const TopicScreen = () => {
   const navigation = useNavigation<TopicNavigation>();
@@ -16,17 +17,19 @@ const TopicScreen = () => {
   useCustomHeader({
     title: "Topic",
     headerLeft: () => (
-      <IconButton
-        icon="plus"
-        onPress={() => console.log("add")}
-      />
+      <View style={{ flexDirection: "row", flexShrink: 1 }}>
+        <IconButton icon="plus" onPress={() => console.log("add")} />
+        <IconButton
+          onPress={() => navigation.navigate(APP_ROUTER_PATH.topicFilter)}
+          icon="filter-variant"
+        />
+      </View>
     ),
     headerRight: () => (
       <TopicHeaderRight
         onlyMy={onlyMy}
         onToggleOnlyMy={toggleOnlyMy}
         onOpenPinned={() => navigation.navigate(APP_ROUTER_PATH.topicPinned)}
-        onOpenFilter={() => navigation.navigate(APP_ROUTER_PATH.topicFilter)}
       />
     ),
   });
