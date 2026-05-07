@@ -3,6 +3,7 @@ import { useTopicDelete } from "@/features/topics/hooks/useTopicDelete";
 import { TopicsListView } from "@/features/topics/TopicsListView";
 import { useTopicPin } from "@/features/topics/hooks/useTopicPin";
 import { useTopics } from "@/features/topics/hooks/useTopics";
+import { isTopicPinned } from "@/features/topics/utils";
 
 type TopicsLayoutProps = {
   onlyMy: boolean;
@@ -15,9 +16,7 @@ export const TopicsList = ({ onlyMy, onEdit }: TopicsLayoutProps) => {
   const { toggleTopicPin, isTopicPinPending } = useTopicPin();
   const { deleteTopic, isTopicDeletePending } = useTopicDelete();
 
-  const filteredTopics = topics.filter(
-    (topic) => !topic.fasten && !topic.pinned
-  );
+  const filteredTopics = topics.filter((topic) => !isTopicPinned(topic));
 
   return (
     <TopicsListView

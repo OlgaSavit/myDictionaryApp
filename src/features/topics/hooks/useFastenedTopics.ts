@@ -6,6 +6,7 @@ import {
   TopicItem,
   TopicsApiResponse,
 } from "@/features/topics/types";
+import { isTopicPinned } from "@/features/topics/utils";
 import { useTopicStore } from "@/store/topic/store";
 import { useUserStore } from "@/store/user/store";
 
@@ -37,6 +38,8 @@ const normalizeFastenedTopicsResponse = (
 export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) => {
   const refreshVersion = useTopicStore((state) => state.refreshVersion);
   const editedTopic = useTopicStore((state) => state.editedTopic);
+  const deletedTopicIds = useTopicStore((state) => state.deletedTopicIds);
+  const pinnedTopicState = useTopicStore((state) => state.pinnedTopicState);
   const currentUserId = useUserStore((state) => state.user?.id ?? null);
   const fetchPage = useCallback(
     (page: number) =>
@@ -66,16 +69,39 @@ export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) 
   });
 
   const topics = useMemo(() => {
-    if (!editedTopic) {
-      return topicsState.topics.map(withIsMyTopic);
-    }
+    const mappedTopics = (editedTopic
+      ? topicsState.topics.map((topic) =>
+          topic.id === editedTopic.id ? { ...topic, ...editedTopic } : topic
+        )
+      : topicsState.topics
+    ).map((topic) => {
+      const pinnedState = pinnedTopicState[String(topic.id)];
 
-    return topicsState.topics.map((topic) =>
-      withIsMyTopic(
-        topic.id === editedTopic.id ? { ...topic, ...editedTopic } : topic
-      )
-    );
-  }, [editedTopic, topicsState.topics, withIsMyTopic]);
+      if (typeof pinnedState !== "boolean") {
+        return withIsMyTopic(topic);
+      }
+
+      return withIsMyTopic({
+        ...topic,
+        pinned: pinnedState,
+        fasten: pinnedState,
+      });
+    });
+
+    const visibleTopics = deletedTopicIds.length === 0
+      ? mappedTopics
+      : mappedTopics.filter((topic) => !deletedTopicIds.includes(topic.id));
+
+    return visibleTopics.filter((topic) => {
+      const pinnedState = pinnedTopicState[String(topic.id)];
+
+      if (typeof pinnedState === "boolean") {
+        return pinnedState;
+      }
+
+      return isTopicPinned(topic, true);
+    });
+  }, [deletedTopicIds, editedTopic, pinnedTopicState, topicsState.topics, withIsMyTopic]);
 
   return {
     ...topicsState,

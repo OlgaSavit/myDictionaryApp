@@ -7,7 +7,12 @@ export type TopicItem = {
   title?: string;
   topic?: string;
   fasten?: boolean;
+  fastened?: boolean | number | string;
   pinned?: boolean;
+  isPinned?: boolean | number | string;
+  isFastened?: boolean | number | string;
+  is_fasten?: boolean | number | string;
+  is_pinned?: boolean | number | string;
   wordsCount?: number;
   wordsDoneCount?: number;
   wordKnowTranslateCount?: number;

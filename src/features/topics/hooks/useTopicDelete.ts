@@ -4,7 +4,9 @@ import { TopicItem } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
 
 export const useTopicDelete = () => {
-  const bumpRefreshVersion = useTopicStore((state) => state.bumpRefreshVersion);
+  const addDeletedTopicId = useTopicStore((state) => state.addDeletedTopicId);
+  const editedTopic = useTopicStore((state) => state.editedTopic);
+  const setEditedTopic = useTopicStore((state) => state.setEditedTopic);
   const [pendingTopicIds, setPendingTopicIds] = useState<Array<string | number>>([]);
 
   const deleteTopic = useCallback(
@@ -19,14 +21,18 @@ export const useTopicDelete = () => {
 
       try {
         await deleteTopicRequest(topic.id);
-        bumpRefreshVersion();
+        addDeletedTopicId(topic.id);
+
+        if (editedTopic?.id === topic.id) {
+          setEditedTopic(null);
+        }
       } finally {
         setPendingTopicIds((current) =>
           current.filter((pendingTopicId) => pendingTopicId !== topic.id)
         );
       }
     },
-    [bumpRefreshVersion]
+    [addDeletedTopicId, editedTopic?.id, setEditedTopic]
   );
 
   const isTopicDeletePending = useCallback(

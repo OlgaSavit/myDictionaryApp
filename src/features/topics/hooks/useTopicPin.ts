@@ -9,7 +9,7 @@ import { useTopicStore } from "@/store/topic/store";
 export type TopicPinAction = "pin" | "unpin";
 
 export const useTopicPin = () => {
-  const bumpRefreshVersion = useTopicStore((state) => state.bumpRefreshVersion);
+  const setPinnedTopicState = useTopicStore((state) => state.setPinnedTopicState);
   const [pendingTopicIds, setPendingTopicIds] = useState<Array<string | number>>([]);
 
   const toggleTopicPin = useCallback(
@@ -29,14 +29,14 @@ export const useTopicPin = () => {
           await unfastenTopicRequest(topic.id);
         }
 
-        bumpRefreshVersion();
+        setPinnedTopicState(topic.id, action === "pin");
       } finally {
         setPendingTopicIds((current) =>
           current.filter((pendingTopicId) => pendingTopicId !== topic.id)
         );
       }
     },
-    [bumpRefreshVersion]
+    [setPinnedTopicState]
   );
 
   const isTopicPinPending = useCallback(
