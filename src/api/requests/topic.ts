@@ -58,3 +58,10 @@ export const unfastenTopicRequest = (topicId: string | number) =>
   http.post(`/dictionary/topics/${topicId}/unfasten`, {
     langDirect: "en-uk",
   });
+
+export const deleteTopicRequest = (topicId: string | number) =>
+  http.delete(`/dictionary/topics/${topicId}`, {
+    data: {
+      langDirect: "en-uk",
+    },
+  });

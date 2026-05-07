@@ -1,8 +1,18 @@
+import { useMemo, useState } from "react";
 import { FlatList, ListRenderItem, View } from "react-native";
-import { ActivityIndicator, Card, MD2Colors, Text } from "react-native-paper";
+import {
+  ActivityIndicator,
+  Button,
+  Card,
+  Dialog,
+  MD2Colors,
+  Portal,
+  Text,
+} from "react-native-paper";
 import { TopicCard } from "@/features/topics/TopicCard";
 import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
 import { TopicItem } from "@/features/topics/types";
+import { getTopicTitle } from "@/features/topics/utils";
 import { styles } from "./styles";
 
 type TopicsListViewProps = {
@@ -11,9 +21,11 @@ type TopicsListViewProps = {
   error: string | null;
   refresh: () => void;
   onEdit?: (topic: TopicItem) => void;
+  onDelete?: (topic: TopicItem) => Promise<void> | void;
   onPin?: (topic: TopicItem, action: TopicPinAction) => void;
   pinAction?: TopicPinAction;
   isTopicPinPending?: (topicId: string | number) => boolean;
+  isTopicDeletePending?: (topicId: string | number) => boolean;
   emptyText: string;
   isLoadingMore?: boolean;
   onEndReached?: () => void;
@@ -40,19 +52,49 @@ export const TopicsListView = ({
   error,
   refresh,
   onEdit,
+  onDelete,
   onPin,
   pinAction = "pin",
   isTopicPinPending,
+  isTopicDeletePending,
   emptyText,
   isLoadingMore = false,
   onEndReached,
   onEndReachedThreshold = 0.4,
 }: TopicsListViewProps) => {
+  const [topicToDelete, setTopicToDelete] = useState<TopicItem | null>(null);
+  const deleteTitle = useMemo(
+    () => (topicToDelete ? getTopicTitle(topicToDelete) : ""),
+    [topicToDelete]
+  );
+  const isDeletePending =
+    topicToDelete?.id != null
+      ? Boolean(isTopicDeletePending?.(topicToDelete.id))
+      : false;
+
+  const handleCloseDeleteDialog = () => {
+    if (isDeletePending) {
+      return;
+    }
+
+    setTopicToDelete(null);
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!topicToDelete || !onDelete) {
+      return;
+    }
+
+    await onDelete(topicToDelete);
+    setTopicToDelete(null);
+  };
+
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
     <TopicCard
       topic={item}
       index={index}
       onEdit={onEdit}
+      onDelete={onDelete ? setTopicToDelete : undefined}
       onPin={onPin}
       pinAction={pinAction}
       isPinLoading={item.id != null ? isTopicPinPending?.(item.id) : false}
@@ -111,6 +153,24 @@ export const TopicsListView = ({
         windowSize={7}
         removeClippedSubviews={true}
       />
+      <Portal>
+        <Dialog visible={Boolean(topicToDelete)} onDismiss={handleCloseDeleteDialog}>
+          <Dialog.Title>Delete topic?</Dialog.Title>
+          <Dialog.Content>
+            <Text variant="bodyMedium">
+              Are you sure you want to delete topic {deleteTitle ? `"${deleteTitle}"` : ""}?
+            </Text>
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={handleCloseDeleteDialog} disabled={isDeletePending}>
+              Cancel
+            </Button>
+            <Button onPress={handleDeleteConfirm} loading={isDeletePending}>
+              Confirm
+            </Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
     </View>
   );
 };
