@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
+import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
 import { TopicItem } from "@/features/topics/types";
 import { getTopicTitle } from "@/features/topics/utils";
 
@@ -9,7 +10,9 @@ type TopicCardProps = {
   index?: number;
   onDelete?: (topic: TopicItem) => void;
   onEdit?: (topic: TopicItem) => void;
-  onPin?: (topic: TopicItem) => void;
+  onPin?: (topic: TopicItem, action: TopicPinAction) => void;
+  pinAction?: TopicPinAction;
+  isPinLoading?: boolean;
 };
 
 const getTopicStats = (topic: TopicItem) => ({
@@ -18,12 +21,17 @@ const getTopicStats = (topic: TopicItem) => ({
   translate: topic.wordKnowTranslateCount,
 });
 
+const getPinIcon = (pinAction: TopicPinAction) =>
+  pinAction === "unpin" ? "pin-off-outline" : "pin-outline";
+
 export const TopicCard = ({
   topic,
   index,
   onDelete,
   onEdit,
   onPin,
+  pinAction = "pin",
+  isPinLoading = false,
 }: TopicCardProps) => {
   const theme = useTheme();
   const stats = getTopicStats(topic);
@@ -44,7 +52,7 @@ export const TopicCard = ({
 
   const handlePin = () => {
     handleCloseMenu();
-    onPin?.(topic);
+    onPin?.(topic, pinAction);
   };
 
   return (
@@ -94,19 +102,22 @@ export const TopicCard = ({
             <Menu.Item leadingIcon="delete-outline" onPress={handleDelete} title="Delete" />
             <Menu.Item leadingIcon="pencil" onPress={handleEdit} title="Edit" />
             <Menu.Item
-              leadingIcon={topic.fasten || topic.pinned ? "pin" : "pin-outline"}
+              leadingIcon={getPinIcon(pinAction)}
               onPress={handlePin}
-              title={topic.fasten || topic.pinned ? "Unpin" : "Pin"}
+              title={pinAction === "unpin" ? "Unpin" : "Pin"}
+              disabled={isPinLoading}
             />
           </Menu>
         ) : (
           <IconButton
-            icon={topic.fasten || topic.pinned ? "pin" : "pin-outline"}
+            icon={getPinIcon(pinAction)}
             size={20}
             mode="contained-tonal"
             containerColor={theme.colors.surfaceVariant}
             iconColor={theme.colors.onSurfaceVariant}
             onPress={handlePin}
+            disabled={isPinLoading}
+            loading={isPinLoading}
           />
         )}
       </Card.Content>

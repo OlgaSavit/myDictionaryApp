@@ -1,6 +1,7 @@
 import { FlatList, ListRenderItem, View } from "react-native";
 import { ActivityIndicator, Card, MD2Colors, Text } from "react-native-paper";
 import { TopicCard } from "@/features/topics/TopicCard";
+import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
 import { TopicItem } from "@/features/topics/types";
 import { styles } from "./styles";
 
@@ -10,6 +11,9 @@ type TopicsListViewProps = {
   error: string | null;
   refresh: () => void;
   onEdit?: (topic: TopicItem) => void;
+  onPin?: (topic: TopicItem, action: TopicPinAction) => void;
+  pinAction?: TopicPinAction;
+  isTopicPinPending?: (topicId: string | number) => boolean;
   emptyText: string;
   isLoadingMore?: boolean;
   onEndReached?: () => void;
@@ -36,13 +40,23 @@ export const TopicsListView = ({
   error,
   refresh,
   onEdit,
+  onPin,
+  pinAction = "pin",
+  isTopicPinPending,
   emptyText,
   isLoadingMore = false,
   onEndReached,
   onEndReachedThreshold = 0.4,
 }: TopicsListViewProps) => {
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
-    <TopicCard topic={item} index={index} onEdit={onEdit} />
+    <TopicCard
+      topic={item}
+      index={index}
+      onEdit={onEdit}
+      onPin={onPin}
+      pinAction={pinAction}
+      isPinLoading={item.id != null ? isTopicPinPending?.(item.id) : false}
+    />
   );
 
   const renderFooter = () => {

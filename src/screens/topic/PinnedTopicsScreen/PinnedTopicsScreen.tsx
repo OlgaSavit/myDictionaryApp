@@ -2,6 +2,7 @@ import ScreenLayout from "@/components/ui/layout/ScreenLayout";
 import { IconButton } from "@/components/ui/IconButton";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { useFastenedTopics } from "@/features/topics/hooks/useFastenedTopics";
+import { useTopicPin } from "@/features/topics/hooks/useTopicPin";
 import { TopicsListView } from "@/features/topics/TopicsListView";
 import { useTopicStore } from "@/store/topic/store";
 import { TopicItem } from "@/features/topics/types";
@@ -13,6 +14,7 @@ const PinnedTopicsScreen = () => {
   const navigation = useNavigation<TopicNavigation>();
   const onlyMy = useTopicStore((state) => state.onlyMy);
   const toggleOnlyMy = useTopicStore((state) => state.toggleOnlyMy);
+  const { toggleTopicPin, isTopicPinPending } = useTopicPin();
   const {
     topics,
     isLoading,
@@ -42,6 +44,9 @@ const PinnedTopicsScreen = () => {
         isLoadingMore={isLoadingMore}
         error={error}
         refresh={refresh}
+        onPin={toggleTopicPin}
+        pinAction="unpin"
+        isTopicPinPending={isTopicPinPending}
         emptyText="No pinned topics found"
         onEndReached={loadMore}
         onEdit={handleEditTopic}

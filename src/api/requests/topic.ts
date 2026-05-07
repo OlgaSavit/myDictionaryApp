@@ -48,3 +48,13 @@ export const updateTopicRequest = (topicId: string | number, payload: TopicPaylo
     langDirect: "en-uk",
     ...payload,
   });
+
+export const fastenTopicRequest = (topicId: string | number) =>
+  http.post(`/dictionary/topics/${topicId}/fasten`, {
+    langDirect: "en-uk",
+  });
+
+export const unfastenTopicRequest = (topicId: string | number) =>
+  http.post(`/dictionary/topics/${topicId}/unfasten`, {
+    langDirect: "en-uk",
+  });
