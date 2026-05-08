@@ -43,6 +43,22 @@ export const usePaginatedTopics = <TResponse,>({
   const isLoadingRef = useRef(false);
   const isLoadingMoreRef = useRef(false);
   const hasMoreRef = useRef(true);
+  const didInitResetRef = useRef(false);
+  const fetchPageRef = useRef(fetchPage);
+  const normalizeResponseRef = useRef(normalizeResponse);
+  const errorMessageRef = useRef(errorMessage);
+
+  useEffect(() => {
+    fetchPageRef.current = fetchPage;
+  }, [fetchPage]);
+
+  useEffect(() => {
+    normalizeResponseRef.current = normalizeResponse;
+  }, [normalizeResponse]);
+
+  useEffect(() => {
+    errorMessageRef.current = errorMessage;
+  }, [errorMessage]);
 
   const setFirstPageLoading = (value: boolean) => {
     isLoadingRef.current = value;
@@ -73,6 +89,11 @@ export const usePaginatedTopics = <TResponse,>({
   }, [enabled]);
 
   useEffect(() => {
+    if (!didInitResetRef.current) {
+      didInitResetRef.current = true;
+      return;
+    }
+
     if (!enabled) {
       return;
     }
@@ -85,7 +106,7 @@ export const usePaginatedTopics = <TResponse,>({
     setFirstPageLoading(true);
     setNextPageLoading(false);
     setReloadKey((prevState) => prevState + 1);
-  }, [enabled, ...resetDeps]);
+  }, resetDeps);
 
   useEffect(() => {
     if (!enabled) {
@@ -107,8 +128,8 @@ export const usePaginatedTopics = <TResponse,>({
           setNextPageLoading(true);
         }
 
-        const response = await fetchPage(page);
-        const normalizedResponse = normalizeResponse(response, page);
+        const response = await fetchPageRef.current(page);
+        const normalizedResponse = normalizeResponseRef.current(response, page);
 
         if (!isMounted || requestId !== requestIdRef.current) {
           return;
@@ -128,7 +149,7 @@ export const usePaginatedTopics = <TResponse,>({
         }
 
         console.log(fetchError);
-        setError(errorMessage);
+        setError(errorMessageRef.current);
 
         if (isFirstPage) {
           setTopics([]);
@@ -146,7 +167,7 @@ export const usePaginatedTopics = <TResponse,>({
     return () => {
       isMounted = false;
     };
-  }, [enabled, page, reloadKey, fetchPage, normalizeResponse, errorMessage]);
+  }, [enabled, page, reloadKey]);
 
   const loadMore = () => {
     if (
