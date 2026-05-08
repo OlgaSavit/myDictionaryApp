@@ -1,10 +1,11 @@
 import HomeScreen from "@/screens/home/HomeScreen";
 import { Icon, useTheme } from "react-native-paper";
 import { createMaterialBottomTabNavigator } from "react-native-paper/react-navigation";
-import TopicScreen from "@/screens/topic/TopicScreen/TopicScreen";
+import TopicListScreen from "@/screens/topic/TopicListScreen/TopicListScreen";
 import PinnedTopicsScreen from "@/screens/topic/PinnedTopicsScreen/PinnedTopicsScreen";
 import TopicFilterScreen from "@/screens/topic/TopicFilterScreen/TopicFilterScreen";
 import TopicFormScreen from "@/screens/topic/TopicFormScreen/TopicFormScreen";
+import { TopicScreen } from "@/screens/topic/TopicScreen/TopicScreen";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -15,6 +16,7 @@ import {
   TabsParamList,
   TopicStackParamList,
 } from "@/types/navigation";
+
 
 const Tab = createMaterialBottomTabNavigator<TabsParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
@@ -66,7 +68,7 @@ function TopicTabStack() {
     >
       <TopicStack.Screen
         name={APP_ROUTER_PATH.topicList}
-        component={TopicScreen}
+        component={TopicListScreen}
         options={{
           headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicList],
         }}
@@ -88,6 +90,13 @@ function TopicTabStack() {
       <TopicStack.Screen
         name={APP_ROUTER_PATH.topicForm}
         component={TopicFormScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicForm],
+        }}
+      />
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.topic}
+        component={TopicScreen}
         options={{
           headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicForm],
         }}

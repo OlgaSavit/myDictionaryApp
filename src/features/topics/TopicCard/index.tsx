@@ -23,6 +23,7 @@ type TopicCardProps = {
   onPin?: (topic: TopicItem, action: TopicPinAction) => void;
   pinAction?: TopicPinAction;
   isPinLoading?: boolean;
+  goToTopic?: (topic: TopicItem) => void;
 };
 
 const getTopicStats = (topic: TopicItem) => ({
@@ -40,6 +41,7 @@ export const TopicCard = ({
   onDelete,
   onEdit,
   onPin,
+                            goToTopic,
   pinAction = "pin",
   isPinLoading = false,
 }: TopicCardProps) => {
@@ -74,6 +76,7 @@ export const TopicCard = ({
   return (
     <>
       <Card
+        onPress={() => goToTopic?.(topic)}
         style={[
           styles.card,
           { backgroundColor: theme.colors.elevation.level2 },
@@ -175,7 +178,9 @@ export const TopicCard = ({
             onDismiss={handleCloseDescription}
           >
             <Dialog.Title>{getTopicTitle(topic, index)}</Dialog.Title>
-            <Dialog.ScrollArea style={{ paddingHorizontal: 0,paddingVertical:8 }}>
+            <Dialog.ScrollArea
+              style={{ paddingHorizontal: 0, paddingVertical: 8 }}
+            >
               <ScrollView>
                 <Dialog.Content>
                   <Text variant="bodyMedium">{description}</Text>

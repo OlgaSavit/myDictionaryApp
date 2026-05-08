@@ -4,6 +4,9 @@ export type GetTopicsRequestParams = {
   page: number;
   onlyMy?: boolean | 0 | 1;
 };
+export type GetCurrentTopicRequestParams = {
+  topicId: string;
+};
 
 export type TopicPayload = {
   title: string;
@@ -62,6 +65,12 @@ export const unfastenTopicRequest = (topicId: string | number) =>
 export const deleteTopicRequest = (topicId: string | number) =>
   http.delete(`/dictionary/topics/${topicId}`, {
     data: {
+      langDirect: "en-uk",
+    },
+  });
+export const getCurrentTopicRequest = ({ topicId }: GetCurrentTopicRequestParams) =>
+  http.get(`/dictionary/topics/${topicId}`, {
+    params: {
       langDirect: "en-uk",
     },
   });

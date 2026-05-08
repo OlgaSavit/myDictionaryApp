@@ -12,6 +12,7 @@ export type HomeStackParamList = {
 
 export type TopicStackParamList = {
   [APP_ROUTER_PATH.topicList]: undefined;
+  [APP_ROUTER_PATH.topic]: { topicId: string | number, topicTitle?: string };
   [APP_ROUTER_PATH.topicPinned]: undefined;
   [APP_ROUTER_PATH.topicFilter]: undefined;
   [APP_ROUTER_PATH.topicForm]:

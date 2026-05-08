@@ -14,6 +14,9 @@ import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
 import { TopicItem } from "@/features/topics/types";
 import { getTopicTitle } from "@/features/topics/utils";
 import { styles } from "./styles";
+import { APP_ROUTER_PATH } from "@/constants/router";
+import { useNavigation } from "@react-navigation/native";
+import { TopicNavigation } from "@/types/navigation";
 
 type TopicsListViewProps = {
   topics: TopicItem[];
@@ -62,6 +65,7 @@ export const TopicsListView = ({
   onEndReached,
   onEndReachedThreshold = 0.4,
 }: TopicsListViewProps) => {
+  const navigation = useNavigation<TopicNavigation>();
   const [topicToDelete, setTopicToDelete] = useState<TopicItem | null>(null);
   const deleteTitle = useMemo(
     () => (topicToDelete ? getTopicTitle(topicToDelete) : ""),
@@ -88,6 +92,9 @@ export const TopicsListView = ({
     await onDelete(topicToDelete);
     setTopicToDelete(null);
   };
+  const goToTopic = (topic: TopicItem) => {
+    navigation.navigate(APP_ROUTER_PATH.topic, { topicId: topic.id, topicTitle: topic.title });
+  };
 
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
     <TopicCard
@@ -98,6 +105,7 @@ export const TopicsListView = ({
       onPin={onPin}
       pinAction={pinAction}
       isPinLoading={item.id != null ? isTopicPinPending?.(item.id) : false}
+      goToTopic={goToTopic}
     />
   );
 
