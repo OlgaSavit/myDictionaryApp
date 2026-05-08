@@ -2,36 +2,17 @@ import { useCallback, useMemo } from "react";
 import { getTopicsRequest } from "@/api/requests/topic";
 import { usePaginatedTopics } from "@/features/topics/hooks/usePaginatedTopics";
 import {
-  NormalizedTopicsResponse,
   TopicItem,
   TopicsApiResponse,
 } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
 import { useUserStore } from "@/store/user/store";
+import {normalizeTopicsResponse} from "@/features/topics/utils";
 
 type UseTopicsParams = {
   onlyMy: boolean;
 };
 
-const normalizeTopicsResponse = (
-  response: TopicsApiResponse,
-  page: number
-): NormalizedTopicsResponse => {
-  const items = Array.isArray(response.data) ? response.data : [];
-  const currentPage =
-    typeof response.meta?.current_page === "number"
-      ? response.meta.current_page
-      : page;
-  const lastPage =
-    typeof response.meta?.last_page === "number"
-      ? response.meta.last_page
-      : currentPage;
-
-  return {
-    items,
-    hasMore: currentPage < lastPage,
-  };
-};
 
 export const useTopics = ({ onlyMy }: UseTopicsParams) => {
   const refreshVersion = useTopicStore((state) => state.refreshVersion);

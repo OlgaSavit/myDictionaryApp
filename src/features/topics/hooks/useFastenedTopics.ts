@@ -15,7 +15,7 @@ type UseFastenedTopicsParams = {
   enabled: boolean;
 };
 
-const normalizeFastenedTopicsResponse = (
+const normalizeTopicsResponse = (
   response: TopicsApiResponse,
   page: number
 ): NormalizedTopicsResponse => {
@@ -48,7 +48,7 @@ export const useFastenedTopics = ({ onlyMy, enabled }: UseFastenedTopicsParams) 
   );
   const normalizeResponse = useCallback(
     (response: TopicsApiResponse, page: number) =>
-      normalizeFastenedTopicsResponse(response, page),
+      normalizeTopicsResponse(response, page),
     []
   );
   const withIsMyTopic = useCallback(

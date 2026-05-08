@@ -4,6 +4,8 @@ import {
   TopicItem,
 } from "@/features/topics/types";
 
+type RequestMode = "idle" | "replace" | "append";
+
 type UsePaginatedTopicsParams<TResponse> = {
   enabled?: boolean;
   fetchPage: (page: number) => Promise<TResponse>;
@@ -13,6 +15,16 @@ type UsePaginatedTopicsParams<TResponse> = {
   ) => NormalizedTopicsResponse;
   errorMessage: string;
   resetDeps?: DependencyList;
+};
+
+export type UsePaginatedTopicsResult = {
+  topics: TopicItem[];
+  isLoading: boolean;
+  isLoadingMore: boolean;
+  hasMore: boolean;
+  error: string | null;
+  loadMore: () => void;
+  refresh: () => void;
 };
 
 const mergeTopics = (previousTopics: TopicItem[], nextTopics: TopicItem[]) => {
@@ -33,169 +45,136 @@ export const usePaginatedTopics = <TResponse,>({
   resetDeps = [],
 }: UsePaginatedTopicsParams<TResponse>) => {
   const [topics, setTopics] = useState<TopicItem[]>([]);
-  const [page, setPage] = useState(1);
-  const [reloadKey, setReloadKey] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const requestIdRef = useRef(0);
-  const isLoadingRef = useRef(false);
-  const isLoadingMoreRef = useRef(false);
-  const hasMoreRef = useRef(true);
-  const didInitResetRef = useRef(false);
-  const fetchPageRef = useRef(fetchPage);
-  const normalizeResponseRef = useRef(normalizeResponse);
-  const errorMessageRef = useRef(errorMessage);
+  const paginationRef = useRef<{
+    page: number;
+    hasMore: boolean;
+    requestMode: RequestMode;
+  }>({
+    page: 1,
+    hasMore: true,
+    requestMode: "idle",
+  });
+  const didMountRef = useRef(false);
 
-  useEffect(() => {
-    fetchPageRef.current = fetchPage;
-  }, [fetchPage]);
-
-  useEffect(() => {
-    normalizeResponseRef.current = normalizeResponse;
-  }, [normalizeResponse]);
-
-  useEffect(() => {
-    errorMessageRef.current = errorMessage;
-  }, [errorMessage]);
-
-  const setFirstPageLoading = (value: boolean) => {
-    isLoadingRef.current = value;
-    setIsLoading(value);
+  const setRequestMode = (mode: RequestMode) => {
+    paginationRef.current.requestMode = mode;
+    setIsLoading(mode === "replace");
+    setIsLoadingMore(mode === "append");
   };
 
-  const setNextPageLoading = (value: boolean) => {
-    isLoadingMoreRef.current = value;
-    setIsLoadingMore(value);
+  const resetList = () => {
+    setTopics([]);
+    setHasMore(true);
+    setError(null);
+    paginationRef.current.page = 1;
+    paginationRef.current.hasMore = true;
+    setRequestMode("idle");
   };
 
-  const setHasMoreState = (value: boolean) => {
-    hasMoreRef.current = value;
-    setHasMore(value);
+  const loadPage = async (pageToLoad: number, mode: "replace" | "append") => {
+    if (!enabled) {
+      return;
+    }
+
+    if (mode === "append") {
+      if (
+        paginationRef.current.requestMode !== "idle" ||
+        !paginationRef.current.hasMore
+      ) {
+        return;
+      }
+    } else {
+      setError(null);
+    }
+
+    setRequestMode(mode);
+    const requestId = ++requestIdRef.current;
+
+    try {
+      const response = await fetchPage(pageToLoad);
+      const normalizedResponse = normalizeResponse(response, pageToLoad);
+
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
+
+      setTopics((prevTopics) =>
+        mode === "append"
+          ? mergeTopics(prevTopics, normalizedResponse.items)
+          : normalizedResponse.items
+      );
+      setHasMore(normalizedResponse.hasMore);
+      setError(null);
+      paginationRef.current.page = pageToLoad;
+      paginationRef.current.hasMore = normalizedResponse.hasMore;
+    } catch (fetchError) {
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
+
+
+      if (mode === "replace") {
+        setTopics([]);
+      }
+
+      setError(errorMessage);
+    } finally {
+      if (requestId !== requestIdRef.current) {
+        return;
+      }
+
+      setRequestMode("idle");
+    }
+  };
+
+  const reloadFirstPage = () => {
+    requestIdRef.current += 1;
+    resetList();
+    loadPage(1, "replace");
   };
 
   useEffect(() => {
     if (!enabled) {
       requestIdRef.current += 1;
-      setTopics([]);
-      setPage(1);
-      setHasMoreState(true);
-      setFirstPageLoading(false);
-      setNextPageLoading(false);
-      setError(null);
+      resetList();
       return;
     }
+
+    reloadFirstPage();
   }, [enabled]);
 
   useEffect(() => {
-    if (!didInitResetRef.current) {
-      didInitResetRef.current = true;
-      return;
-    }
-
     if (!enabled) {
       return;
     }
 
-    requestIdRef.current += 1;
-    setTopics([]);
-    setPage(1);
-    setHasMoreState(true);
-    setError(null);
-    setFirstPageLoading(true);
-    setNextPageLoading(false);
-    setReloadKey((prevState) => prevState + 1);
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+
+    reloadFirstPage();
   }, resetDeps);
-
-  useEffect(() => {
-    if (!enabled) {
-      return;
-    }
-
-    let isMounted = true;
-    const requestId = ++requestIdRef.current;
-
-    const fetchTopics = async () => {
-      const isFirstPage = page === 1;
-
-      try {
-        setError(null);
-
-        if (isFirstPage) {
-          setFirstPageLoading(true);
-        } else {
-          setNextPageLoading(true);
-        }
-
-        const response = await fetchPageRef.current(page);
-        const normalizedResponse = normalizeResponseRef.current(response, page);
-
-        if (!isMounted || requestId !== requestIdRef.current) {
-          return;
-        }
-
-        setHasMoreState(normalizedResponse.hasMore);
-        setTopics((prevState) => {
-          if (isFirstPage) {
-            return normalizedResponse.items;
-          }
-
-          return mergeTopics(prevState, normalizedResponse.items);
-        });
-      } catch (fetchError) {
-        if (!isMounted || requestId !== requestIdRef.current) {
-          return;
-        }
-
-        console.log(fetchError);
-        setError(errorMessageRef.current);
-
-        if (isFirstPage) {
-          setTopics([]);
-        }
-      } finally {
-        if (isMounted && requestId === requestIdRef.current) {
-          setFirstPageLoading(false);
-          setNextPageLoading(false);
-        }
-      }
-    };
-
-    fetchTopics();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [enabled, page, reloadKey]);
-
-  const loadMore = () => {
-    if (
-      !enabled ||
-      isLoadingRef.current ||
-      isLoadingMoreRef.current ||
-      !hasMoreRef.current
-    ) {
-      return;
-    }
-
-    setNextPageLoading(true);
-    setPage((prevState) => prevState + 1);
-  };
 
   const refresh = () => {
     if (!enabled) {
       return;
     }
 
-    requestIdRef.current += 1;
-    setError(null);
-    setHasMoreState(true);
-    setFirstPageLoading(true);
-    setNextPageLoading(false);
-    setTopics([]);
-    setPage(1);
-    setReloadKey((prevState) => prevState + 1);
+    reloadFirstPage();
+  };
+
+  const loadMore = () => {
+    if (!enabled) {
+      return;
+    }
+
+    loadPage(paginationRef.current.page + 1, "append");
   };
 
   return {

@@ -1,4 +1,4 @@
-import { TopicItem } from "@/features/topics/types";
+import { NormalizedTopicsResponse, TopicItem, TopicsApiResponse } from "@/features/topics/types";
 
 export const getTopicTitle = (topic: TopicItem, index?: number) =>
   topic.title ?? topic.name ?? topic.topic ?? `Topic ${index ? index + 1 : 1}`;
@@ -52,4 +52,23 @@ export const isTopicPinned = (
   }
 
   return Boolean(fallback);
+};
+export const normalizeTopicsResponse = (
+  response: TopicsApiResponse,
+  page: number
+): NormalizedTopicsResponse => {
+  const items = Array.isArray(response.data) ? response.data : [];
+  const currentPage =
+    typeof response.meta?.current_page === "number"
+      ? response.meta.current_page
+      : page;
+  const lastPage =
+    typeof response.meta?.last_page === "number"
+      ? response.meta.last_page
+      : currentPage;
+
+  return {
+    items,
+    hasMore: currentPage < lastPage,
+  };
 };
