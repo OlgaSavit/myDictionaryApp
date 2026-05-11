@@ -40,19 +40,42 @@ export type SharesItem={
   topicId:number;
   updatedAt:string;
 }
+export type TopicWordItem = {
+  id?: number | string;
+  createdAt?: string;
+  updatedAt?: string;
+  word?: string;
+  title?: string;
+  name?: string;
+  value?: string;
+  [key: string]: unknown;
+}
+
 export type TopicItem = {
-  createdAt: string;
-  description: string;
-  id: number;
+  createdAt?: string;
+  description?: string;
+  id: number | string;
   image?: string;
-  shares: SharesItem[];
+  isMyTopic?: boolean;
+  name?: string;
+  topic?: string;
+  subtitle?: string;
+  fasten?: boolean;
+  fastened?: boolean | number | string;
+  pinned?: boolean;
+  isPinned?: boolean | number | string;
+  isFastened?: boolean | number | string;
+  is_fasten?: boolean | number | string;
+  is_pinned?: boolean | number | string;
+  shares?: SharesItem[];
   title: string;
-  updatedAt: string;
-  userId: number;
-  wordKnowTranslateCount: number;
-  words: [];
-  wordsCount: number;
-  wordsDoneCount: number;
+  updatedAt?: string;
+  userId?: number;
+  user_id?: string | number;
+  wordKnowTranslateCount?: number;
+  words?: TopicWordItem[];
+  wordsCount?: number;
+  wordsDoneCount?: number;
 };
 
 export type TopicsApiResponse = {
