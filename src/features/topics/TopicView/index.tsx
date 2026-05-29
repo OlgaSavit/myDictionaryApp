@@ -1,21 +1,22 @@
 import { useMemo } from "react";
-import { FlatList, View } from "react-native";
-import { Card, Text, useTheme } from "react-native-paper";
+import { FlatList } from "react-native";
+import {  Text, useTheme } from "react-native-paper";
 import { useCurrentTopic } from "@/features/topics/hooks/useCurrentTopic";
-import { TopicWordItem } from "@/features/topics/types";
+import { WordItemType } from "@/features/topics/types";
+import { WordCard } from "@/features/words/WordCard";
 
 type TopicViewProps = {
   topicId: string;
   sortMode: "alphabetical" | "latest";
 };
 
-const getWordLabel = (word: TopicWordItem) => {
-  const rawValue = word.word ?? word.title ?? word.name ?? word.value;
+const getWordLabel = (word: WordItemType) => {
+  const rawValue = word.word
 
   return typeof rawValue === "string" ? rawValue.trim() : "";
 };
 
-const getWordTimestamp = (word: TopicWordItem) => {
+const getWordTimestamp = (word: WordItemType) => {
   const rawDate = word.updatedAt ?? word.createdAt;
 
   if (typeof rawDate === "string") {
@@ -60,15 +61,9 @@ export const TopicView = ({ topicId, sortMode }: TopicViewProps) => {
     <FlatList
       data={sortedWords}
       keyExtractor={(item, index) => String(item.id ?? `${getWordLabel(item)}-${index}`)}
-      contentContainerStyle={{ gap: 12, paddingBottom: 24 }}
+      contentContainerStyle={{ gap: 12, paddingVertical: 24,paddingHorizontal:16 }}
       ListEmptyComponent={<Text>No words yet.</Text>}
-      renderItem={({ item }) => (
-        <Card mode="contained">
-          <Card.Content>
-            <Text variant="titleMedium">{getWordLabel(item) || "Untitled word"}</Text>
-          </Card.Content>
-        </Card>
-      )}
+      renderItem={(item)=><WordCard word={item.item}/>}
     />
   );
 };

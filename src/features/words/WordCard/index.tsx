@@ -1,0 +1,160 @@
+import { useState } from "react";
+import { View } from "react-native";
+import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
+import { WordItemType } from "@/features/topics/types";
+import { PROGRESS_COLORS } from "@/constants/colors";
+import { PROGRESS_STATUS } from "@/constants/status";
+import { getStyles } from "./styles";
+
+type Props = {
+  word: WordItemType;
+  onPlayVoice?: (url: string) => void;
+  onEdit?: (word: WordItemType) => void;
+  onDelete?: (word: WordItemType) => void;
+  onToggleFavorite?: (word: WordItemType) => void;
+  onChangeStatus?: (word: WordItemType, status: string) => void;
+};
+
+export const WordCard = ({
+  word,
+  onPlayVoice,
+  onEdit,
+  onDelete,
+  onToggleFavorite,
+  onChangeStatus,
+}: Props) => {
+  const theme = useTheme();
+  const styles = getStyles(theme);
+  const [menuVisible, setMenuVisible] = useState(false);
+  const [statusMenuVisible, setStatusMenuVisible] = useState(false);
+  const isFavorite = word.marker === "star-yellow";
+
+  return (
+    <Card mode="contained" style={styles.card}>
+      <Card.Content style={styles.content}>
+        <View style={styles.topRow}>
+          <Menu
+            visible={statusMenuVisible}
+            onDismiss={() => setStatusMenuVisible(false)}
+            anchor={
+              <View
+                style={[
+                  styles.statusRow,
+                  {
+                    backgroundColor:
+                      (PROGRESS_COLORS[word.status as keyof typeof PROGRESS_COLORS] ?? "#000") + "43",
+                  },
+                ]}
+              >
+                <View
+                  style={[
+                    styles.statusDot,
+                    {
+                      backgroundColor:
+                        PROGRESS_COLORS[
+                          word.status as keyof typeof PROGRESS_COLORS
+                        ],
+                    },
+                  ]}
+                />
+                <Text
+                  variant="bodySmall"
+                  style={styles.statusText}
+                  onPress={() => setStatusMenuVisible(true)}
+                >
+                  {word.status}
+                </Text>
+              </View>
+            }
+          >
+            {Object.values(PROGRESS_STATUS)
+              .filter((status) => status !== word.status)
+              .map((status) => {
+                const color = PROGRESS_COLORS[status as keyof typeof PROGRESS_COLORS];
+                return (
+                  <Menu.Item
+                    key={status}
+                    title={status}
+                    leadingIcon={() => (
+                      <View style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center" }}>
+                        <View style={[styles.statusDot, { backgroundColor: color }]} />
+                      </View>
+                    )}
+                    onPress={() => {
+                      setStatusMenuVisible(false);
+                      onChangeStatus?.(word, status);
+                    }}
+                  />
+                );
+              })}
+          </Menu>
+
+          <View style={styles.topActions}>
+            {word.voice ? (
+              <IconButton
+                icon="volume-high"
+                size={20}
+                onPress={() => onPlayVoice?.(word.voice!)}
+              />
+            ) : null}
+            <IconButton
+              icon={isFavorite ? "star" : "star-outline"}
+              size={20}
+              iconColor={isFavorite ? theme.colors.primary : undefined}
+              onPress={() => onToggleFavorite?.(word)}
+            />
+          </View>
+        </View>
+
+        <View style={styles.bodyRow}>
+          <View style={styles.textBlock}>
+            <View style={styles.wordRow}>
+              <Text variant="titleMedium" style={styles.wordText}>
+                {word.word}
+              </Text>
+              {word.wordPhonetic ? (
+                <Text variant="bodySmall" style={styles.phoneticText}>
+                  [{word.wordPhonetic}]
+                </Text>
+              ) : null}
+            </View>
+
+            <Text variant="bodyMedium" style={styles.translateText}>
+              {word.wordTranslate}
+            </Text>
+          </View>
+
+          <Menu
+            visible={menuVisible}
+            onDismiss={() => setMenuVisible(false)}
+            anchor={
+              <IconButton
+                icon="dots-vertical"
+                size={20}
+                style={styles.menuButton}
+                onPress={() => setMenuVisible(true)}
+              />
+            }
+          >
+            <Menu.Item
+              leadingIcon="pencil-outline"
+              title="Редагувати"
+              onPress={() => {
+                setMenuVisible(false);
+                onEdit?.(word);
+              }}
+            />
+            <Menu.Item
+              leadingIcon="delete-outline"
+              title="Видалити"
+              onPress={() => {
+                setMenuVisible(false);
+                onDelete?.(word);
+              }}
+            />
+          </Menu>
+        </View>
+      </Card.Content>
+    </Card>
+  );
+};

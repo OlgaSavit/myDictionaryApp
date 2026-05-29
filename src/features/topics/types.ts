@@ -40,16 +40,22 @@ export type SharesItem={
   topicId:number;
   updatedAt:string;
 }
-export type TopicWordItem = {
-  id?: number | string;
-  createdAt?: string;
-  updatedAt?: string;
-  word?: string;
-  title?: string;
-  name?: string;
-  value?: string;
-  [key: string]: unknown;
-}
+export type WordItemType = {
+  createdAt: string;
+  emoji: string | null;
+  id: number;
+  image: string | null;
+  langDirect: string;
+  marker: string;
+  status: string;
+  updatedAt: string;
+  userId: number;
+  version: number;
+  voice: string | null;
+  word: string;
+  wordPhonetic: string | null;
+  wordTranslate: string;
+};
 
 export type TopicItem = {
   createdAt?: string;
@@ -73,7 +79,7 @@ export type TopicItem = {
   userId?: number;
   user_id?: string | number;
   wordKnowTranslateCount?: number;
-  words?: TopicWordItem[];
+  words?: WordItemType[];
   wordsCount?: number;
   wordsDoneCount?: number;
 };
