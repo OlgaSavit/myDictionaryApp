@@ -43,14 +43,14 @@ export const TopicMenu = ({ onClose }: Props) => {
       />
       <Menu.Item
         onPress={() => setShowWord(!showWord)}
-        title={<SwitchComponent label={"Show word"} value={showWord} />}
+        title={<SwitchComponent label={"Hide word"} value={showWord} />}
       ></Menu.Item>
       <Menu.Item
         onPress={() => {
           setShowTranslation(!showTranslation);
         }}
         title={
-          <SwitchComponent label={"Show translation"} value={showTranslation} />
+          <SwitchComponent label={"Hide translation"} value={showTranslation} />
         }
       />
       <Menu.Item

@@ -5,6 +5,7 @@ import { WordItemType } from "@/features/topics/types";
 import { PROGRESS_COLORS } from "@/constants/colors";
 import { PROGRESS_STATUS } from "@/constants/status";
 import { getStyles } from "./styles";
+import { useAudioPlayer } from "./useAudioPlayer";
 
 type Props = {
   word: WordItemType;
@@ -27,7 +28,13 @@ export const WordCard = ({
   const styles = getStyles(theme);
   const [menuVisible, setMenuVisible] = useState(false);
   const [statusMenuVisible, setStatusMenuVisible] = useState(false);
+  const { isPlaying, playAudio } = useAudioPlayer();
   const isFavorite = word.marker === "star-yellow";
+
+  const handlePlayVoice = (url: string) => {
+    onPlayVoice?.(url);
+    playAudio(url);
+  };
 
   return (
     <Card mode="contained" style={styles.card}>
@@ -92,9 +99,10 @@ export const WordCard = ({
           <View style={styles.topActions}>
             {word.voice ? (
               <IconButton
-                icon="volume-high"
+                icon={isPlaying ? "volume-off" : "volume-high"}
                 size={20}
-                onPress={() => onPlayVoice?.(word.voice!)}
+                disabled={isPlaying}
+                onPress={() => handlePlayVoice(word.voice!)}
               />
             ) : null}
             <IconButton
