@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
+import { BlurView } from "expo-blur";
 import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
 import { WordItemType } from "@/features/topics/types";
 import { PROGRESS_COLORS } from "@/constants/colors";
@@ -14,6 +15,8 @@ type Props = {
   onDelete?: (word: WordItemType) => void;
   onToggleFavorite?: (word: WordItemType) => void;
   onChangeStatus?: (word: WordItemType, status: string) => void;
+  wordVisible?: boolean;
+  translationVisible?: boolean;
 };
 
 export const WordCard = ({
@@ -23,6 +26,8 @@ export const WordCard = ({
   onDelete,
   onToggleFavorite,
   onChangeStatus,
+  wordVisible = true,
+  translationVisible = true,
 }: Props) => {
   const theme = useTheme();
   const styles = getStyles(theme);
@@ -49,7 +54,9 @@ export const WordCard = ({
                   styles.statusRow,
                   {
                     backgroundColor:
-                      (PROGRESS_COLORS[word.status as keyof typeof PROGRESS_COLORS] ?? "#000") + "43",
+                      (PROGRESS_COLORS[
+                        word.status as keyof typeof PROGRESS_COLORS
+                      ] ?? "#000") + "43",
                   },
                 ]}
               >
@@ -77,14 +84,17 @@ export const WordCard = ({
             {Object.values(PROGRESS_STATUS)
               .filter((status) => status !== word.status)
               .map((status) => {
-                const color = PROGRESS_COLORS[status as keyof typeof PROGRESS_COLORS];
+                const color =
+                  PROGRESS_COLORS[status as keyof typeof PROGRESS_COLORS];
                 return (
                   <Menu.Item
                     key={status}
                     title={status}
                     leadingIcon={() => (
-                      <View style={{ width: 24, height: 24, alignItems: "center", justifyContent: "center" }}>
-                        <View style={[styles.statusDot, { backgroundColor: color }]} />
+                      <View style={styles.statusIconWrapper}>
+                        <View
+                          style={[styles.statusDot, { backgroundColor: color }]}
+                        />
                       </View>
                     )}
                     onPress={() => {
@@ -117,19 +127,37 @@ export const WordCard = ({
         <View style={styles.bodyRow}>
           <View style={styles.textBlock}>
             <View style={styles.wordRow}>
-              <Text variant="titleMedium" style={styles.wordText}>
-                {word.word}
-              </Text>
-              {word.wordPhonetic ? (
-                <Text variant="bodySmall" style={styles.phoneticText}>
-                  [{word.wordPhonetic}]
+              <View style={styles.wordRowWrapper}>
+                <Text variant="titleMedium" style={styles.wordText}>
+                  {word.word}
                 </Text>
-              ) : null}
+                {word.wordPhonetic ? (
+                  <Text variant="bodySmall" style={styles.phoneticText}>
+                    [{word.wordPhonetic}]
+                  </Text>
+                ) : null}
+                {!wordVisible && (
+                  <BlurView
+                    intensity={50}
+                    tint="regular"
+                    style={styles.wordBlurOverlay}
+                  />
+                )}
+              </View>
             </View>
 
-            <Text variant="bodyMedium" style={styles.translateText}>
-              {word.wordTranslate}
-            </Text>
+            <View style={styles.translateWrapper}>
+              <Text variant="bodyMedium" style={styles.translateText}>
+                {word.wordTranslate}
+              </Text>
+              {!translationVisible && (
+                <BlurView
+                  intensity={50}
+                  tint="regular"
+                  style={styles.wordBlurOverlay}
+                />
+              )}
+            </View>
           </View>
 
           <Menu

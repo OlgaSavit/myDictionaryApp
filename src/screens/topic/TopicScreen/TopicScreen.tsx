@@ -15,6 +15,16 @@ export const TopicScreen = ({ route,navigation }: Props) => {
   const { topicId, topicTitle } = route.params;
   const { menuVisible, onToggleMenu, onCloseMenu } = useTopicMenu();
   const [sortMode, setSortMode] = useState<"alphabetical" | "latest">("alphabetical");
+  const [visibleState, setVisibleState] = useState<Record<"word" | "translation", boolean>>({
+    word:true,
+    translation:true,
+  });
+  const toggleVisibleState = ({key}: {key: "word" | "translation"}) => {
+    setVisibleState((prevState) => ({
+      ...prevState,
+      [key]: !prevState[key],
+    }));
+  }
 
   const handleToggleSortMode = () => {
     setSortMode((currentSortMode) =>
@@ -46,9 +56,21 @@ export const TopicScreen = ({ route,navigation }: Props) => {
   });
   return (
     <View style={{ flex: 1 }}>
-      {menuVisible&& <TopicMenu onClose={onCloseMenu}/>}
+      {menuVisible && (
+        <TopicMenu
+          onClose={onCloseMenu}
+          wordVisible={visibleState.word}
+          translationVisible={visibleState.translation}
+          toggleVisibleState={toggleVisibleState}
+        />
+      )}
       <ScreenLayout>
-        <TopicView topicId={String(topicId)} sortMode={sortMode} />
+        <TopicView
+          topicId={String(topicId)}
+          sortMode={sortMode}
+          wordVisible={visibleState.word}
+          translationVisible={visibleState.translation}
+        />
       </ScreenLayout>
     </View>
   );

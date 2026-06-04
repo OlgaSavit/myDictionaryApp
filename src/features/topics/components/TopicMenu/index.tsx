@@ -5,7 +5,10 @@ import { useState } from "react";
 
 type Props = {
   onClose: () => void;
-}
+  wordVisible: boolean;
+  translationVisible: boolean;
+  toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
+};
 type SwitchProps = {
   label: string;
   value: boolean;
@@ -23,7 +26,12 @@ const SwitchComponent = ({ label, value }: SwitchProps) => {
   );
 };
 
-export const TopicMenu = ({ onClose }: Props) => {
+export const TopicMenu = ({
+  onClose,
+  wordVisible,
+  translationVisible,
+  toggleVisibleState,
+}: Props) => {
   const theme = useTheme();
   const styles = getStyles(theme);
   const [showWord, setShowWord] = useState<boolean>(false);
@@ -31,26 +39,23 @@ export const TopicMenu = ({ onClose }: Props) => {
 
   return (
     <View style={styles.wrapper}>
-      <Menu.Item
-        leadingIcon="plus"
-        onPress={() => {}}
-        title="Create Topic"
-      />
+      <Menu.Item leadingIcon="plus" onPress={() => {}} title="Create Topic" />
       <Menu.Item
         leadingIcon="book-plus-multiple-outline"
         onPress={() => {}}
         title="Create by Topic"
       />
       <Menu.Item
-        onPress={() => setShowWord(!showWord)}
-        title={<SwitchComponent label={"Hide word"} value={showWord} />}
+        onPress={() => toggleVisibleState({ key: "word" })}
+        title={<SwitchComponent label={"Show word"} value={wordVisible} />}
       ></Menu.Item>
       <Menu.Item
-        onPress={() => {
-          setShowTranslation(!showTranslation);
-        }}
+        onPress={() => toggleVisibleState({ key: "translation" })}
         title={
-          <SwitchComponent label={"Hide translation"} value={showTranslation} />
+          <SwitchComponent
+            label={"Show translation"}
+            value={translationVisible}
+          />
         }
       />
       <Menu.Item

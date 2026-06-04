@@ -22,10 +22,10 @@ export const getStyles = (theme: MD3Theme) =>
       flexDirection: "row",
       alignItems: "center",
       gap: 6,
-      paddingHorizontal:8,
-      paddingVertical:2,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
       borderRadius: 6,
-      overflow: 'hidden'
+      overflow: "hidden",
     },
     statusDot: {
       width: 8,
@@ -48,20 +48,44 @@ export const getStyles = (theme: MD3Theme) =>
     textBlock: {
       flex: 1,
     },
-    wordRow: {
+    wordRowWrapper: {
+      position: "relative",
+      overflow: "hidden",
+      borderRadius: 4,
+      alignSelf: "flex-start",
       flexDirection: "row",
       alignItems: "baseline",
       flexWrap: "wrap",
       gap: 6,
     },
+    wordBlurOverlay: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+    },
+    statusIconWrapper: {
+      width: 24,
+      height: 24,
+      alignItems: "center",
+      justifyContent: "center",
+    },
+    wordRow: {},
     wordText: {
       fontWeight: "700",
     },
     phoneticText: {
       color: theme.colors.outline,
     },
-    translateText: {
+    translateWrapper: {
+      position: "relative",
+      overflow: "hidden",
+      borderRadius: 4,
+      alignSelf: "flex-start",
       marginTop: 2,
+    },
+    translateText: {
       color: theme.colors.onSurfaceVariant,
     },
     menuButton: {

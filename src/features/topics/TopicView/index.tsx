@@ -8,6 +8,8 @@ import { WordCard } from "@/features/words/WordCard";
 type TopicViewProps = {
   topicId: string;
   sortMode: "alphabetical" | "latest";
+  wordVisible: boolean;
+  translationVisible: boolean;
 };
 
 const getWordLabel = (word: WordItemType) => {
@@ -35,7 +37,7 @@ const getWordTimestamp = (word: WordItemType) => {
   return Number.isNaN(parsedId) ? 0 : parsedId;
 };
 
-export const TopicView = ({ topicId, sortMode }: TopicViewProps) => {
+export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: TopicViewProps) => {
   const { topic, isLoading } = useCurrentTopic({ topicId });
 
   const theme = useTheme();
@@ -60,10 +62,22 @@ export const TopicView = ({ topicId, sortMode }: TopicViewProps) => {
   return (
     <FlatList
       data={sortedWords}
-      keyExtractor={(item, index) => String(item.id ?? `${getWordLabel(item)}-${index}`)}
-      contentContainerStyle={{ gap: 12, paddingVertical: 24,paddingHorizontal:16 }}
+      keyExtractor={(item, index) =>
+        String(item.id ?? `${getWordLabel(item)}-${index}`)
+      }
+      contentContainerStyle={{
+        gap: 12,
+        paddingVertical: 24,
+        paddingHorizontal: 16,
+      }}
       ListEmptyComponent={<Text>No words yet.</Text>}
-      renderItem={(item)=><WordCard word={item.item}/>}
+      renderItem={(item) => (
+        <WordCard
+          word={item.item}
+          wordVisible={wordVisible}
+          translationVisible={translationVisible}
+        />
+      )}
     />
   );
 };
