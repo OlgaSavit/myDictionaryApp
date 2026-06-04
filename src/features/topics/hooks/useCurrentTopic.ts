@@ -1,5 +1,5 @@
 import { getCurrentTopicRequest } from "@/api/requests/topic";
-import { updateWordMarkerRequest } from "@/api/requests/words";
+import { updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
 import { useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
 
@@ -55,5 +55,31 @@ export const useCurrentTopic = ({topicId}:Props) => {
     }
   };
 
-  return { topic, isLoading, toggleWordMarker };
+  const changeWordStatus = async (word: WordItemType, status: string) => {
+    setTopic((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        words: prev.words?.map((w) =>
+          w.id === word.id ? { ...w, status } : w
+        ),
+      };
+    });
+
+    try {
+      await updateWordStatusRequest(word.id, status);
+    } catch (e) {
+      setTopic((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          words: prev.words?.map((w) =>
+            w.id === word.id ? { ...w, status: word.status } : w
+          ),
+        };
+      });
+    }
+  };
+
+  return { topic, isLoading, toggleWordMarker, changeWordStatus };
 };

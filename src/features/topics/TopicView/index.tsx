@@ -38,7 +38,7 @@ const getWordTimestamp = (word: WordItemType) => {
 };
 
 export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: TopicViewProps) => {
-  const { topic, isLoading, toggleWordMarker } = useCurrentTopic({ topicId });
+  const { topic, isLoading, toggleWordMarker, changeWordStatus } = useCurrentTopic({ topicId });
 
   const theme = useTheme();
   const sortedWords = useMemo(() => {
@@ -77,6 +77,7 @@ export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: 
           wordVisible={wordVisible}
           translationVisible={translationVisible}
           onToggleFavorite={toggleWordMarker}
+          onChangeStatus={changeWordStatus}
         />
       )}
     />
