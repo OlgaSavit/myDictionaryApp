@@ -1,6 +1,7 @@
 import { getCurrentTopicRequest } from "@/api/requests/topic";
+import { updateWordMarkerRequest } from "@/api/requests/words";
 import { useEffect, useState } from "react";
-import { TopicItem } from "@/features/topics/types";
+import { TopicItem, WordItemType } from "@/features/topics/types";
 
 type Props={
   topicId:string;
@@ -25,5 +26,34 @@ export const useCurrentTopic = ({topicId}:Props) => {
   useEffect(() => {
     fetchTopic();
   },[])
-  return { topic, isLoading };
+
+  const toggleWordMarker = async (word: WordItemType) => {
+    const newMarker = word.marker === "star-yellow" ? "star-blank" : "star-yellow";
+
+    setTopic((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        words: prev.words?.map((w) =>
+          w.id === word.id ? { ...w, marker: newMarker } : w
+        ),
+      };
+    });
+
+    try {
+      await updateWordMarkerRequest(word.id, newMarker);
+    } catch (e) {
+      setTopic((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          words: prev.words?.map((w) =>
+            w.id === word.id ? { ...w, marker: word.marker } : w
+          ),
+        };
+      });
+    }
+  };
+
+  return { topic, isLoading, toggleWordMarker };
 };
