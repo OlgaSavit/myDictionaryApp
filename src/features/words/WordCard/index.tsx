@@ -4,7 +4,7 @@ import { BlurView } from "expo-blur";
 import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
 import { WordItemType } from "@/features/topics/types";
 import { PROGRESS_COLORS } from "@/constants/colors";
-import { PROGRESS_STATUS } from "@/constants/status";
+import { CHANGEABLE_STATUSES } from "@/constants/status";
 import { getStyles } from "./styles";
 import { useAudioPlayer } from "./useAudioPlayer";
 
@@ -81,7 +81,7 @@ export const WordCard = ({
               </View>
             }
           >
-            {Object.values(PROGRESS_STATUS)
+            {CHANGEABLE_STATUSES
               .filter((status) => status !== word.status)
               .map((status) => {
                 const color =
@@ -174,7 +174,7 @@ export const WordCard = ({
           >
             <Menu.Item
               leadingIcon="pencil-outline"
-              title="Редагувати"
+              title="Edit"
               onPress={() => {
                 setMenuVisible(false);
                 onEdit?.(word);
@@ -182,7 +182,7 @@ export const WordCard = ({
             />
             <Menu.Item
               leadingIcon="delete-outline"
-              title="Видалити"
+              title="Remove"
               onPress={() => {
                 setMenuVisible(false);
                 onDelete?.(word);

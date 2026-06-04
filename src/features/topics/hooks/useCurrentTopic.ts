@@ -1,7 +1,16 @@
 import { getCurrentTopicRequest } from "@/api/requests/topic";
 import { updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
+import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
+
+const extractErrorMessage = (e: unknown): string => {
+  if (isAxiosError(e)) {
+    return e.response?.data?.message ?? e.message;
+  }
+  if (e instanceof Error) return e.message;
+  return "An unknown error occurred";
+};
 
 type Props={
   topicId:string;
@@ -9,6 +18,7 @@ type Props={
 export const useCurrentTopic = ({topicId}:Props) => {
   const [topic, setTopic] = useState<TopicItem | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
   async function fetchTopic() {
     try {
       setIsLoading(true);
@@ -52,6 +62,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
           ),
         };
       });
+      setError(extractErrorMessage(e));
     }
   };
 
@@ -78,8 +89,9 @@ export const useCurrentTopic = ({topicId}:Props) => {
           ),
         };
       });
+      setError(extractErrorMessage(e));
     }
   };
 
-  return { topic, isLoading, toggleWordMarker, changeWordStatus };
+  return { topic, isLoading, error, clearError: () => setError(null), toggleWordMarker, changeWordStatus };
 };

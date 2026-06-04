@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { FlatList } from "react-native";
-import {  Text, useTheme } from "react-native-paper";
+import { FlatList, View } from "react-native";
+import { Portal, Snackbar, Text, useTheme } from "react-native-paper";
 import { useCurrentTopic } from "@/features/topics/hooks/useCurrentTopic";
 import { WordItemType } from "@/features/topics/types";
 import { WordCard } from "@/features/words/WordCard";
@@ -38,7 +38,7 @@ const getWordTimestamp = (word: WordItemType) => {
 };
 
 export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: TopicViewProps) => {
-  const { topic, isLoading, toggleWordMarker, changeWordStatus } = useCurrentTopic({ topicId });
+  const { topic, isLoading, error, clearError, toggleWordMarker, changeWordStatus } = useCurrentTopic({ topicId });
 
   const theme = useTheme();
   const sortedWords = useMemo(() => {
@@ -60,26 +60,43 @@ export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: 
   }
 
   return (
-    <FlatList
-      data={sortedWords}
-      keyExtractor={(item, index) =>
-        String(item.id ?? `${getWordLabel(item)}-${index}`)
-      }
-      contentContainerStyle={{
-        gap: 12,
-        paddingVertical: 24,
-        paddingHorizontal: 16,
-      }}
-      ListEmptyComponent={<Text>No words yet.</Text>}
-      renderItem={(item) => (
-        <WordCard
-          word={item.item}
-          wordVisible={wordVisible}
-          translationVisible={translationVisible}
-          onToggleFavorite={toggleWordMarker}
-          onChangeStatus={changeWordStatus}
-        />
-      )}
-    />
+    <View style={{ flex: 1 }}>
+      <FlatList
+        data={sortedWords}
+        keyExtractor={(item, index) =>
+          String(item.id ?? `${getWordLabel(item)}-${index}`)
+        }
+        contentContainerStyle={{
+          gap: 12,
+          paddingVertical: 24,
+          paddingHorizontal: 16,
+        }}
+        ListEmptyComponent={<Text>No words yet.</Text>}
+        renderItem={(item) => (
+          <WordCard
+            word={item.item}
+            wordVisible={wordVisible}
+            translationVisible={translationVisible}
+            onToggleFavorite={toggleWordMarker}
+            onChangeStatus={changeWordStatus}
+          />
+        )}
+      />
+      <Portal>
+        <Snackbar
+          visible={!!error}
+          onDismiss={clearError}
+          duration={3000}
+          style={{
+            position: "absolute",
+            left: 16,
+            right: 16,
+            bottom: 24,
+          }}
+        >
+          {error}
+        </Snackbar>
+      </Portal>
+    </View>
   );
 };

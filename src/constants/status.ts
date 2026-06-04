@@ -12,3 +12,5 @@ export const PROGRESS_STATUS  = {
   TOTAL: "total",
   TESTED: "tested",
 } as const;
+
+export const CHANGEABLE_STATUSES = ["new", "translate", "write", "done"] as const;
