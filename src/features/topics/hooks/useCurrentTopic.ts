@@ -3,6 +3,7 @@ import { updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests
 import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
+import { useTopicStore } from "@/store/topic/store";
 
 const extractErrorMessage = (e: unknown): string => {
   if (isAxiosError(e)) {
@@ -16,6 +17,7 @@ type Props={
   topicId:string;
 }
 export const useCurrentTopic = ({topicId}:Props) => {
+  const currentTopicRefreshVersion = useTopicStore((state) => state.currentTopicRefreshVersion);
   const [topic, setTopic] = useState<TopicItem | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +37,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
   }
   useEffect(() => {
     fetchTopic();
-  },[])
+  }, [currentTopicRefreshVersion])
 
   const toggleWordMarker = async (word: WordItemType) => {
     const newMarker = word.marker === "star-yellow" ? "star-blank" : "star-yellow";

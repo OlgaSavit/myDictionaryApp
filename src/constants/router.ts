@@ -9,6 +9,7 @@ const APP_ROUTER_PATH = {
   topicPinned: "TopicPinnedScreen",
   topicFilter: "TopicFilterScreen",
   topicForm: "TopicFormScreen",
+  wordForm: "WordFormScreen",
   profile: "ProfileScreen",
   tabs:'TabsScreen',
   settings:'SettingsScreen'
@@ -21,6 +22,7 @@ export const ROUTE_TITLES: Record<string, string> = {
   [APP_ROUTER_PATH.topicPinned]: "Pinned Topics",
   [APP_ROUTER_PATH.topicFilter]: "Topic Filter",
   [APP_ROUTER_PATH.topicForm]: "Topic",
+  [APP_ROUTER_PATH.wordForm]: "Word",
   [APP_ROUTER_PATH.profile]: "Profile",
   [APP_ROUTER_PATH.settings]: "Settings",
 };

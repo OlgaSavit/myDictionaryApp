@@ -59,6 +59,10 @@ export const TopicScreen = ({ route,navigation }: Props) => {
       {menuVisible && (
         <TopicMenu
           onClose={onCloseMenu}
+          onCreateWord={() => {
+            onCloseMenu();
+            navigation.navigate(APP_ROUTER_PATH.wordForm, { mode: "create", topicId: Number(topicId) });
+          }}
           wordVisible={visibleState.word}
           translationVisible={visibleState.translation}
           toggleVisibleState={toggleVisibleState}
@@ -70,6 +74,13 @@ export const TopicScreen = ({ route,navigation }: Props) => {
           sortMode={sortMode}
           wordVisible={visibleState.word}
           translationVisible={visibleState.translation}
+          onEditWord={(word) =>
+            navigation.navigate(APP_ROUTER_PATH.wordForm, {
+              mode: "edit",
+              topicId: Number(topicId),
+              word,
+            })
+          }
         />
       </ScreenLayout>
     </View>

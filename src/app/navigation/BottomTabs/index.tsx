@@ -6,6 +6,7 @@ import PinnedTopicsScreen from "@/screens/topic/PinnedTopicsScreen/PinnedTopicsS
 import TopicFilterScreen from "@/screens/topic/TopicFilterScreen/TopicFilterScreen";
 import TopicFormScreen from "@/screens/topic/TopicFormScreen/TopicFormScreen";
 import { TopicScreen } from "@/screens/topic/TopicScreen/TopicScreen";
+import WordFormScreen from "@/screens/words/WordFormScreen/WordFormScreen";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -99,6 +100,13 @@ function TopicTabStack() {
         component={TopicScreen}
         options={{
           headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.topicForm],
+        }}
+      />
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.wordForm}
+        component={WordFormScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.wordForm],
         }}
       />
     </TopicStack.Navigator>

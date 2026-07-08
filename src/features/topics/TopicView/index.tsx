@@ -10,6 +10,7 @@ type TopicViewProps = {
   sortMode: "alphabetical" | "latest";
   wordVisible: boolean;
   translationVisible: boolean;
+  onEditWord?: (word: WordItemType) => void;
 };
 
 const getWordLabel = (word: WordItemType) => {
@@ -37,7 +38,7 @@ const getWordTimestamp = (word: WordItemType) => {
   return Number.isNaN(parsedId) ? 0 : parsedId;
 };
 
-export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: TopicViewProps) => {
+export const TopicView = ({ topicId, sortMode, wordVisible, translationVisible, onEditWord }: TopicViewProps) => {
   const { topic, isLoading, error, clearError, toggleWordMarker, changeWordStatus } = useCurrentTopic({ topicId });
 
   const theme = useTheme();
@@ -79,6 +80,7 @@ export const TopicView = ({ topicId, sortMode,wordVisible,translationVisible }: 
             translationVisible={translationVisible}
             onToggleFavorite={toggleWordMarker}
             onChangeStatus={changeWordStatus}
+            onEdit={onEditWord}
           />
         )}
       />

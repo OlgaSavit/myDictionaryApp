@@ -2,6 +2,28 @@ import http from "@/api";
 
 export type WordMarker = "star-blank" | "star-yellow";
 
+export type WordPayload = {
+  word: string;
+  wordPhonetic?: string;
+  wordTranslate: string;
+  version?: number;
+  emoji?: string;
+  topicIds: number[];
+};
+
+export const createWordRequest = (payload: WordPayload) =>
+  http.post("/dictionary/words", { langDirect: "en-uk", ...payload });
+
+export const updateWordRequest = (wordId: number, payload: WordPayload) =>
+  http.put(`/dictionary/words/${wordId}`, { langDirect: "en-uk", ...payload });
+
+export const translateWordRequest = (
+  text: string
+): Promise<{ translatedText:string }> =>
+  http.get("/dictionary/words/generate/translate", {
+    params: { sourceLang: "en", targetLang: "uk", text },
+  });
+
 export const updateWordMarkerRequest = (wordId: number, marker: WordMarker) =>
   http.post(`/dictionary/user/words/${wordId}/marker`, { marker });
 

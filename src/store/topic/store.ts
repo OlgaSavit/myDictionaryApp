@@ -8,6 +8,7 @@ export const useTopicStore = create<TopicStore>()(
     (set) => ({
       onlyMy: true,
       refreshVersion: 0,
+      currentTopicRefreshVersion: 0,
       editedTopic: null,
       deletedTopicIds: [],
       pinnedTopicState: {},
@@ -15,6 +16,8 @@ export const useTopicStore = create<TopicStore>()(
       toggleOnlyMy: () => set((state) => ({ onlyMy: !state.onlyMy })),
       bumpRefreshVersion: () =>
         set((state) => ({ refreshVersion: state.refreshVersion + 1 })),
+      bumpCurrentTopicRefreshVersion: () =>
+        set((state) => ({ currentTopicRefreshVersion: state.currentTopicRefreshVersion + 1 })),
       setEditedTopic: (editedTopic) => set({ editedTopic }),
       addDeletedTopicId: (topicId) =>
         set((state) => ({

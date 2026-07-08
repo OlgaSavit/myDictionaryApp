@@ -5,6 +5,7 @@ import { useState } from "react";
 
 type Props = {
   onClose: () => void;
+  onCreateWord: () => void;
   wordVisible: boolean;
   translationVisible: boolean;
   toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
@@ -28,6 +29,7 @@ const SwitchComponent = ({ label, value }: SwitchProps) => {
 
 export const TopicMenu = ({
   onClose,
+  onCreateWord,
   wordVisible,
   translationVisible,
   toggleVisibleState,
@@ -39,7 +41,7 @@ export const TopicMenu = ({
 
   return (
     <View style={styles.wrapper}>
-      <Menu.Item leadingIcon="plus" onPress={() => {}} title="Create Topic" />
+      <Menu.Item leadingIcon="plus" onPress={onCreateWord} title="Create Word" />
       <Menu.Item
         leadingIcon="book-plus-multiple-outline"
         onPress={() => {}}
