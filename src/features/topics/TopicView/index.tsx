@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
 import { FlatList, View } from "react-native";
-import { Button, Dialog, Portal, Snackbar, Text, useTheme } from "react-native-paper";
+import { Button, Dialog, Portal, Searchbar, Snackbar, Text, useTheme } from "react-native-paper";
 import { useCurrentTopic } from "@/features/topics/hooks/useCurrentTopic";
 import { WordItemType } from "@/features/topics/types";
 import { WordCard } from "@/features/words/WordCard";
 import { TopicMenu } from "@/features/topics/components/TopicMenu";
+import { styles } from "./styles";
 
 type TopicViewProps = {
   topicId: string;
@@ -56,12 +57,22 @@ export const TopicView = ({
 }: TopicViewProps) => {
   const { topic, isLoading, error, clearError, toggleWordMarker, changeWordStatus, deleteWord, shareTopic, isShared } = useCurrentTopic({ topicId });
   const [pendingDeleteWord, setPendingDeleteWord] = useState<WordItemType | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const theme = useTheme();
   const sortedWords = useMemo(() => {
     const words = Array.isArray(topic?.words) ? [...topic.words] : [];
 
-    return words.sort((leftWord, rightWord) => {
+    const query = searchQuery.trim().toLowerCase();
+    const filtered = query
+      ? words.filter(
+          (w) =>
+            w.word.toLowerCase().includes(query) ||
+            w.wordTranslate.toLowerCase().includes(query)
+        )
+      : words;
+
+    return filtered.sort((leftWord, rightWord) => {
       if (sortMode === "latest") {
         return getWordTimestamp(rightWord) - getWordTimestamp(leftWord);
       }
@@ -70,14 +81,14 @@ export const TopicView = ({
         sensitivity: "base",
       });
     });
-  }, [sortMode, topic?.words]);
+  }, [sortMode, topic?.words, searchQuery]);
 
   if (isLoading) {
     return <Text>Skeleton...</Text>;
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={styles.container}>
       {menuVisible && (
         <TopicMenu
           onClose={onCloseMenu}
@@ -89,6 +100,16 @@ export const TopicView = ({
           onShare={shareTopic}
         />
       )}
+      <View style={styles.searchbarWrapper}>
+        <Searchbar
+          style={styles.searchbar}
+          placeholder="Search words..."
+          value={searchQuery}
+          onChangeText={setSearchQuery}
+          accessibilityLabel="Search words"
+          accessibilityHint="Filter words by name or translation"
+        />
+      </View>
       <FlatList
         data={sortedWords}
         keyExtractor={(item, index) =>
@@ -99,7 +120,7 @@ export const TopicView = ({
           paddingVertical: 24,
           paddingHorizontal: 16,
         }}
-        ListEmptyComponent={<Text>No words yet.</Text>}
+        ListEmptyComponent={<Text>{searchQuery ? "No results." : "No words yet."}</Text>}
         renderItem={(item) => (
           <WordCard
             word={item.item}
