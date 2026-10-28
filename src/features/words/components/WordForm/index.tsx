@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { View } from "react-native";
 import { HelperText, Menu, Switch, Text, TextInput } from "react-native-paper";
+import EmojiPicker, { type EmojiType } from "rn-emoji-keyboard";
 import { wordFormStyles } from "./styles";
 
 const VERSION_OPTIONS = [1, 2, 3, 4, 5];
@@ -17,6 +18,7 @@ const WordForm = () => {
   } = useFormContext();
   const [menuVisible, setMenuVisible] = useState(false);
   const [isTranslating, setIsTranslating] = useState(false);
+  const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
   const serverMessage =
     typeof errors.root?.server?.message === "string"
       ? errors.root.server.message
@@ -101,12 +103,38 @@ const WordForm = () => {
           </Menu>
         )}
       />
-      <FormTextInput
+      <Controller
+        control={control}
         name="emoji"
-        label="Emoji"
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="done"
+        render={({ field: { value } }) => (
+          <>
+            <TextInput
+              label="Emoji"
+              value={value ?? ""}
+              mode="outlined"
+              editable={false}
+              right={
+                value
+                  ? <TextInput.Icon
+                      icon="close"
+                      onPress={() => setValue("emoji", null, { shouldValidate: true })}
+                    />
+                  : <TextInput.Icon
+                      icon="emoticon-outline"
+                      onPress={() => setEmojiPickerOpen(true)}
+                    />
+              }
+              onPressIn={() => setEmojiPickerOpen(true)}
+            />
+            <EmojiPicker
+              open={emojiPickerOpen}
+              onClose={() => setEmojiPickerOpen(false)}
+              onEmojiSelected={(emoji: EmojiType) => {
+                setValue("emoji", (value ?? "") + emoji.emoji, { shouldValidate: true });
+              }}
+            />
+          </>
+        )}
       />
       <Controller
         control={control}
