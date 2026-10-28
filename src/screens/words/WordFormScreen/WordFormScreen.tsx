@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { View } from "react-native";
 import { FormProvider } from "react-hook-form";
-import { Button } from "react-native-paper";
+import { Button, Dialog, Portal, Text } from "react-native-paper";
 import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import FormScreenLayout from "@/components/ui/layout/FormScreenLayout";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
@@ -25,7 +25,14 @@ const WordFormScreen = () => {
     () => (isEditMode ? "Edit Word" : "Add Word"),
     [isEditMode]
   );
-  const { methods, submit, isLoading } = useWordForm({
+  const {
+    methods,
+    submit,
+    isLoading,
+    attachDialog,
+    dismissAttachDialog,
+    confirmAttach,
+  } = useWordForm({
     word,
     topicId,
     onSuccess: () => navigation.goBack(),
@@ -34,24 +41,44 @@ const WordFormScreen = () => {
   useCustomHeader({ title });
 
   return (
-    <FormProvider {...methods}>
-      <FormScreenLayout
-        footer={
-          <View style={{ gap: 8 }}>
-            <Button
-              mode="contained"
-              onPress={submit}
-              loading={isLoading}
-              disabled={isLoading}
-            >
-              {isEditMode ? "Save changes" : "Create word"}
-            </Button>
-          </View>
-        }
-      >
-        <WordForm />
-      </FormScreenLayout>
-    </FormProvider>
+    <>
+      <FormProvider {...methods}>
+        <FormScreenLayout
+          footer={
+            <View style={{ gap: 8 }}>
+              <Button
+                mode="contained"
+                onPress={submit}
+                loading={isLoading}
+                disabled={isLoading}
+              >
+                {isEditMode ? "Save changes" : "Create word"}
+              </Button>
+            </View>
+          }
+        >
+          <WordForm />
+        </FormScreenLayout>
+      </FormProvider>
+
+      <Portal>
+        <Dialog
+          visible={attachDialog != null}
+          onDismiss={dismissAttachDialog}
+        >
+          <Dialog.Title>Word already exists</Dialog.Title>
+          <Dialog.Content>
+            <Text variant="bodyMedium">
+              This word is in your dictionary, attach it to this topic?
+            </Text>
+          </Dialog.Content>
+          <Dialog.Actions>
+            <Button onPress={dismissAttachDialog}>Disagree</Button>
+            <Button onPress={confirmAttach}>Agree</Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
+    </>
   );
 };
 

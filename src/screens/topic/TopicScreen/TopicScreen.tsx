@@ -1,6 +1,5 @@
 import ScreenLayout from "@/components/ui/layout/ScreenLayout";
 import { APP_ROUTER_PATH } from "@/constants/router";
-import { TopicMenu } from "@/features/topics/components/TopicMenu";
 import { useTopicMenu } from "@/features/topics/hooks/useTopicMenu";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
@@ -56,18 +55,6 @@ export const TopicScreen = ({ route,navigation }: Props) => {
   });
   return (
     <View style={{ flex: 1 }}>
-      {menuVisible && (
-        <TopicMenu
-          onClose={onCloseMenu}
-          onCreateWord={() => {
-            onCloseMenu();
-            navigation.navigate(APP_ROUTER_PATH.wordForm, { mode: "create", topicId: Number(topicId) });
-          }}
-          wordVisible={visibleState.word}
-          translationVisible={visibleState.translation}
-          toggleVisibleState={toggleVisibleState}
-        />
-      )}
       <ScreenLayout>
         <TopicView
           topicId={String(topicId)}
@@ -81,6 +68,13 @@ export const TopicScreen = ({ route,navigation }: Props) => {
               word,
             })
           }
+          menuVisible={menuVisible}
+          onCloseMenu={onCloseMenu}
+          onCreateWord={() => {
+            onCloseMenu();
+            navigation.navigate(APP_ROUTER_PATH.wordForm, { mode: "create", topicId: Number(topicId) });
+          }}
+          toggleVisibleState={toggleVisibleState}
         />
       </ScreenLayout>
     </View>

@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import {
+  attachWordRequest,
   createWordRequest,
   updateWordRequest,
   WordPayload,
@@ -18,10 +20,23 @@ type UseWordFormOptions = {
   onSuccess?: () => void;
 };
 
+type AttachDialogState = {
+  wordId: number;
+  topicId: number;
+};
+
 const getMessage = (value: unknown): string | undefined => {
   if (typeof value === "string") return value;
   if (Array.isArray(value) && typeof value[0] === "string") return value[0];
   return undefined;
+};
+
+const parseWordIdFromMessage = (message: unknown): number | undefined => {
+  if (typeof message !== "string") return undefined;
+  const match = message.match(/wordId:\s*(\d+)/);
+  if (match == null) return undefined;
+  const parsed = parseInt(match[1], 10);
+  return isNaN(parsed) ? undefined : parsed;
 };
 
 const normalizePayload = (data: WordFormValues, topicId: number): WordPayload => ({
@@ -31,6 +46,7 @@ const normalizePayload = (data: WordFormValues, topicId: number): WordPayload =>
   version: data.version ?? undefined,
   emoji: data.emoji?.trim() || undefined,
   topicIds: [topicId],
+  withVoice: data.withVoice ?? true,
 });
 
 export const useWordForm = (options: UseWordFormOptions) => {
@@ -38,6 +54,8 @@ export const useWordForm = (options: UseWordFormOptions) => {
   const bumpCurrentTopicRefreshVersion = useTopicStore(
     (state) => state.bumpCurrentTopicRefreshVersion
   );
+  const [attachDialog, setAttachDialog] = useState<AttachDialogState | null>(null);
+
   const methods = useForm<WordFormValues>({
     resolver: yupResolver(wordFormSchema),
     defaultValues: {
@@ -46,6 +64,7 @@ export const useWordForm = (options: UseWordFormOptions) => {
       wordTranslate: options?.word?.wordTranslate ?? "",
       version: options?.word?.version ?? 1,
       emoji: options?.word?.emoji ?? "",
+      withVoice: true,
     },
   });
 
@@ -65,12 +84,23 @@ export const useWordForm = (options: UseWordFormOptions) => {
       bumpRefreshVersion();
       options?.onSuccess?.();
     } catch (e) {
-      const responseData = (e as { response?: { data?: unknown } })?.response
-        ?.data;
-      const errors =
+      const error = e as { response?: { status?: number; data?: unknown } };
+      const status = error?.response?.status;
+      const responseData = error?.response?.data;
+      const responseObj =
         typeof responseData === "object" && responseData !== null
-          ? (responseData as Record<string, unknown>).errors
-          : undefined;
+          ? (responseData as Record<string, unknown>)
+          : {};
+
+      if (status === 409) {
+        const wordId = parseWordIdFromMessage(responseObj.message);
+        if (wordId != null) {
+          setAttachDialog({ wordId, topicId: options.topicId });
+          return;
+        }
+      }
+
+      const errors = responseObj.errors;
       const errorsObj =
         typeof errors === "object" && errors !== null
           ? (errors as Record<string, unknown>)
@@ -88,14 +118,9 @@ export const useWordForm = (options: UseWordFormOptions) => {
         return;
       }
 
-      const messageData =
-        typeof responseData === "object" && responseData !== null
-          ? (responseData as Record<string, unknown>)
-          : {};
-
       const fallbackMessage =
-        getMessage(messageData.message) ||
-        getMessage(messageData.error) ||
+        getMessage(responseObj.message) ||
+        getMessage(responseObj.error) ||
         "Failed to save word. Please try again.";
 
       methods.setError("root.server", {
@@ -105,9 +130,32 @@ export const useWordForm = (options: UseWordFormOptions) => {
     }
   };
 
+  const dismissAttachDialog = () => setAttachDialog(null);
+
+  const confirmAttach = async () => {
+    if (attachDialog == null) return;
+
+    try {
+      await attachWordRequest(attachDialog.wordId, attachDialog.topicId);
+      bumpCurrentTopicRefreshVersion();
+      bumpRefreshVersion();
+      setAttachDialog(null);
+      options?.onSuccess?.();
+    } catch {
+      setAttachDialog(null);
+      methods.setError("root.server", {
+        type: "server",
+        message: "Failed to attach word. Please try again.",
+      });
+    }
+  };
+
   return {
     methods,
     submit: methods.handleSubmit(onSubmit),
     isLoading: methods.formState.isSubmitting,
+    attachDialog,
+    dismissAttachDialog,
+    confirmAttach,
   };
 };

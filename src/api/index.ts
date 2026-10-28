@@ -9,25 +9,50 @@ const http = axios.create({
     "Content-Type": "application/json",
   },
 });
+
 http.interceptors.request.use(
   async (config) => {
     const token = useAuthStore.getState().token;
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
-    console.log(config);
+    if (__DEV__) {
+      const Reactotron = require('reactotron-react-native').default
+      Reactotron.display({
+        name: 'HTTP Request',
+        preview: `${config.method?.toUpperCase()} ${config.url}`,
+        value: { url: config.url, method: config.method, data: config.data, params: config.params },
+      })
+    }
     return config;
   },
   (error) => Promise.reject(error)
 );
 
-// 👉 response interceptor
 http.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    if (__DEV__) {
+      const Reactotron = require('reactotron-react-native').default
+      Reactotron.display({
+        name: 'HTTP Response',
+        preview: `${response.status} ${response.config.url}`,
+        value: response.data,
+      })
+    }
+    return response.data
+  },
   (error) => {
-    console.log(error, );
-
+    if (__DEV__) {
+      const Reactotron = require('reactotron-react-native').default
+      Reactotron.display({
+        name: 'HTTP Error',
+        preview: `${error.response?.status} ${error.config?.url}`,
+        value: error.response?.data,
+        important: true,
+      })
+    }
     return Promise.reject(error);
   }
 );
+
 export default http;

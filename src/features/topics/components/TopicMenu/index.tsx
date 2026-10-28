@@ -9,6 +9,8 @@ type Props = {
   wordVisible: boolean;
   translationVisible: boolean;
   toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
+  isShared: boolean;
+  onShare: () => void;
 };
 type SwitchProps = {
   label: string;
@@ -33,6 +35,8 @@ export const TopicMenu = ({
   wordVisible,
   translationVisible,
   toggleVisibleState,
+  isShared,
+  onShare,
 }: Props) => {
   const theme = useTheme();
   const styles = getStyles(theme);
@@ -62,8 +66,9 @@ export const TopicMenu = ({
       />
       <Menu.Item
         leadingIcon="share-variant"
-        onPress={() => {}}
-        title="Share topic"
+        onPress={isShared ? undefined : onShare}
+        disabled={isShared}
+        title={isShared ? "Shared" : "Share topic"}
       />
     </View>
   );

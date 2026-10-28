@@ -74,3 +74,6 @@ export const getCurrentTopicRequest = ({ topicId }: GetCurrentTopicRequestParams
       langDirect: "en-uk",
     },
   });
+
+export const shareTopicRequest = (topicId: string | number) =>
+  http.post(`/dictionary/topics/${topicId}/share`, { shareType: "all" });

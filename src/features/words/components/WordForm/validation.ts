@@ -21,6 +21,7 @@ export const wordFormSchema = yup.object({
     .nullable()
     .default(null),
   emoji: yup.string().trim().optional().default(""),
+  withVoice: yup.boolean().default(true),
 });
 
 export type WordFormValues = yup.InferType<typeof wordFormSchema>;

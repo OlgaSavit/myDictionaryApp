@@ -3,7 +3,7 @@ import { translateWordRequest } from "@/api/requests/words";
 import { useState } from "react";
 import { Controller, useFormContext } from "react-hook-form";
 import { View } from "react-native";
-import { HelperText, Menu, TextInput } from "react-native-paper";
+import { HelperText, Menu, Switch, Text, TextInput } from "react-native-paper";
 import { wordFormStyles } from "./styles";
 
 const VERSION_OPTIONS = [1, 2, 3, 4, 5];
@@ -107,6 +107,16 @@ const WordForm = () => {
         autoCapitalize="none"
         autoCorrect={false}
         returnKeyType="done"
+      />
+      <Controller
+        control={control}
+        name="withVoice"
+        render={({ field: { value, onChange } }) => (
+          <View style={wordFormStyles.switchRow}>
+            <Text variant="bodyMedium">Generate voice</Text>
+            <Switch value={!!value} onValueChange={onChange} />
+          </View>
+        )}
       />
       {!!serverMessage && (
         <HelperText type="error" visible>

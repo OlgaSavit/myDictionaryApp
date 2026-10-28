@@ -1,5 +1,5 @@
-import { getCurrentTopicRequest } from "@/api/requests/topic";
-import { updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
+import { getCurrentTopicRequest, shareTopicRequest } from "@/api/requests/topic";
+import { deleteWordRequest, updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
 import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
@@ -95,5 +95,48 @@ export const useCurrentTopic = ({topicId}:Props) => {
     }
   };
 
-  return { topic, isLoading, error, clearError: () => setError(null), toggleWordMarker, changeWordStatus };
+  const deleteWord = async (word: WordItemType) => {
+    setTopic((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        words: prev.words?.filter((w) => w.id !== word.id),
+      };
+    });
+
+    try {
+      await deleteWordRequest(word.id);
+    } catch (e) {
+      setTopic((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          words: prev.words ? [...prev.words, word] : [word],
+        };
+      });
+      setError(extractErrorMessage(e));
+    }
+  };
+
+  const isShared = Array.isArray(topic?.shares) && topic.shares.length > 0;
+
+  const shareTopic = async () => {
+    try {
+      await shareTopicRequest(topicId);
+      setTopic((prev) => {
+        if (!prev) return prev;
+        return {
+          ...prev,
+          shares: [
+            ...(prev.shares ?? []),
+            { shareType: "all", id: Date.now(), approve: false, createdAt: "", langDirect: "en-uk", owner: "", title: prev.title, topicId: Number(topicId), updatedAt: "" },
+          ],
+        };
+      });
+    } catch (e) {
+      setError(extractErrorMessage(e));
+    }
+  };
+
+  return { topic, isLoading, error, clearError: () => setError(null), toggleWordMarker, changeWordStatus, deleteWord, shareTopic, isShared };
 };
