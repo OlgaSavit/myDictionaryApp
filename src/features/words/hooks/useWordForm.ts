@@ -13,6 +13,7 @@ import {
 import { WordItemType } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
 import { useForm } from "react-hook-form";
+import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
 
 type UseWordFormOptions = {
   word?: WordItemType;
@@ -23,12 +24,6 @@ type UseWordFormOptions = {
 type AttachDialogState = {
   wordId: number;
   topicId: number;
-};
-
-const getMessage = (value: unknown): string | undefined => {
-  if (typeof value === "string") return value;
-  if (Array.isArray(value) && typeof value[0] === "string") return value[0];
-  return undefined;
 };
 
 const parseWordIdFromMessage = (message: unknown): number | undefined => {

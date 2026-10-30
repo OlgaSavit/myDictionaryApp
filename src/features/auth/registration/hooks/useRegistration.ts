@@ -5,15 +5,10 @@ import {
 } from "@/features/auth/registration/components/RegistrationForm/validation";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { userRegistrationRequest } from "@/api/requests/auth";
+import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
 
 type Options = {
   onSuccess?: () => void;
-};
-
-const getMessage = (value: unknown): string | undefined => {
-  if (typeof value === "string") return value;
-  if (Array.isArray(value) && typeof value[0] === "string") return value[0];
-  return undefined;
 };
 
 export const useRegistration = (options?: Options) => {
