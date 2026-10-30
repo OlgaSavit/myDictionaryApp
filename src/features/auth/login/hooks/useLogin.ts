@@ -3,12 +3,7 @@ import { LoginFormType, loginSchema } from "@/features/auth/login/components/Log
 import { yupResolver } from "@hookform/resolvers/yup";
 import { userLoginRequest } from "@/api/requests/auth";
 import { useAuthStore } from "@/store/auth/store";
-
-const getMessage = (value: unknown): string | undefined => {
-  if (typeof value === "string") return value;
-  if (Array.isArray(value) && typeof value[0] === "string") return value[0];
-  return undefined;
-};
+import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
 
 export const useLogin = () => {
   const setToken = useAuthStore((state) => state.setToken);
