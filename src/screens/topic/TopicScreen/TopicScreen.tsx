@@ -36,7 +36,15 @@ export const TopicScreen = ({ route,navigation }: Props) => {
     headerLeft: () => (
       <View style={{ flexDirection: "row", flexShrink: 1 }}>
         <IconButton icon="keyboard-backspace" onPress={() => {navigation.goBack()}} />
-        <IconButton icon="bell-check-outline" onPress={() => {}} />
+        <IconButton
+          icon="bell-check-outline"
+          onPress={() =>
+            navigation.navigate(APP_ROUTER_PATH.study, {
+              topicId: Number(topicId),
+              topicTitle: topicTitle ?? undefined,
+            })
+          }
+        />
       </View>
     ),
     headerRight: () => (

@@ -21,6 +21,7 @@ export type TopicStackParamList = {
   [APP_ROUTER_PATH.wordForm]:
     | { mode: "create"; topicId: number }
     | { mode: "edit"; topicId: number; word: WordItemType };
+  [APP_ROUTER_PATH.study]: { topicId: number; topicTitle?: string };
 };
 
 export type SettingsStackParamList = {

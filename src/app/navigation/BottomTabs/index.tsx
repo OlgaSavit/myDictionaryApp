@@ -7,6 +7,7 @@ import TopicFilterScreen from "@/screens/topic/TopicFilterScreen/TopicFilterScre
 import TopicFormScreen from "@/screens/topic/TopicFormScreen/TopicFormScreen";
 import { TopicScreen } from "@/screens/topic/TopicScreen/TopicScreen";
 import WordFormScreen from "@/screens/words/WordFormScreen/WordFormScreen";
+import { StudyScreen } from "@/screens/study/StudyScreen/StudyScreen";
 import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
 import SettingsScreen from "@/screens/Settings";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -107,6 +108,13 @@ function TopicTabStack() {
         component={WordFormScreen}
         options={{
           headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.wordForm],
+        }}
+      />
+      <TopicStack.Screen
+        name={APP_ROUTER_PATH.study}
+        component={StudyScreen}
+        options={{
+          headerTitle: ROUTE_TITLES[APP_ROUTER_PATH.study],
         }}
       />
     </TopicStack.Navigator>
