@@ -3,6 +3,9 @@
 # dependencies
 node_modules/
 
+.metrics/
+target/
+
 # Expo
 .expo/
 dist/

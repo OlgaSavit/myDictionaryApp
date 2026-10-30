@@ -7,7 +7,12 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "jest"
+    "test": "jest",
+    "coverage": "jest --ci --coverage --coverageReporters=lcov --coverageReporters=text-summary",
+    "q:crap": "~/tools/crapper/crapper --use-existing-coverage --threshold 10 src",
+    "q:crap:changed": "~/tools/crapper/crapper --changed --threshold 10",
+    "q:dry": "~/tools/dryer/dryer --threshold 0.8 src",
+    "q:mutate": "~/tools/mutator/mutator --max-workers 2 --test-command \"npx jest --ci --silent --maxWorkers=1\""
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -46,5 +51,6 @@
     "reactotron-react-native": "^5.3.1",
     "typescript": "~5.9.2"
   },
-  "private": true
+  "private": true,
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
 }
