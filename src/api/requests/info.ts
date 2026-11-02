@@ -1,3 +1,9 @@
 import http from "@/api";
+import { IUserInfo } from "@/store/user/types";
 
-export const getTopUsers = () => http.get("/users/common/top");
+type TopUsersResponse = {
+  data: IUserInfo[];
+};
+
+export const getTopUsers = (): Promise<TopUsersResponse> =>
+  http.get("/users/common/top");
