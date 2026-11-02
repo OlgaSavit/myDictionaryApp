@@ -1,11 +1,11 @@
 import { HelperText, TextInput } from "react-native-paper";
-import { Controller, useFormContext } from "react-hook-form";
+import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
 import { View } from "react-native";
 
 type Props = {
   name: string;
   label: string;
-  rules?: any;
+  rules?: RegisterOptions;
 } & React.ComponentProps<typeof TextInput>;
 
 const FormTextInput=({name,label,rules,...props}:Props)=>{

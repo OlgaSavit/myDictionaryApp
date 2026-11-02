@@ -1,5 +1,18 @@
 import http from "@/api";
 
-export const userLoginRequest = (data: any) => http.post("/auth/login", data);
-export const userRegistrationRequest = (data: any) =>
+type LoginPayload = {
+  email: string;
+  password: string;
+};
+
+type RegistrationPayload = {
+  name: string;
+  email: string;
+  password: string;
+  passwordConfirmation: string;
+};
+
+export const userLoginRequest = (data: LoginPayload) =>
+  http.post("/auth/login", data);
+export const userRegistrationRequest = (data: RegistrationPayload) =>
   http.post("/auth/signup", data);
