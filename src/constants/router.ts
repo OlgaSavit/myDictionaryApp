@@ -4,6 +4,7 @@ const AUTH_ROUTER_PATH = {
 } as const;
 const APP_ROUTER_PATH = {
   home: "HomeScreen",
+  topicTab: "TopicTab",
   topic: "TopicScreen",
   topicList: "TopicListScreen",
   topicPinned: "TopicPinnedScreen",

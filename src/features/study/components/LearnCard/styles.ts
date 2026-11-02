@@ -4,7 +4,6 @@ import { MD3Theme } from "react-native-paper";
 export const getStyles = (theme: MD3Theme) =>
   StyleSheet.create({
     card: {
-      marginHorizontal: 16,
       borderRadius: 16,
     },
     content: {
@@ -34,6 +33,11 @@ export const getStyles = (theme: MD3Theme) =>
     },
     emojiText: {
       textAlign: "center",
+    },
+    image: {
+      width: "100%",
+      height: 200,
+      borderRadius: 12,
     },
     feedbackOverlay: {
       ...StyleSheet.absoluteFillObject,

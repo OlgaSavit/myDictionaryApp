@@ -6,25 +6,20 @@ export const getStyles = (theme: MD3Theme) =>
     container: {
       flex: 1,
     },
-    topBar: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "flex-end",
-      paddingHorizontal: 16,
-      paddingTop: 8,
-    },
     cardArea: {
       flex: 1,
-      justifyContent: "center",
+      paddingHorizontal: 16,
     },
-    navRow: {
+    bottomBar: {
       flexDirection: "row",
       alignItems: "center",
-      justifyContent: "space-between",
-      paddingHorizontal: 8,
-      paddingVertical: 8,
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      gap: 12,
+      borderTopWidth: StyleSheet.hairlineWidth,
+      borderTopColor: theme.colors.outlineVariant,
     },
-    navLabel: {
-      color: theme.colors.onSurfaceVariant,
+    bottomCheckButton: {
+      flex: 1,
     },
   });

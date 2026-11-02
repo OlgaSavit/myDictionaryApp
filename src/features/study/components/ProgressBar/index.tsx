@@ -31,9 +31,6 @@ export const ProgressBar = ({ current, total }: Props) => {
 
   return (
     <View style={styles.wrapper}>
-      <Text variant="labelMedium" style={styles.label}>
-        {total === 0 ? "No words" : `Checking ${current} of ${total}`}
-      </Text>
       <View
         style={styles.track}
         accessibilityRole="progressbar"
@@ -41,6 +38,9 @@ export const ProgressBar = ({ current, total }: Props) => {
       >
         <Animated.View style={[styles.fill, fillStyle]} />
       </View>
+      <Text variant="labelMedium" style={styles.label}>
+        {total === 0 ? "—" : `${current} / ${total}`}
+      </Text>
     </View>
   );
 };

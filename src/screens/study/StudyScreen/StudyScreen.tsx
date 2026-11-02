@@ -1,16 +1,15 @@
 import { useMemo, useState } from "react";
-import { PanResponder, View } from "react-native";
-import { IconButton, Text, useTheme } from "react-native-paper";
+import { PanResponder, ScrollView, View } from "react-native";
+import { IconButton, useTheme } from "react-native-paper";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { APP_ROUTER_PATH } from "@/constants/router";
-import { TopicStackParamList } from "@/types/navigation";
+import { RootStackParamList } from "@/types/navigation";
 import { useCurrentTopic } from "@/features/topics/hooks/useCurrentTopic";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { useStudySession } from "@/features/study/hooks/useStudySession";
 import { useResultFeedback } from "@/features/study/hooks/useResultFeedback";
 import { ProgressBar } from "@/features/study/components/ProgressBar";
-import { StageToggle } from "@/features/study/components/StageToggle";
-import { SessionFilters } from "@/features/study/components/SessionFilters";
+import { StudyToolbar } from "@/features/study/components/StudyToolbar";
 import { LearnCard } from "@/features/study/components/LearnCard";
 import { TranslateCard } from "@/features/study/components/TranslateCard";
 import { WriteCard } from "@/features/study/components/WriteCard";
@@ -18,7 +17,7 @@ import { EmptyState } from "@/features/study/components/EmptyState";
 import { SessionResults, type SessionResult } from "@/features/study/components/SessionResults";
 import { getStyles } from "./styles";
 
-type Props = NativeStackScreenProps<TopicStackParamList, typeof APP_ROUTER_PATH.study>;
+type Props = NativeStackScreenProps<RootStackParamList, typeof APP_ROUTER_PATH.study>;
 
 export const StudyScreen = ({ route, navigation }: Props) => {
   const { topicId, topicTitle } = route.params;
@@ -126,22 +125,25 @@ export const StudyScreen = ({ route, navigation }: Props) => {
         total={session.total}
       />
 
-      <View style={styles.topBar}>
-        <StageToggle stage={session.stage} onStageChange={session.setStage} />
-      </View>
-
-      <SessionFilters
+      <StudyToolbar
+        stage={session.stage}
+        onStageChange={session.setStage}
         statusFilter={session.statusFilter}
-        favoritesOnly={session.favoritesOnly}
         onStatusChange={session.setStatusFilter}
+        favoritesOnly={session.favoritesOnly}
         onToggleFavorites={session.toggleFavoritesOnly}
+        total={session.total}
       />
 
-      <View style={styles.cardArea} {...panResponder.panHandlers}>
+      <ScrollView
+        style={styles.cardArea}
+        contentContainerStyle={{ justifyContent: "center", flexGrow: 1 }}
+        {...panResponder.panHandlers}
+      >
         {renderCard()}
-      </View>
+      </ScrollView>
 
-      <View style={styles.navRow}>
+      <View style={styles.bottomBar}>
         <IconButton
           icon="chevron-left"
           size={28}
@@ -149,11 +151,7 @@ export const StudyScreen = ({ route, navigation }: Props) => {
           onPress={session.goPrev}
           accessibilityLabel="Previous word"
         />
-        <Text variant="bodyMedium" style={styles.navLabel}>
-          {session.total === 0
-            ? "—"
-            : `${session.currentIndex + 1} / ${session.total}`}
-        </Text>
+        <View style={styles.bottomCheckButton} />
         <IconButton
           icon="chevron-right"
           size={28}

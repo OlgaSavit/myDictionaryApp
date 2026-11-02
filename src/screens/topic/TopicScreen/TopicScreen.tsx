@@ -4,13 +4,16 @@ import { useTopicMenu } from "@/features/topics/hooks/useTopicMenu";
 import { useCustomHeader } from "@/hooks/useCustomHeader";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { TopicView } from "@/features/topics/TopicView";
-import { TopicStackParamList } from "@/types/navigation";
+import { TopicStackParamList, TopicScreenNavigation } from "@/types/navigation";
 import { useState } from "react";
 import { View } from "react-native";
 import { IconButton } from "@/components/ui/IconButton";
 
-type Props = NativeStackScreenProps<TopicStackParamList, typeof APP_ROUTER_PATH.topic>;
-export const TopicScreen = ({ route,navigation }: Props) => {
+type Props = {
+  route: NativeStackScreenProps<TopicStackParamList, typeof APP_ROUTER_PATH.topic>["route"];
+  navigation: TopicScreenNavigation;
+};
+export const TopicScreen = ({ route, navigation }: Props) => {
   const { topicId, topicTitle } = route.params;
   const { menuVisible, onToggleMenu, onCloseMenu } = useTopicMenu();
   const [sortMode, setSortMode] = useState<"alphabetical" | "latest">("alphabetical");

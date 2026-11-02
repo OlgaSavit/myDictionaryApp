@@ -21,7 +21,6 @@ export type TopicStackParamList = {
   [APP_ROUTER_PATH.wordForm]:
     | { mode: "create"; topicId: number }
     | { mode: "edit"; topicId: number; word: WordItemType };
-  [APP_ROUTER_PATH.study]: { topicId: number; topicTitle?: string };
 };
 
 export type SettingsStackParamList = {
@@ -30,13 +29,14 @@ export type SettingsStackParamList = {
 
 export type TabsParamList = {
   [APP_ROUTER_PATH.home]: NavigatorScreenParams<HomeStackParamList> | undefined;
-  [APP_ROUTER_PATH.topic]: NavigatorScreenParams<TopicStackParamList> | undefined;
+  [APP_ROUTER_PATH.topicTab]: NavigatorScreenParams<TopicStackParamList> | undefined;
   [APP_ROUTER_PATH.settings]: NavigatorScreenParams<SettingsStackParamList> | undefined;
 };
 
 export type RootStackParamList = {
   [APP_ROUTER_PATH.tabs]: NavigatorScreenParams<TabsParamList>;
   [APP_ROUTER_PATH.profile]: undefined;
+  [APP_ROUTER_PATH.study]: { topicId: number; topicTitle?: string };
 };
 
 export type RootNavigation = NativeStackNavigationProp<RootStackParamList>;
@@ -44,5 +44,10 @@ export type TopicNavigation = NativeStackNavigationProp<TopicStackParamList>;
 
 export type HomeScreenNavigation = CompositeNavigationProp<
   NativeStackNavigationProp<HomeStackParamList, typeof APP_ROUTER_PATH.home>,
+  RootNavigation
+>;
+
+export type TopicScreenNavigation = CompositeNavigationProp<
+  NativeStackNavigationProp<TopicStackParamList, typeof APP_ROUTER_PATH.topic>,
   RootNavigation
 >;

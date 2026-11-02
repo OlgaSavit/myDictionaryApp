@@ -1,4 +1,4 @@
-import { Animated, View } from "react-native";
+import { Animated, Image, View } from "react-native";
 import { Card, IconButton, Text, useTheme } from "react-native-paper";
 import { WordItemType } from "@/features/topics/types";
 import { useAudioPlayer } from "@/features/words/WordCard/useAudioPlayer";
@@ -18,7 +18,14 @@ export const LearnCard = ({ word, animatedStyle }: Props) => {
     <View>
       <Card mode="contained" style={styles.card}>
         <Card.Content style={styles.content}>
-          {word.emoji ? (
+          {word.image ? (
+            <Image
+              source={{ uri: word.image }}
+              style={styles.image}
+              accessibilityLabel={word.word}
+              resizeMode="contain"
+            />
+          ) : word.emoji ? (
             <Text variant="headlineLarge" style={styles.emojiText}>
               {word.emoji}
             </Text>
