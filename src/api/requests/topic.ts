@@ -1,4 +1,5 @@
 import http from "@/api";
+import { TopicItem } from "@/features/topics/types";
 
 export type GetTopicsRequestParams = {
   page: number;
@@ -69,7 +70,7 @@ export const deleteTopicRequest = (topicId: string | number) =>
     },
   });
 export const getCurrentTopicRequest = ({ topicId }: GetCurrentTopicRequestParams) =>
-  http.get(`/dictionary/topics/${topicId}`, {
+  http.get<never, { data: TopicItem }>(`/dictionary/topics/${topicId}`, {
     params: {
       langDirect: "en-uk",
     },
