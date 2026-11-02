@@ -6,6 +6,7 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import { userRegistrationRequest } from "@/api/requests/auth";
 import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
+import { parseAxiosError } from "@/api/parseAxiosError";
 
 type Options = {
   onSuccess?: () => void;
@@ -31,7 +32,7 @@ export const useRegistration = (options?: Options) => {
 
       options?.onSuccess?.();
     } catch (e) {
-      const responseData = (e as any)?.response?.data;
+      const { errors, message, error } = parseAxiosError(e);
       const fields: (keyof RegistrationFormType)[] = [
         "name",
         "email",
@@ -41,7 +42,7 @@ export const useRegistration = (options?: Options) => {
       let hasFieldErrors = false;
 
       fields.forEach((field) => {
-        const fieldError = getMessage(responseData?.errors?.[field]);
+        const fieldError = getMessage(errors[field]);
         if (fieldError) {
           hasFieldErrors = true;
           methods.setError(field, { type: "server", message: fieldError });
@@ -50,8 +51,8 @@ export const useRegistration = (options?: Options) => {
 
       if (!hasFieldErrors) {
         const fallbackMessage =
-          getMessage(responseData?.message) ||
-          getMessage(responseData?.error) ||
+          getMessage(message) ||
+          getMessage(error) ||
           "Registration failed. Please try again.";
 
         methods.setError("root.server", {

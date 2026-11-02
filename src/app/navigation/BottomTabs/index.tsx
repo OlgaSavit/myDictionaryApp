@@ -159,7 +159,7 @@ export default function TabsNavigator() {
       />
       <Tab.Screen
         component={TopicTabStack}
-        name={APP_ROUTER_PATH.topic}
+        name={APP_ROUTER_PATH.topicTab}
         options={{
           title: "Topic",
           tabBarIcon: () => <Icon source={"list-box"} size={20} />,

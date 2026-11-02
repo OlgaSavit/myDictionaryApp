@@ -14,6 +14,7 @@ import { WordItemType } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
 import { useForm } from "react-hook-form";
 import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
+import { parseAxiosError } from "@/api/parseAxiosError";
 
 type UseWordFormOptions = {
   word?: WordItemType;
@@ -79,34 +80,22 @@ export const useWordForm = (options: UseWordFormOptions) => {
       bumpRefreshVersion();
       options?.onSuccess?.();
     } catch (e) {
-      const error = e as { response?: { status?: number; data?: unknown } };
-      const status = error?.response?.status;
-      const responseData = error?.response?.data;
-      const responseObj =
-        typeof responseData === "object" && responseData !== null
-          ? (responseData as Record<string, unknown>)
-          : {};
+      const { status, errors, message, error } = parseAxiosError(e);
 
       if (status === 409) {
-        const wordId = parseWordIdFromMessage(responseObj.message);
+        const wordId = parseWordIdFromMessage(message);
         if (wordId != null) {
           setAttachDialog({ wordId, topicId: options.topicId });
           return;
         }
       }
 
-      const errors = responseObj.errors;
-      const errorsObj =
-        typeof errors === "object" && errors !== null
-          ? (errors as Record<string, unknown>)
-          : {};
-
       const fieldError =
-        getMessage(errorsObj.word) ||
-        getMessage(errorsObj.wordPhonetic) ||
-        getMessage(errorsObj.wordTranslate) ||
-        getMessage(errorsObj.version) ||
-        getMessage(errorsObj.emoji);
+        getMessage(errors.word) ||
+        getMessage(errors.wordPhonetic) ||
+        getMessage(errors.wordTranslate) ||
+        getMessage(errors.version) ||
+        getMessage(errors.emoji);
 
       if (fieldError) {
         methods.setError("word", { type: "server", message: fieldError });
@@ -114,8 +103,8 @@ export const useWordForm = (options: UseWordFormOptions) => {
       }
 
       const fallbackMessage =
-        getMessage(responseObj.message) ||
-        getMessage(responseObj.error) ||
+        getMessage(message) ||
+        getMessage(error) ||
         "Failed to save word. Please try again.";
 
       methods.setError("root.server", {

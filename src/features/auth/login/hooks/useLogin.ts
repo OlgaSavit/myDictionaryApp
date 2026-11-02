@@ -4,6 +4,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import { userLoginRequest } from "@/api/requests/auth";
 import { useAuthStore } from "@/store/auth/store";
 import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
+import { parseAxiosError } from "@/api/parseAxiosError";
 
 export const useLogin = () => {
   const setToken = useAuthStore((state) => state.setToken);
@@ -22,21 +23,21 @@ export const useLogin = () => {
     try {
       const response = await userLoginRequest(data);
       const token =
-        getMessage((response as any)?.token) ||
-        getMessage((response as any)?.accessToken) ||
-        getMessage((response as any)?.data?.token) ||
-        getMessage((response as any)?.data?.accessToken);
+        getMessage(response.token) ||
+        getMessage(response.accessToken) ||
+        getMessage(response.data?.token) ||
+        getMessage(response.data?.accessToken);
 
       if (token) {
         setToken(token);
       }
-    }catch (e) {
-      const responseData = (e as any)?.response?.data;
+    } catch (e) {
+      const { errors, message, error } = parseAxiosError(e);
       const fields: (keyof LoginFormType)[] = ["email", "password"];
       let hasFieldErrors = false;
 
       fields.forEach((field) => {
-        const fieldError = getMessage(responseData?.errors?.[field]);
+        const fieldError = getMessage(errors[field]);
         if (fieldError) {
           hasFieldErrors = true;
           methods.setError(field, { type: "server", message: fieldError });
@@ -45,8 +46,8 @@ export const useLogin = () => {
 
       if (!hasFieldErrors) {
         const fallbackMessage =
-          getMessage(responseData?.message) ||
-          getMessage(responseData?.error) ||
+          getMessage(message) ||
+          getMessage(error) ||
           "Login failed. Please try again.";
 
         methods.setError("root.server", { type: "server", message: fallbackMessage });

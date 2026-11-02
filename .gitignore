@@ -42,3 +42,13 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# test coverage
+coverage/
+
+# lock files from other package managers
+package-lock.json
+pnpm-lock.yaml
+
+# screenshots
+*.png

@@ -24,14 +24,14 @@ export const useCurrentTopic = ({topicId}:Props) => {
   async function fetchTopic() {
     try {
       setIsLoading(true);
-      const response = await getCurrentTopicRequest({topicId});
-      if(response){
+      setError(null);
+      const response = await getCurrentTopicRequest({ topicId });
+      if (response) {
         setTopic(response.data);
       }
-    }catch (e) {
-
-    }
-    finally {
+    } catch (e) {
+      setError(extractErrorMessage(e));
+    } finally {
       setIsLoading(false);
     }
   }
@@ -123,16 +123,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
   const shareTopic = async () => {
     try {
       await shareTopicRequest(topicId);
-      setTopic((prev) => {
-        if (!prev) return prev;
-        return {
-          ...prev,
-          shares: [
-            ...(prev.shares ?? []),
-            { shareType: "all", id: Date.now(), approve: false, createdAt: "", langDirect: "en-uk", owner: "", title: prev.title, topicId: Number(topicId), updatedAt: "" },
-          ],
-        };
-      });
+      await fetchTopic();
     } catch (e) {
       setError(extractErrorMessage(e));
     }
