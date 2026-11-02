@@ -48,6 +48,7 @@ coverage/
 
 # lock files from other package managers
 package-lock.json
+yarn.lock
 
 # screenshots
 *.png
