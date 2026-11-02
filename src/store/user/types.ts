@@ -14,4 +14,5 @@ export interface IUserInfo {
 export type UserStore = {
   user: IUserInfo | null;
   setUser: (user: IUserInfo) => void;
+  clearUser: () => void;
 };
