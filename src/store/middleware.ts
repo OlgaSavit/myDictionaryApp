@@ -10,21 +10,21 @@ export const reactotronLogger =
     config: StateCreator<T, Mps, Mcs>
   ): StateCreator<T, Mps, Mcs> =>
   (set, get, api) => {
-    const wrappedSet: typeof set = (...args: Parameters<typeof set>) => {
+    const wrappedSet = ((partial: Parameters<typeof set>[0], replace?: boolean) => {
       if (__DEV__) {
         const prev = get()
-        set(...args)
+        replace === true ? set(partial, true) : set(partial)
         const next = get()
         const changedKeys =
-          typeof args[0] === 'function' ? 'fn update' : Object.keys(args[0] as object).join(', ')
+          typeof partial === 'function' ? 'fn update' : Object.keys(partial as object).join(', ')
         require('reactotron-react-native').default.display({
           name: `STORE / ${storeName}`,
           preview: changedKeys,
           value: { prev, next },
         })
       } else {
-        set(...args)
+        replace === true ? set(partial, true) : set(partial)
       }
-    }
+    }) as typeof set
     return config(wrappedSet, get, api)
   }
