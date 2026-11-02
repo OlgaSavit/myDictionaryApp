@@ -12,7 +12,16 @@ type RegistrationPayload = {
   passwordConfirmation: string;
 };
 
-export const userLoginRequest = (data: LoginPayload) =>
+export type LoginResponse = {
+  token?: string;
+  accessToken?: string;
+  data?: {
+    token?: string;
+    accessToken?: string;
+  };
+};
+
+export const userLoginRequest = (data: LoginPayload): Promise<LoginResponse> =>
   http.post("/auth/login", data);
-export const userRegistrationRequest = (data: RegistrationPayload) =>
+export const userRegistrationRequest = (data: RegistrationPayload): Promise<unknown> =>
   http.post("/auth/signup", data);

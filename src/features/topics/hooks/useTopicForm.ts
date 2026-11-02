@@ -13,6 +13,7 @@ import { getTopicTitle } from "@/features/topics/utils";
 import { useTopicStore } from "@/store/topic/store";
 import { useForm } from "react-hook-form";
 import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
+import { parseAxiosError } from "@/api/parseAxiosError";
 
 type UseTopicFormOptions = {
   topic?: TopicItem;
@@ -59,11 +60,11 @@ export const useTopicForm = (options?: UseTopicFormOptions) => {
       }
       options?.onSuccess?.();
     } catch (e) {
-      const responseData = (e as any)?.response?.data;
+      const { errors, message, error } = parseAxiosError(e);
       const fieldError =
-        getMessage(responseData?.errors?.title) ||
-        getMessage(responseData?.errors?.subtitle) ||
-        getMessage(responseData?.errors?.description);
+        getMessage(errors.title) ||
+        getMessage(errors.subtitle) ||
+        getMessage(errors.description);
 
       if (fieldError) {
         methods.setError("title", { type: "server", message: fieldError });
@@ -71,8 +72,8 @@ export const useTopicForm = (options?: UseTopicFormOptions) => {
       }
 
       const fallbackMessage =
-        getMessage(responseData?.message) ||
-        getMessage(responseData?.error) ||
+        getMessage(message) ||
+        getMessage(error) ||
         "Failed to save topic. Please try again.";
 
       methods.setError("root.server", {
