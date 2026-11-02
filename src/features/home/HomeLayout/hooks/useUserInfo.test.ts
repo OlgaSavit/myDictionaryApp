@@ -12,7 +12,7 @@ const mockSetUser = jest.fn();
 
 beforeEach(() => {
   jest.clearAllMocks();
-  (useUserStore as jest.Mock).mockImplementation(
+  (useUserStore as unknown as jest.Mock).mockImplementation(
     (selector: (s: { setUser: typeof mockSetUser }) => unknown) =>
       selector({ setUser: mockSetUser })
   );

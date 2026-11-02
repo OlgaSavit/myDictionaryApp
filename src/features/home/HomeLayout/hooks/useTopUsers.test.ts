@@ -12,7 +12,7 @@ const mockSetTopUsers = jest.fn();
 
 beforeEach(() => {
   jest.clearAllMocks();
-  (useInfoStore as jest.Mock).mockImplementation(
+  (useInfoStore as unknown as jest.Mock).mockImplementation(
     (selector: (s: { setTopUsers: typeof mockSetTopUsers }) => unknown) =>
       selector({ setTopUsers: mockSetTopUsers })
   );
