@@ -48,7 +48,6 @@ coverage/
 
 # lock files from other package managers
 package-lock.json
-pnpm-lock.yaml
 
 # screenshots
 *.png
