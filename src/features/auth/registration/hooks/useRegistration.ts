@@ -24,7 +24,6 @@ export const useRegistration = (options?: Options) => {
   });
 
   const onSubmit = async (data: RegistrationFormType) => {
-    console.log("handleSubmit", data);
     methods.clearErrors("root.server");
 
     try {

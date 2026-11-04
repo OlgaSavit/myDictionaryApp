@@ -49,8 +49,6 @@ describe("useLogin", () => {
   });
 
   it("встановлює помилку поля коли сервер повернув errors.email", async () => {
-    // mockRejectedValue — симулює що запит кинув помилку (catch-блок)
-    // Axios при статусі 4xx/5xx кидає помилку, тому ми теж кидаємо
     (userLoginRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: {
@@ -62,12 +60,9 @@ describe("useLogin", () => {
     const { result } = renderHook(() => useLogin());
     await submitForm(result);
 
-    // methods.formState.errors — об'єкт з помилками форми
-    // react-hook-form заповнює його після setError(field, ...)
     expect(result.current.methods.formState.errors.email?.message).toBe(
       "Email not found"
     );
-    // загальна помилка не мала встановитись
     expect(result.current.methods.formState.errors.root?.server).toBeUndefined();
     expect(mockSetToken).not.toHaveBeenCalled();
   });
@@ -77,7 +72,6 @@ describe("useLogin", () => {
       isAxiosError: true,
       response: {
         status: 401,
-        // немає errors — тільки message
         data: { message: "Invalid credentials" },
       },
     });
@@ -85,8 +79,6 @@ describe("useLogin", () => {
     const { result } = renderHook(() => useLogin());
     await submitForm(result);
 
-    // root.server — спеціальна назва для "загальної" помилки форми
-    // в react-hook-form: errors.root?.server?.message
     expect(result.current.methods.formState.errors.root?.server?.message).toBe(
       "Invalid credentials"
     );
@@ -95,7 +87,6 @@ describe("useLogin", () => {
   });
 
   it("показує fallback message коли сервер не повернув жодного опису", async () => {
-    // порожній data — немає ані errors, ані message
     (userLoginRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: { status: 500, data: {} },
