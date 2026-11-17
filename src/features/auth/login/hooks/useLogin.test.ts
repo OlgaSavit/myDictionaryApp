@@ -38,7 +38,7 @@ const submitForm = async (
 };
 
 describe("useLogin", () => {
-  it("зберігає токен у стор після успішного логіну", async () => {
+  it("saves token to store on successful login", async () => {
     (userLoginRequest as jest.Mock).mockResolvedValue({ token: "abc123" });
 
     const { result } = renderHook(() => useLogin());
@@ -48,7 +48,7 @@ describe("useLogin", () => {
     expect(mockSetToken).toHaveBeenCalledWith("abc123");
   });
 
-  it("встановлює помилку поля коли сервер повернув errors.email", async () => {
+  it("sets field error when server returns errors.email", async () => {
     (userLoginRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: {
@@ -67,7 +67,7 @@ describe("useLogin", () => {
     expect(mockSetToken).not.toHaveBeenCalled();
   });
 
-  it("встановлює root.server коли сервер повернув загальний message", async () => {
+  it("sets root.server error when server returns a general message", async () => {
     (userLoginRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: {
@@ -86,7 +86,7 @@ describe("useLogin", () => {
     expect(mockSetToken).not.toHaveBeenCalled();
   });
 
-  it("показує fallback message коли сервер не повернув жодного опису", async () => {
+  it("shows fallback message when server returns no description", async () => {
     (userLoginRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: { status: 500, data: {} },

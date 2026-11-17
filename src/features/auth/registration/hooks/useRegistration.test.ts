@@ -31,7 +31,7 @@ const submitForm = async (
 };
 
 describe("useRegistration", () => {
-  it("викликає функцію onSuccess", async () => {
+  it("calls onSuccess after successful registration", async () => {
     (userRegistrationRequest as jest.Mock).mockResolvedValue(undefined);
     const onSuccess = jest.fn();
     const { result } = renderHook(() => useRegistration({onSuccess}));
@@ -40,7 +40,7 @@ describe("useRegistration", () => {
     expect(onSuccess).toHaveBeenCalledTimes(1);
 
   });
-  it("встановлює помилку поля коли сервер повернув errors.email", async () => {
+  it("sets field error when server returns errors.email", async () => {
     (userRegistrationRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: {
@@ -57,7 +57,7 @@ describe("useRegistration", () => {
     );
     expect(result.current.methods.formState.errors.root?.server).toBeUndefined();
   });
-  it("встановлює root.server коли сервер повернув загальний message", async () => {
+  it("sets root.server error when server returns a general message", async () => {
     (userRegistrationRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: {
@@ -75,7 +75,7 @@ describe("useRegistration", () => {
     expect(result.current.methods.formState.errors.email).toBeUndefined();
   });
 
-  it("показує fallback message коли сервер не повернув жодного опису", async () => {
+  it("shows fallback message when server returns no description", async () => {
     (userRegistrationRequest as jest.Mock).mockRejectedValue({
       isAxiosError: true,
       response: { status: 500, data: {} },
@@ -88,7 +88,7 @@ describe("useRegistration", () => {
       "Registration failed. Please try again."
     );
   });
-  it("не відправляє запит якщо email пустий", async () => {
+  it("does not submit when email is empty", async () => {
     const { result } = renderHook(() => useRegistration());
 
     await submitForm(result, {
@@ -100,7 +100,7 @@ describe("useRegistration", () => {
 
     expect(userRegistrationRequest).not.toHaveBeenCalled();
   });
-  it("не відправляє запит якщо паролі не збігаються", async () => {
+  it("does not submit when passwords do not match", async () => {
     const { result } = renderHook(() => useRegistration());
 
     await submitForm(result, {
