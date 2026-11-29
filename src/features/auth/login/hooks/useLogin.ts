@@ -17,7 +17,6 @@ export const useLogin = () => {
   });
 
   const onSubmit =async (data: LoginFormType) => {
-    console.log("handleSubmit", data);
     methods.clearErrors("root.server");
 
     try {
