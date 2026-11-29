@@ -20,6 +20,7 @@ const WordFormScreen = () => {
   const route = useRoute<WordFormRouteProp>();
   const isEditMode = route.params.mode === "edit";
   const word = route.params.mode === "edit" ? route.params.word : undefined;
+  const initialWord = route.params.mode === "create" ? route.params.initialWord : undefined;
   const { topicId } = route.params;
   const title = useMemo(
     () => (isEditMode ? "Edit Word" : "Add Word"),
@@ -35,6 +36,7 @@ const WordFormScreen = () => {
   } = useWordForm({
     word,
     topicId,
+    initialWord,
     onSuccess: () => navigation.goBack(),
   });
 

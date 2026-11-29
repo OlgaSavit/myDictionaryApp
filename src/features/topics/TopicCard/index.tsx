@@ -1,16 +1,14 @@
 import { useState } from "react";
-import { StyleSheet, View, ScrollView, TextInput } from "react-native";
+import { StyleSheet, View } from "react-native";
 import {
-  Button,
   Card,
-  Dialog,
   IconButton,
   Menu,
-  Portal,
   Text,
   useTheme,
 } from "react-native-paper";
 
+import { TopicDescriptionDialog } from "@/features/topics/components/TopicDescriptionDialog";
 import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
 import { TopicItem } from "@/features/topics/types";
 import { getTopicTitle } from "@/features/topics/utils";
@@ -171,37 +169,12 @@ export const TopicCard = ({
         </Card.Content>
       </Card>
       {hasDescription ? (
-        <Portal>
-          <Dialog
-            style={{ maxHeight: 500 }}
-            visible={isDescriptionVisible}
-            onDismiss={handleCloseDescription}
-          >
-            <Dialog.Title>{getTopicTitle(topic, index)}</Dialog.Title>
-            <Dialog.ScrollArea
-              style={{ paddingHorizontal: 0, paddingVertical: 8 }}
-            >
-              <ScrollView>
-                <Dialog.Content>
-                  <TextInput
-                    value={description}
-                    editable={false}
-                    multiline
-                    scrollEnabled={false}
-                    selectionColor="#4F46E5"
-                    style={[
-                      styles.descriptionText,
-                      { color: theme.colors.onSurface },
-                    ]}
-                  />
-                </Dialog.Content>
-              </ScrollView>
-            </Dialog.ScrollArea>
-            <Dialog.Actions>
-              <Button onPress={handleCloseDescription}>Close</Button>
-            </Dialog.Actions>
-          </Dialog>
-        </Portal>
+        <TopicDescriptionDialog
+          title={getTopicTitle(topic, index)}
+          description={description}
+          visible={isDescriptionVisible}
+          onDismiss={handleCloseDescription}
+        />
       ) : null}
     </>
   );
@@ -236,8 +209,5 @@ const styles = StyleSheet.create({
   statText: {
     fontSize: 13,
   },
-  descriptionText: {
-    fontSize: 14,
-    lineHeight: 20,
-  },
+
 });

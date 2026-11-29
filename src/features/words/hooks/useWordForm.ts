@@ -19,6 +19,7 @@ import { parseAxiosError } from "@/api/parseAxiosError";
 type UseWordFormOptions = {
   word?: WordItemType;
   topicId: number;
+  initialWord?: string;
   onSuccess?: () => void;
 };
 
@@ -55,7 +56,7 @@ export const useWordForm = (options: UseWordFormOptions) => {
   const methods = useForm<WordFormValues>({
     resolver: yupResolver(wordFormSchema),
     defaultValues: {
-      word: options?.word?.word ?? "",
+      word: options?.word?.word ?? options?.initialWord ?? "",
       wordPhonetic: options?.word?.wordPhonetic ?? "",
       wordTranslate: options?.word?.wordTranslate ?? "",
       version: options?.word?.version ?? 1,

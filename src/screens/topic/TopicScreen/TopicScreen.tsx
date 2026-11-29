@@ -85,6 +85,9 @@ export const TopicScreen = ({ route, navigation }: Props) => {
             onCloseMenu();
             navigation.navigate(APP_ROUTER_PATH.wordForm, { mode: "create", topicId: Number(topicId) });
           }}
+          onAddWord={(word) => {
+            navigation.navigate(APP_ROUTER_PATH.wordForm, { mode: "create", topicId: Number(topicId), initialWord: word });
+          }}
           toggleVisibleState={toggleVisibleState}
         />
       </ScreenLayout>
