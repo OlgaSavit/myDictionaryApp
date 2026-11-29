@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useIsFocused } from "@react-navigation/native";
 import { StyleSheet, View } from "react-native";
 import {
   Card,
@@ -19,6 +20,7 @@ type TopicCardProps = {
   onDelete?: (topic: TopicItem) => void;
   onEdit?: (topic: TopicItem) => void;
   onPin?: (topic: TopicItem, action: TopicPinAction) => void;
+  onAddWord?: (word: string) => void;
   pinAction?: TopicPinAction;
   isPinLoading?: boolean;
   goToTopic?: (topic: TopicItem) => void;
@@ -39,11 +41,13 @@ export const TopicCard = ({
   onDelete,
   onEdit,
   onPin,
+  onAddWord,
                             goToTopic,
   pinAction = "pin",
   isPinLoading = false,
 }: TopicCardProps) => {
   const theme = useTheme();
+  const isFocused = useIsFocused();
   const stats = getTopicStats(topic);
   const [isMenuVisible, setIsMenuVisible] = useState(false);
   const [isDescriptionVisible, setIsDescriptionVisible] = useState(false);
@@ -168,12 +172,13 @@ export const TopicCard = ({
           </View>
         </Card.Content>
       </Card>
-      {hasDescription ? (
+      {hasDescription && isFocused ? (
         <TopicDescriptionDialog
           title={getTopicTitle(topic, index)}
           description={description}
           visible={isDescriptionVisible}
           onDismiss={handleCloseDescription}
+          onAddWord={onAddWord}
         />
       ) : null}
     </>
