@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { StyleSheet, View, ScrollView } from "react-native";
+import { StyleSheet, View, ScrollView, TextInput } from "react-native";
 import {
   Button,
   Card,
@@ -183,7 +183,17 @@ export const TopicCard = ({
             >
               <ScrollView>
                 <Dialog.Content>
-                  <Text variant="bodyMedium">{description}</Text>
+                  <TextInput
+                    value={description}
+                    editable={false}
+                    multiline
+                    scrollEnabled={false}
+                    selectionColor="#4F46E5"
+                    style={[
+                      styles.descriptionText,
+                      { color: theme.colors.onSurface },
+                    ]}
+                  />
                 </Dialog.Content>
               </ScrollView>
             </Dialog.ScrollArea>
@@ -225,5 +235,9 @@ const styles = StyleSheet.create({
   },
   statText: {
     fontSize: 13,
+  },
+  descriptionText: {
+    fontSize: 14,
+    lineHeight: 20,
   },
 });

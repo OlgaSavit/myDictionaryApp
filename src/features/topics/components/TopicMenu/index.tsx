@@ -40,9 +40,6 @@ export const TopicMenu = ({
 }: Props) => {
   const theme = useTheme();
   const styles = getStyles(theme);
-  const [showWord, setShowWord] = useState<boolean>(false);
-  const [showTranslation, setShowTranslation] = useState<boolean>(false);
-
   return (
     <View style={styles.wrapper}>
       <Menu.Item leadingIcon="plus" onPress={onCreateWord} title="Create Word" />
