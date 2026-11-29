@@ -103,6 +103,13 @@ export const TopicsListView = ({
       onEdit={onEdit}
       onDelete={onDelete ? setTopicToDelete : undefined}
       onPin={onPin}
+      onAddWord={(word) =>
+        navigation.navigate(APP_ROUTER_PATH.wordForm, {
+          mode: "create",
+          topicId: Number(item.id),
+          initialWord: word,
+        })
+      }
       pinAction={pinAction}
       isPinLoading={item.id != null ? isTopicPinPending?.(item.id) : false}
       goToTopic={goToTopic}

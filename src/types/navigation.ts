@@ -19,7 +19,7 @@ export type TopicStackParamList = {
     | { mode: "create" }
     | { mode: "edit"; topic: TopicItem };
   [APP_ROUTER_PATH.wordForm]:
-    | { mode: "create"; topicId: number }
+    | { mode: "create"; topicId: number; initialWord?: string }
     | { mode: "edit"; topicId: number; word: WordItemType };
 };
 

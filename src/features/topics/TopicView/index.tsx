@@ -1,10 +1,13 @@
 import { useMemo, useState } from "react";
+import { useIsFocused } from "@react-navigation/native";
 import { FlatList, View } from "react-native";
-import { Button, Dialog, Portal, Searchbar, Snackbar, Text, useTheme } from "react-native-paper";
+import { Button, Dialog, IconButton, Portal, Searchbar, Snackbar, Text, useTheme } from "react-native-paper";
 import { useCurrentTopic } from "@/features/topics/hooks/useCurrentTopic";
 import { WordItemType } from "@/features/topics/types";
 import { WordCard } from "@/features/words/WordCard";
+import { TopicDescriptionDialog } from "@/features/topics/components/TopicDescriptionDialog";
 import { TopicMenu } from "@/features/topics/components/TopicMenu";
+import { getTopicTitle } from "@/features/topics/utils";
 import { styles } from "./styles";
 
 type TopicViewProps = {
@@ -16,6 +19,7 @@ type TopicViewProps = {
   menuVisible: boolean;
   onCloseMenu: () => void;
   onCreateWord: () => void;
+  onAddWord?: (word: string) => void;
   toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
 };
 
@@ -53,11 +57,17 @@ export const TopicView = ({
   menuVisible,
   onCloseMenu,
   onCreateWord,
+  onAddWord,
   toggleVisibleState,
 }: TopicViewProps) => {
   const { topic, isLoading, error, clearError, toggleWordMarker, changeWordStatus, deleteWord, shareTopic, isShared } = useCurrentTopic({ topicId });
   const [pendingDeleteWord, setPendingDeleteWord] = useState<WordItemType | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isDescriptionVisible, setIsDescriptionVisible] = useState(false);
+  const isFocused = useIsFocused();
+
+  const description = typeof topic?.description === "string" ? topic.description.trim() : "";
+  const hasDescription = description.length > 0;
 
   const theme = useTheme();
   const sortedWords = useMemo(() => {
@@ -109,6 +119,16 @@ export const TopicView = ({
           accessibilityLabel="Search words"
           accessibilityHint="Filter words by name or translation"
         />
+        {hasDescription ? (
+          <IconButton
+            icon="text-box-outline"
+            size={20}
+            mode="contained-tonal"
+            containerColor={theme.colors.surfaceVariant}
+            iconColor={theme.colors.onSurfaceVariant}
+            onPress={() => setIsDescriptionVisible(true)}
+          />
+        ) : null}
       </View>
       <FlatList
         data={sortedWords}
@@ -133,6 +153,15 @@ export const TopicView = ({
           />
         )}
       />
+      {hasDescription && topic != null && isFocused ? (
+        <TopicDescriptionDialog
+          title={getTopicTitle(topic)}
+          description={description}
+          visible={isDescriptionVisible}
+          onDismiss={() => setIsDescriptionVisible(false)}
+          onAddWord={onAddWord}
+        />
+      ) : null}
       <Portal>
         <Dialog
           visible={pendingDeleteWord != null}
