@@ -8,7 +8,7 @@ export const useUIStore = create<UIStore>()(
   reactotronLogger('ui')(
     persist(
       (set) => ({
-        themeMode: "system",
+        themeMode: "dark",
         setThemeMode: (themeMode) => set({ themeMode }),
         toggleTheme: () =>
           set((state) => ({
