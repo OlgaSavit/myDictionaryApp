@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { FlatList, ListRenderItem, View } from "react-native";
 import {
   ActivityIndicator,
@@ -92,9 +92,18 @@ export const TopicsListView = ({
     await onDelete(topicToDelete);
     setTopicToDelete(null);
   };
-  const goToTopic = (topic: TopicItem) => {
+  const goToTopic = useCallback((topic: TopicItem) => {
     navigation.navigate(APP_ROUTER_PATH.topic, { topicId: topic.id, topicTitle: topic.title });
-  };
+  }, [navigation]);
+
+  const handleAddWord = useCallback((topic: TopicItem, word: string) => {
+    if (topic.id == null) return;
+    navigation.navigate(APP_ROUTER_PATH.wordForm, {
+      mode: "create",
+      topicId: Number(topic.id),
+      initialWord: word,
+    });
+  }, [navigation]);
 
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
     <TopicCard
@@ -103,13 +112,7 @@ export const TopicsListView = ({
       onEdit={onEdit}
       onDelete={onDelete ? setTopicToDelete : undefined}
       onPin={onPin}
-      onAddWord={(word) =>
-        navigation.navigate(APP_ROUTER_PATH.wordForm, {
-          mode: "create",
-          topicId: Number(item.id),
-          initialWord: word,
-        })
-      }
+      onAddWord={item.isMyTopic !== false ? handleAddWord : undefined}
       pinAction={pinAction}
       isPinLoading={item.id != null ? isTopicPinPending?.(item.id) : false}
       goToTopic={goToTopic}

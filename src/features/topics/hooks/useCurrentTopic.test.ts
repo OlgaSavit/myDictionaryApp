@@ -8,6 +8,7 @@ import {
   updateWordStatusRequest,
 } from "@/api/requests/words";
 import { useTopicStore } from "@/store/topic/store";
+import { useUserStore } from "@/store/user/store";
 import { TopicItem, WordItemType } from "@/features/topics/types";
 
 jest.mock("@/api/requests/topic", () => ({
@@ -20,6 +21,14 @@ jest.mock("@/api/requests/words", () => ({
   deleteWordRequest: jest.fn(),
 }));
 jest.mock("@/store/topic/store", () => ({ useTopicStore: jest.fn() }));
+jest.mock("@/store/user/store", () => ({ useUserStore: jest.fn() }));
+
+const mockCurrentUserId = (id: string | null) => {
+  (useUserStore as unknown as jest.Mock).mockImplementation(
+    (selector: (s: { user: { id: string } | null }) => unknown) =>
+      selector({ user: id != null ? { id } as never : null })
+  );
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
@@ -27,6 +36,7 @@ beforeEach(() => {
     (selector: (s: { currentTopicRefreshVersion: number }) => unknown) =>
       selector({ currentTopicRefreshVersion: 0 })
   );
+  mockCurrentUserId("99");
 });
 
 const makeAxiosError = (status: number, message: string) => {
@@ -83,7 +93,7 @@ describe("useCurrentTopic — fetchTopic", () => {
     expect(result.current.isLoading).toBe(true);
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
-    expect(result.current.topic).toEqual(topic);
+    expect(result.current.topic).toMatchObject(topic);
     expect(result.current.error).toBeNull();
   });
 
@@ -269,5 +279,35 @@ describe("useCurrentTopic — shareTopic", () => {
 
     expect(result.current.error).toBe("Share not allowed");
     expect(getCurrentTopicRequest).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("useCurrentTopic — isMyTopic", () => {
+  it("is true when topic userId matches current user id", async () => {
+    mockCurrentUserId("42");
+    const { result } = await renderWithTopic(makeTopic({ userId: 42 }));
+
+    expect(result.current.topic?.isMyTopic).toBe(true);
+  });
+
+  it("is false when topic userId does not match current user id", async () => {
+    mockCurrentUserId("99");
+    const { result } = await renderWithTopic(makeTopic({ userId: 42 }));
+
+    expect(result.current.topic?.isMyTopic).toBe(false);
+  });
+
+  it("falls back to user_id when userId is absent", async () => {
+    mockCurrentUserId("42");
+    const { result } = await renderWithTopic(makeTopic({ userId: undefined, user_id: "42" }));
+
+    expect(result.current.topic?.isMyTopic).toBe(true);
+  });
+
+  it("is false when topic has no owner fields and current user is set", async () => {
+    mockCurrentUserId("42");
+    const { result } = await renderWithTopic(makeTopic({ userId: undefined, user_id: undefined }));
+
+    expect(result.current.topic?.isMyTopic).toBe(false);
   });
 });

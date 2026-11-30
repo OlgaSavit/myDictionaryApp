@@ -10,6 +10,7 @@ type Props = {
   translationVisible: boolean;
   toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
   isShared: boolean;
+  isMyTopic: boolean;
   onShare: () => void;
 };
 type SwitchProps = {
@@ -36,18 +37,23 @@ export const TopicMenu = ({
   translationVisible,
   toggleVisibleState,
   isShared,
+  isMyTopic,
   onShare,
 }: Props) => {
   const theme = useTheme();
   const styles = getStyles(theme);
   return (
     <View style={styles.wrapper}>
-      <Menu.Item leadingIcon="plus" onPress={onCreateWord} title="Create Word" />
-      <Menu.Item
-        leadingIcon="book-plus-multiple-outline"
-        onPress={() => {}}
-        title="Create by Topic"
-      />
+      {isMyTopic ? (
+        <>
+          <Menu.Item leadingIcon="plus" onPress={onCreateWord} title="Create Word" />
+          <Menu.Item
+            leadingIcon="book-plus-multiple-outline"
+            onPress={() => {}}
+            title="Create by Topic"
+          />
+        </>
+      ) : null}
       <Menu.Item
         onPress={() => toggleVisibleState({ key: "word" })}
         title={<SwitchComponent label={"Show word"} value={wordVisible} />}
@@ -61,12 +67,14 @@ export const TopicMenu = ({
           />
         }
       />
-      <Menu.Item
-        leadingIcon="share-variant"
-        onPress={isShared ? undefined : onShare}
-        disabled={isShared}
-        title={isShared ? "Shared" : "Share topic"}
-      />
+      {isMyTopic ? (
+        <Menu.Item
+          leadingIcon="share-variant"
+          onPress={isShared ? undefined : onShare}
+          disabled={isShared}
+          title={isShared ? "Shared" : "Share topic"}
+        />
+      ) : null}
     </View>
   );
 };

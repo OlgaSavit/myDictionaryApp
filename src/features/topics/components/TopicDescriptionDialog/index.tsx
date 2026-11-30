@@ -40,6 +40,10 @@ export const TopicDescriptionDialog = ({
                 value={description}
                 editable={true}
                 showSoftInputOnFocus={false}
+                caretHidden={!hasSelection}
+                autoCorrect={false}
+                spellCheck={false}
+                contextMenuHidden={false}
                 multiline
                 scrollEnabled={false}
                 selectionColor="#4F46E5"

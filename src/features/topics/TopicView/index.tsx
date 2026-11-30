@@ -66,6 +66,7 @@ export const TopicView = ({
   const [isDescriptionVisible, setIsDescriptionVisible] = useState(false);
   const isFocused = useIsFocused();
 
+  const isMyTopic = topic?.isMyTopic !== false;
   const description = typeof topic?.description === "string" ? topic.description.trim() : "";
   const hasDescription = description.length > 0;
 
@@ -107,6 +108,7 @@ export const TopicView = ({
           translationVisible={translationVisible}
           toggleVisibleState={toggleVisibleState}
           isShared={isShared}
+          isMyTopic={isMyTopic}
           onShare={shareTopic}
         />
       )}
@@ -148,8 +150,8 @@ export const TopicView = ({
             translationVisible={translationVisible}
             onToggleFavorite={toggleWordMarker}
             onChangeStatus={changeWordStatus}
-            onEdit={onEditWord}
-            onDelete={setPendingDeleteWord}
+            onEdit={isMyTopic ? onEditWord : undefined}
+            onDelete={isMyTopic ? setPendingDeleteWord : undefined}
           />
         )}
       />
@@ -159,7 +161,7 @@ export const TopicView = ({
           description={description}
           visible={isDescriptionVisible}
           onDismiss={() => setIsDescriptionVisible(false)}
-          onAddWord={onAddWord}
+          onAddWord={isMyTopic ? onAddWord : undefined}
         />
       ) : null}
       <Portal>

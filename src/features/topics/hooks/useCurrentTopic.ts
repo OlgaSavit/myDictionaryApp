@@ -4,6 +4,7 @@ import { isAxiosError } from "axios";
 import { useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
+import { useUserStore } from "@/store/user/store";
 
 const extractErrorMessage = (e: unknown): string => {
   if (isAxiosError(e)) {
@@ -18,6 +19,7 @@ type Props={
 }
 export const useCurrentTopic = ({topicId}:Props) => {
   const currentTopicRefreshVersion = useTopicStore((state) => state.currentTopicRefreshVersion);
+  const currentUserId = useUserStore((state) => state.user?.id ?? null);
   const [topic, setTopic] = useState<TopicItem | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +29,11 @@ export const useCurrentTopic = ({topicId}:Props) => {
       setError(null);
       const response = await getCurrentTopicRequest({ topicId });
       if (response) {
-        setTopic(response.data);
+        const data = response.data;
+        setTopic({
+          ...data,
+          isMyTopic: String(data.userId ?? data.user_id ?? "") === String(currentUserId ?? ""),
+        });
       }
     } catch (e) {
       setError(extractErrorMessage(e));
