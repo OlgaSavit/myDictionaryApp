@@ -160,35 +160,42 @@ export const WordCard = ({
             </View>
           </View>
 
-          <Menu
-            visible={menuVisible}
-            onDismiss={() => setMenuVisible(false)}
-            anchor={
-              <IconButton
-                icon="dots-vertical"
-                size={20}
-                style={styles.menuButton}
-                onPress={() => setMenuVisible(true)}
-              />
-            }
-          >
-            <Menu.Item
-              leadingIcon="pencil-outline"
-              title="Edit"
-              onPress={() => {
-                setMenuVisible(false);
-                onEdit?.(word);
-              }}
-            />
-            <Menu.Item
-              leadingIcon="delete-outline"
-              title="Remove"
-              onPress={() => {
-                setMenuVisible(false);
-                onDelete?.(word);
-              }}
-            />
-          </Menu>
+          {(onEdit != null || onDelete != null) ? (
+            <Menu
+              visible={menuVisible}
+              onDismiss={() => setMenuVisible(false)}
+              anchor={
+                <IconButton
+                  icon="dots-vertical"
+                  size={20}
+                  style={styles.menuButton}
+                  accessibilityLabel="Open word menu"
+                  onPress={() => setMenuVisible(true)}
+                />
+              }
+            >
+              {onEdit != null ? (
+                <Menu.Item
+                  leadingIcon="pencil-outline"
+                  title="Edit"
+                  onPress={() => {
+                    setMenuVisible(false);
+                    onEdit(word);
+                  }}
+                />
+              ) : null}
+              {onDelete != null ? (
+                <Menu.Item
+                  leadingIcon="delete-outline"
+                  title="Remove"
+                  onPress={() => {
+                    setMenuVisible(false);
+                    onDelete(word);
+                  }}
+                />
+              ) : null}
+            </Menu>
+          ) : null}
         </View>
       </Card.Content>
     </Card>
