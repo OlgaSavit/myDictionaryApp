@@ -9,6 +9,7 @@ const defaultProps = {
   translationVisible: true,
   toggleVisibleState: jest.fn(),
   isShared: false,
+  isMyTopic: true,
   onShare: jest.fn(),
 };
 
