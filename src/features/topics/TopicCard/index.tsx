@@ -20,7 +20,7 @@ type TopicCardProps = {
   onDelete?: (topic: TopicItem) => void;
   onEdit?: (topic: TopicItem) => void;
   onPin?: (topic: TopicItem, action: TopicPinAction) => void;
-  onAddWord?: (word: string) => void;
+  onAddWord?: (topic: TopicItem, word: string) => void;
   pinAction?: TopicPinAction;
   isPinLoading?: boolean;
   goToTopic?: (topic: TopicItem) => void;
@@ -178,7 +178,7 @@ export const TopicCard = ({
           description={description}
           visible={isDescriptionVisible}
           onDismiss={handleCloseDescription}
-          onAddWord={onAddWord}
+          onAddWord={onAddWord != null ? (word) => onAddWord(topic, word) : undefined}
         />
       ) : null}
     </>
