@@ -16,6 +16,7 @@ React Native app (TypeScript). Source code lives in `src/`.
 
 - Tests: `npm test`
 - Coverage (LCOV → `coverage/lcov.info`): `npm run coverage`
+- Lint: `pnpm lint`
 - Type check: `npx tsc --noEmit`
 
 ## Quality gates (for /ub-mode)
@@ -57,14 +58,33 @@ Rules for the gates:
 - No `any`, no `@ts-ignore`, no non-null `!` to silence the compiler.
 - Keep platform files (`*.ios.tsx` / `*.android.tsx`) as thin as possible. Ask before merging such pairs even if dryer flags them.
 
-## Known hotspots (baseline, before ub-mode)
+## Known hotspots (measured on chore/code-quality, 2026-12-08)
 
 Do not refactor these unless the task touches them. When a task does, split before adding.
 
-- High complexity: `useWordForm` (CC 43), `useTopicForm` (30), `useCurrentTopic` (28), `useLogin` (22), `TopicsListView` (17), `usePaginatedTopics` (16).
-- Duplicated decision: `getMessage` exists in `useLogin`, `useRegistration`, `useTopicForm`, `useWordForm` → candidate for one shared `src/api/getErrorMessage.ts`.
-- Duplicated decision: `normalizeTopicsResponse` exists in both `features/topics/utils` and `features/topics/hooks/useFastenedTopics`.
-- dryer: `src/api/requests/topic.ts` lines 25–32 and 34–41 are structurally identical (score 1.00).
+### High complexity (CC ≥ 10)
+
+| Function | CC | Note |
+|---|---|---|
+| `useCurrentTopic` | 40 | Was 28 — rose after useCallback + error-handling refactor |
+| `useWordForm` | 37 | Was 43 |
+| `TopicView` | 23 | New entry |
+| `useTopicForm` | 20 | Was 30 |
+| `TopicsListView` | 19 | Was 17 |
+| `TranslateCard` | 15 | New entry |
+| `TopicCard` | 12 | New entry |
+| `WordForm` | 12 | New entry |
+| `useLogin` | 12 | Was 22 |
+| `useFastenedTopics` | 11 | New entry |
+| `StudyScreen` | 17 | New entry |
+| `usePaginatedTopics` | 16 | Unchanged |
+| `useTopics` | 10 | New entry |
+
+### Duplication
+
+- **RESOLVED** — `getMessage` local copies in `useLogin`, `useRegistration`, `useTopicForm`, `useWordForm`: all callers now import from `src/api/getErrorMessage.ts`.
+- **RESOLVED** — `src/api/requests/topic.ts` identical request-pair (was score 1.00): collapsed into `getTopicsListRequest` and `fastenStateRequest` helpers.
+- **OPEN** — `normalizeTopicsResponse` still duplicated between `features/topics/utils` and `features/topics/hooks/useFastenedTopics` (dryer score 1.00).
 
 ## Git
 
