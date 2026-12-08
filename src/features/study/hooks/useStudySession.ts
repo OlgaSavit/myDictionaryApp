@@ -1,4 +1,4 @@
-import { useReducer, useMemo, useEffect } from "react";
+import { useReducer, useMemo, useCallback, useEffect } from "react";
 import { WordItemType } from "@/features/topics/types";
 import { Stage, StatusFilter, WordStatus, isWordStatus } from "../types";
 import { studySessionReducer, initialStudySessionState } from "../studySessionReducer";
@@ -37,9 +37,12 @@ export const useStudySession = ({ words, changeWordStatus }: Props) => {
 
   const toggleFavoritesOnly = () => dispatch({ type: "TOGGLE_FAVORITES" });
 
-  const goNext = () => dispatch({ type: "GO_NEXT", total: filteredWords.length });
+  const goNext = useCallback(
+    () => dispatch({ type: "GO_NEXT", total: filteredWords.length }),
+    [filteredWords.length]
+  );
 
-  const goPrev = () => dispatch({ type: "GO_PREV" });
+  const goPrev = useCallback(() => dispatch({ type: "GO_PREV" }), []);
 
   const restart = () => dispatch({ type: "RESET_INDEX" });
 

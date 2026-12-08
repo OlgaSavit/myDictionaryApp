@@ -29,7 +29,7 @@ export const useUserInfo = () => {
       }
     }
     fetchUserInfoData();
-  }, []);
+  }, [setUserInfo]);
 
   return { isLoading, error };
 };

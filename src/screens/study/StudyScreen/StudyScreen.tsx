@@ -64,17 +64,18 @@ export const StudyScreen = ({ route, navigation }: Props) => {
     if (session.favoritesOnly) session.toggleFavoritesOnly();
   };
 
+  const { goNext, goPrev } = session;
   const panResponder = useMemo(
     () =>
       PanResponder.create({
         onMoveShouldSetPanResponder: (_, { dx, dy }) =>
           !isAnimating && Math.abs(dx) > Math.abs(dy) * 1.5 && Math.abs(dx) > 10,
         onPanResponderRelease: (_, { dx }) => {
-          if (dx < -50) session.goNext();
-          else if (dx > 50) session.goPrev();
+          if (dx < -50) goNext();
+          else if (dx > 50) goPrev();
         },
       }),
-    [isAnimating, session.goNext, session.goPrev]
+    [isAnimating, goNext, goPrev]
   );
 
   const renderCard = () => {
