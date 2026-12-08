@@ -1,17 +1,21 @@
-import { getCurrentTopicRequest, shareTopicRequest } from "@/api/requests/topic";
-import { normalizeCurrentTopicResponse } from "@/api/requests/normalizeTopic";
-import { deleteWordRequest, updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
-import { getErrorMessage } from "@/api/getErrorMessage";
-import { parseAxiosError } from "@/api/parseAxiosError";
-import { useCallback, useEffect, useState } from "react";
-import { TopicItem, WordItemType } from "@/features/topics/types";
-import { useTopicStore } from "@/store/topic/store";
-import { useUserStore } from "@/store/user/store";
+import { getCurrentTopicRequest, shareTopicRequest } from '@/api/requests/topic';
+import { normalizeCurrentTopicResponse } from '@/api/requests/normalizeTopic';
+import {
+  deleteWordRequest,
+  updateWordMarkerRequest,
+  updateWordStatusRequest,
+} from '@/api/requests/words';
+import { getErrorMessage } from '@/api/getErrorMessage';
+import { parseAxiosError } from '@/api/parseAxiosError';
+import { useCallback, useEffect, useState } from 'react';
+import { TopicItem, WordItemType } from '@/features/topics/types';
+import { useTopicStore } from '@/store/topic/store';
+import { useUserStore } from '@/store/user/store';
 
-type Props={
-  topicId:string;
-}
-export const useCurrentTopic = ({topicId}:Props) => {
+type Props = {
+  topicId: string;
+};
+export const useCurrentTopic = ({ topicId }: Props) => {
   const currentTopicRefreshVersion = useTopicStore((state) => state.currentTopicRefreshVersion);
   const currentUserId = useUserStore((state) => state.user?.id ?? null);
   const [topic, setTopic] = useState<TopicItem | null>(null);
@@ -26,12 +30,14 @@ export const useCurrentTopic = ({topicId}:Props) => {
         const data = normalizeCurrentTopicResponse(response.data);
         setTopic({
           ...data,
-          isMyTopic: String(data.userId ?? "") === String(currentUserId ?? ""),
+          isMyTopic: String(data.userId ?? '') === String(currentUserId ?? ''),
         });
       }
     } catch (e) {
       const { message, error: errField } = parseAxiosError(e);
-      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
+      setError(
+        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
+      );
     } finally {
       setIsLoading(false);
     }
@@ -39,18 +45,16 @@ export const useCurrentTopic = ({topicId}:Props) => {
 
   useEffect(() => {
     fetchTopic();
-  }, [fetchTopic, currentTopicRefreshVersion])
+  }, [fetchTopic, currentTopicRefreshVersion]);
 
   const toggleWordMarker = async (word: WordItemType) => {
-    const newMarker = word.marker === "star-yellow" ? "star-blank" : "star-yellow";
+    const newMarker = word.marker === 'star-yellow' ? 'star-blank' : 'star-yellow';
 
     setTopic((prev) => {
       if (!prev) return prev;
       return {
         ...prev,
-        words: prev.words?.map((w) =>
-          w.id === word.id ? { ...w, marker: newMarker } : w
-        ),
+        words: prev.words?.map((w) => (w.id === word.id ? { ...w, marker: newMarker } : w)),
       };
     });
 
@@ -61,13 +65,13 @@ export const useCurrentTopic = ({topicId}:Props) => {
         if (!prev) return prev;
         return {
           ...prev,
-          words: prev.words?.map((w) =>
-            w.id === word.id ? { ...w, marker: word.marker } : w
-          ),
+          words: prev.words?.map((w) => (w.id === word.id ? { ...w, marker: word.marker } : w)),
         };
       });
       const { message, error: errField } = parseAxiosError(e);
-      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
+      setError(
+        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
+      );
     }
   };
 
@@ -76,9 +80,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
       if (!prev) return prev;
       return {
         ...prev,
-        words: prev.words?.map((w) =>
-          w.id === word.id ? { ...w, status } : w
-        ),
+        words: prev.words?.map((w) => (w.id === word.id ? { ...w, status } : w)),
       };
     });
 
@@ -89,13 +91,13 @@ export const useCurrentTopic = ({topicId}:Props) => {
         if (!prev) return prev;
         return {
           ...prev,
-          words: prev.words?.map((w) =>
-            w.id === word.id ? { ...w, status: word.status } : w
-          ),
+          words: prev.words?.map((w) => (w.id === word.id ? { ...w, status: word.status } : w)),
         };
       });
       const { message, error: errField } = parseAxiosError(e);
-      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
+      setError(
+        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
+      );
     }
   };
 
@@ -119,7 +121,9 @@ export const useCurrentTopic = ({topicId}:Props) => {
         };
       });
       const { message, error: errField } = parseAxiosError(e);
-      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
+      setError(
+        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
+      );
     }
   };
 
@@ -131,9 +135,21 @@ export const useCurrentTopic = ({topicId}:Props) => {
       await fetchTopic();
     } catch (e) {
       const { message, error: errField } = parseAxiosError(e);
-      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
+      setError(
+        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
+      );
     }
   };
 
-  return { topic, isLoading, error, clearError: () => setError(null), toggleWordMarker, changeWordStatus, deleteWord, shareTopic, isShared };
+  return {
+    topic,
+    isLoading,
+    error,
+    clearError: () => setError(null),
+    toggleWordMarker,
+    changeWordStatus,
+    deleteWord,
+    shareTopic,
+    isShared,
+  };
 };

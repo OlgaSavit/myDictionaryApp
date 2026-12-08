@@ -1,12 +1,12 @@
-import { View } from "react-native";
-import { Card, Text } from "react-native-paper";
-import ScreenLayout from "@/components/ui/layout/ScreenLayout";
-import { useCustomHeader } from "@/hooks/useCustomHeader";
-import { styles } from "@/features/topics/TopicsListView/styles";
+import { View } from 'react-native';
+import { Card, Text } from 'react-native-paper';
+import ScreenLayout from '@/components/ui/layout/ScreenLayout';
+import { useCustomHeader } from '@/hooks/useCustomHeader';
+import { styles } from '@/features/topics/TopicsListView/styles';
 
 const TopicFilterScreen = () => {
   useCustomHeader({
-    title: "Topic Filter",
+    title: 'Topic Filter',
   });
 
   return (

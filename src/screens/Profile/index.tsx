@@ -1,9 +1,9 @@
-import { View } from "react-native";
-import { Avatar, Button, Card, Divider, List, Text, useTheme } from "react-native-paper";
-import ScreenLayout from "@/components/ui/layout/ScreenLayout";
-import { useUserStore } from "@/store/user/store";
-import { useAuthStore } from "@/store/auth/store";
-import { getStyles } from "./styles";
+import { View } from 'react-native';
+import { Avatar, Button, Card, Divider, List, Text, useTheme } from 'react-native-paper';
+import ScreenLayout from '@/components/ui/layout/ScreenLayout';
+import { useUserStore } from '@/store/user/store';
+import { useAuthStore } from '@/store/auth/store';
+import { getStyles } from './styles';
 
 const ProfileScreen = () => {
   const theme = useTheme();
@@ -19,20 +19,20 @@ const ProfileScreen = () => {
 
   if (!user) return null;
 
-  const joinDate = new Date(user.createdAt).toLocaleDateString("uk-UA", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
+  const joinDate = new Date(user.createdAt).toLocaleDateString('uk-UA', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
   });
 
   const daysSinceJoin = Math.floor(
-    (Date.now() - new Date(user.createdAt).getTime()) / (1000 * 60 * 60 * 24)
+    (Date.now() - new Date(user.createdAt).getTime()) / (1000 * 60 * 60 * 24),
   );
 
   const initials = user.name
-    .split(" ")
+    .split(' ')
     .map((w) => w[0])
-    .join("")
+    .join('')
     .toUpperCase()
     .slice(0, 2);
 

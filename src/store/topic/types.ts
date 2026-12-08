@@ -1,4 +1,4 @@
-import { TopicItem } from "@/features/topics/types";
+import { TopicItem } from '@/features/topics/types';
 
 export type TopicStore = {
   onlyMy: boolean;

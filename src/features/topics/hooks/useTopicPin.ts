@@ -1,12 +1,9 @@
-import { useCallback, useState } from "react";
-import {
-  fastenTopicRequest,
-  unfastenTopicRequest,
-} from "@/api/requests/topic";
-import { TopicItem } from "@/features/topics/types";
-import { useTopicStore } from "@/store/topic/store";
+import { useCallback, useState } from 'react';
+import { fastenTopicRequest, unfastenTopicRequest } from '@/api/requests/topic';
+import { TopicItem } from '@/features/topics/types';
+import { useTopicStore } from '@/store/topic/store';
 
-export type TopicPinAction = "pin" | "unpin";
+export type TopicPinAction = 'pin' | 'unpin';
 
 export const useTopicPin = () => {
   const setPinnedTopicState = useTopicStore((state) => state.setPinnedTopicState);
@@ -19,29 +16,29 @@ export const useTopicPin = () => {
       }
 
       setPendingTopicIds((current) =>
-        current.includes(topic.id) ? current : [...current, topic.id]
+        current.includes(topic.id) ? current : [...current, topic.id],
       );
 
       try {
-        if (action === "pin") {
+        if (action === 'pin') {
           await fastenTopicRequest(topic.id);
         } else {
           await unfastenTopicRequest(topic.id);
         }
 
-        setPinnedTopicState(topic.id, action === "pin");
+        setPinnedTopicState(topic.id, action === 'pin');
       } finally {
         setPendingTopicIds((current) =>
-          current.filter((pendingTopicId) => pendingTopicId !== topic.id)
+          current.filter((pendingTopicId) => pendingTopicId !== topic.id),
         );
       }
     },
-    [setPinnedTopicState]
+    [setPinnedTopicState],
   );
 
   const isTopicPinPending = useCallback(
     (topicId: string | number) => pendingTopicIds.includes(topicId),
-    [pendingTopicIds]
+    [pendingTopicIds],
   );
 
   return {

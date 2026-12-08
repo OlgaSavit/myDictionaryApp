@@ -1,4 +1,4 @@
-import http from "@/api";
+import http from '@/api';
 
 type LoginPayload = {
   email: string;
@@ -22,6 +22,6 @@ export type LoginResponse = {
 };
 
 export const userLoginRequest = (data: LoginPayload): Promise<LoginResponse> =>
-  http.post("/auth/login", data);
+  http.post('/auth/login', data);
 export const userRegistrationRequest = (data: RegistrationPayload): Promise<unknown> =>
-  http.post("/auth/signup", data);
+  http.post('/auth/signup', data);

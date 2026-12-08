@@ -1,4 +1,4 @@
-import { TopicItem } from "@/features/topics/types";
+import { TopicItem } from '@/features/topics/types';
 
 // The API returns the owner id as either `userId` (number) or `user_id`
 // (string | number) depending on the endpoint. Normalise to `userId` once

@@ -1,23 +1,22 @@
-import HomeScreen from "@/screens/home/HomeScreen";
-import { Icon, useTheme } from "react-native-paper";
-import { createMaterialBottomTabNavigator } from "react-native-paper/react-navigation";
-import TopicListScreen from "@/screens/topic/TopicListScreen/TopicListScreen";
-import PinnedTopicsScreen from "@/screens/topic/PinnedTopicsScreen/PinnedTopicsScreen";
-import TopicFilterScreen from "@/screens/topic/TopicFilterScreen/TopicFilterScreen";
-import TopicFormScreen from "@/screens/topic/TopicFormScreen/TopicFormScreen";
-import { TopicScreen } from "@/screens/topic/TopicScreen/TopicScreen";
-import WordFormScreen from "@/screens/words/WordFormScreen/WordFormScreen";
-import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
-import SettingsScreen from "@/screens/Settings";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import HeaderPanel from "@/components/ui/layout/HeaderPanel";
+import HomeScreen from '@/screens/home/HomeScreen';
+import { Icon, useTheme } from 'react-native-paper';
+import { createMaterialBottomTabNavigator } from 'react-native-paper/react-navigation';
+import TopicListScreen from '@/screens/topic/TopicListScreen/TopicListScreen';
+import PinnedTopicsScreen from '@/screens/topic/PinnedTopicsScreen/PinnedTopicsScreen';
+import TopicFilterScreen from '@/screens/topic/TopicFilterScreen/TopicFilterScreen';
+import TopicFormScreen from '@/screens/topic/TopicFormScreen/TopicFormScreen';
+import { TopicScreen } from '@/screens/topic/TopicScreen/TopicScreen';
+import WordFormScreen from '@/screens/words/WordFormScreen/WordFormScreen';
+import { APP_ROUTER_PATH, ROUTE_TITLES } from '@/constants/router';
+import SettingsScreen from '@/screens/Settings';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import HeaderPanel from '@/components/ui/layout/HeaderPanel';
 import {
   HomeStackParamList,
   SettingsStackParamList,
   TabsParamList,
   TopicStackParamList,
-} from "@/types/navigation";
-
+} from '@/types/navigation';
 
 const Tab = createMaterialBottomTabNavigator<TabsParamList>();
 const HomeStack = createNativeStackNavigator<HomeStackParamList>();
@@ -30,12 +29,7 @@ function HomeTabStack() {
       screenOptions={{
         header: ({ options, route, back, navigation }) => {
           return (
-            <HeaderPanel
-              options={options}
-              route={route}
-              back={back}
-              navigation={navigation}
-            />
+            <HeaderPanel options={options} route={route} back={back} navigation={navigation} />
           );
         },
       }}
@@ -57,12 +51,7 @@ function TopicTabStack() {
       screenOptions={{
         header: ({ options, route, back, navigation }) => {
           return (
-            <HeaderPanel
-              options={options}
-              route={route}
-              back={back}
-              navigation={navigation}
-            />
+            <HeaderPanel options={options} route={route} back={back} navigation={navigation} />
           );
         },
       }}
@@ -119,12 +108,7 @@ function SettingsTabStack() {
       screenOptions={{
         header: ({ options, route, back, navigation }) => {
           return (
-            <HeaderPanel
-              options={options}
-              route={route}
-              back={back}
-              navigation={navigation}
-            />
+            <HeaderPanel options={options} route={route} back={back} navigation={navigation} />
           );
         },
       }}
@@ -153,24 +137,24 @@ export default function TabsNavigator() {
         component={HomeTabStack}
         name={APP_ROUTER_PATH.home}
         options={{
-          title: "Home",
-          tabBarIcon: () => <Icon source={"home"} size={20} />,
+          title: 'Home',
+          tabBarIcon: () => <Icon source={'home'} size={20} />,
         }}
       />
       <Tab.Screen
         component={TopicTabStack}
         name={APP_ROUTER_PATH.topicTab}
         options={{
-          title: "Topic",
-          tabBarIcon: () => <Icon source={"list-box"} size={20} />,
+          title: 'Topic',
+          tabBarIcon: () => <Icon source={'list-box'} size={20} />,
         }}
       />
       <Tab.Screen
         component={SettingsTabStack}
         name={APP_ROUTER_PATH.settings}
         options={{
-          title: "Settings",
-          tabBarIcon: () => <Icon source={"cog"} size={20} />,
+          title: 'Settings',
+          tabBarIcon: () => <Icon source={'cog'} size={20} />,
         }}
       />
     </Tab.Navigator>

@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { View } from "react-native";
-import { BlurView } from "expo-blur";
-import { Card, IconButton, Menu, Text, useTheme } from "react-native-paper";
-import { WordItemType } from "@/features/topics/types";
-import { PROGRESS_COLORS } from "@/constants/colors";
-import { CHANGEABLE_STATUSES } from "@/constants/status";
-import { getStyles } from "./styles";
-import { useAudioPlayer } from "./useAudioPlayer";
+import { useState } from 'react';
+import { View } from 'react-native';
+import { BlurView } from 'expo-blur';
+import { Card, IconButton, Menu, Text, useTheme } from 'react-native-paper';
+import { WordItemType } from '@/features/topics/types';
+import { PROGRESS_COLORS } from '@/constants/colors';
+import { CHANGEABLE_STATUSES } from '@/constants/status';
+import { getStyles } from './styles';
+import { useAudioPlayer } from './useAudioPlayer';
 
 type Props = {
   word: WordItemType;
@@ -34,7 +34,7 @@ export const WordCard = ({
   const [menuVisible, setMenuVisible] = useState(false);
   const [statusMenuVisible, setStatusMenuVisible] = useState(false);
   const { isPlaying, playAudio } = useAudioPlayer();
-  const isFavorite = word.marker === "star-yellow";
+  const isFavorite = word.marker === 'star-yellow';
 
   const handlePlayVoice = (url: string) => {
     onPlayVoice?.(url);
@@ -54,9 +54,8 @@ export const WordCard = ({
                   styles.statusRow,
                   {
                     backgroundColor:
-                      (PROGRESS_COLORS[
-                        word.status as keyof typeof PROGRESS_COLORS
-                      ] ?? "#000") + "43",
+                      (PROGRESS_COLORS[word.status as keyof typeof PROGRESS_COLORS] ?? '#000') +
+                      '43',
                   },
                 ]}
               >
@@ -64,10 +63,7 @@ export const WordCard = ({
                   style={[
                     styles.statusDot,
                     {
-                      backgroundColor:
-                        PROGRESS_COLORS[
-                          word.status as keyof typeof PROGRESS_COLORS
-                        ],
+                      backgroundColor: PROGRESS_COLORS[word.status as keyof typeof PROGRESS_COLORS],
                     },
                   ]}
                 />
@@ -81,42 +77,37 @@ export const WordCard = ({
               </View>
             }
           >
-            {CHANGEABLE_STATUSES
-              .filter((status) => status !== word.status)
-              .map((status) => {
-                const color =
-                  PROGRESS_COLORS[status as keyof typeof PROGRESS_COLORS];
-                return (
-                  <Menu.Item
-                    key={status}
-                    title={status}
-                    leadingIcon={() => (
-                      <View style={styles.statusIconWrapper}>
-                        <View
-                          style={[styles.statusDot, { backgroundColor: color }]}
-                        />
-                      </View>
-                    )}
-                    onPress={() => {
-                      setStatusMenuVisible(false);
-                      onChangeStatus?.(word, status);
-                    }}
-                  />
-                );
-              })}
+            {CHANGEABLE_STATUSES.filter((status) => status !== word.status).map((status) => {
+              const color = PROGRESS_COLORS[status as keyof typeof PROGRESS_COLORS];
+              return (
+                <Menu.Item
+                  key={status}
+                  title={status}
+                  leadingIcon={() => (
+                    <View style={styles.statusIconWrapper}>
+                      <View style={[styles.statusDot, { backgroundColor: color }]} />
+                    </View>
+                  )}
+                  onPress={() => {
+                    setStatusMenuVisible(false);
+                    onChangeStatus?.(word, status);
+                  }}
+                />
+              );
+            })}
           </Menu>
 
           <View style={styles.topActions}>
             {word.voice ? (
               <IconButton
-                icon={isPlaying ? "volume-off" : "volume-high"}
+                icon={isPlaying ? 'volume-off' : 'volume-high'}
                 size={20}
                 disabled={isPlaying}
                 onPress={() => handlePlayVoice(word.voice!)}
               />
             ) : null}
             <IconButton
-              icon={isFavorite ? "star" : "star-outline"}
+              icon={isFavorite ? 'star' : 'star-outline'}
               size={20}
               iconColor={isFavorite ? theme.colors.primary : undefined}
               onPress={() => onToggleFavorite?.(word)}
@@ -137,11 +128,7 @@ export const WordCard = ({
                   </Text>
                 ) : null}
                 {!wordVisible && (
-                  <BlurView
-                    intensity={50}
-                    tint="regular"
-                    style={styles.wordBlurOverlay}
-                  />
+                  <BlurView intensity={50} tint="regular" style={styles.wordBlurOverlay} />
                 )}
               </View>
             </View>
@@ -151,16 +138,12 @@ export const WordCard = ({
                 {word.wordTranslate}
               </Text>
               {!translationVisible && (
-                <BlurView
-                  intensity={50}
-                  tint="regular"
-                  style={styles.wordBlurOverlay}
-                />
+                <BlurView intensity={50} tint="regular" style={styles.wordBlurOverlay} />
               )}
             </View>
           </View>
 
-          {(onEdit != null || onDelete != null) ? (
+          {onEdit != null || onDelete != null ? (
             <Menu
               visible={menuVisible}
               onDismiss={() => setMenuVisible(false)}

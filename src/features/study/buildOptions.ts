@@ -1,9 +1,9 @@
-import { WordItemType } from "@/features/topics/types";
+import { WordItemType } from '@/features/topics/types';
 
 export const buildOptions = (
   correct: WordItemType,
   pool: WordItemType[],
-  random: () => number = Math.random
+  random: () => number = Math.random,
 ): string[] => {
   const correctTranslation = correct.wordTranslate;
 

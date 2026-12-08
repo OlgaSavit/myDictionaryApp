@@ -1,8 +1,8 @@
-import http from "@/api";
-import { TopicItem } from "@/features/topics/types";
-export { normalizeCurrentTopicResponse } from "./normalizeTopic";
+import http from '@/api';
+import { TopicItem } from '@/features/topics/types';
+export { normalizeCurrentTopicResponse } from './normalizeTopic';
 
-const LANG_DIRECT = "en-uk";
+const LANG_DIRECT = 'en-uk';
 
 export type GetTopicsRequestParams = {
   page: number;
@@ -19,7 +19,7 @@ export type TopicPayload = {
 };
 
 const normalizeOnlyMyParam = (onlyMy?: boolean | 0 | 1): 0 | 1 | undefined => {
-  if (typeof onlyMy === "boolean") {
+  if (typeof onlyMy === 'boolean') {
     return onlyMy ? 1 : 0;
   }
 
@@ -36,13 +36,13 @@ const getTopicsListRequest = (path: string, { page, onlyMy }: GetTopicsRequestPa
   });
 
 export const getTopicsRequest = (params: GetTopicsRequestParams) =>
-  getTopicsListRequest("/dictionary/topics", params);
+  getTopicsListRequest('/dictionary/topics', params);
 
 export const getTopicsFastenRequest = (params: GetTopicsRequestParams) =>
-  getTopicsListRequest("/dictionary/topics/fasten", params);
+  getTopicsListRequest('/dictionary/topics/fasten', params);
 
 export const createTopicRequest = (payload: TopicPayload) =>
-  http.post("/dictionary/topics", {
+  http.post('/dictionary/topics', {
     langDirect: LANG_DIRECT,
     ...payload,
   });
@@ -53,14 +53,14 @@ export const updateTopicRequest = (topicId: string | number, payload: TopicPaylo
     ...payload,
   });
 
-const fastenStateRequest = (topicId: string | number, action: "fasten" | "unfasten") =>
+const fastenStateRequest = (topicId: string | number, action: 'fasten' | 'unfasten') =>
   http.post(`/dictionary/topics/${topicId}/${action}`, { langDirect: LANG_DIRECT });
 
 export const fastenTopicRequest = (topicId: string | number) =>
-  fastenStateRequest(topicId, "fasten");
+  fastenStateRequest(topicId, 'fasten');
 
 export const unfastenTopicRequest = (topicId: string | number) =>
-  fastenStateRequest(topicId, "unfasten");
+  fastenStateRequest(topicId, 'unfasten');
 
 export const deleteTopicRequest = (topicId: string | number) =>
   http.delete(`/dictionary/topics/${topicId}`, {
@@ -77,4 +77,4 @@ export const getCurrentTopicRequest = ({ topicId }: GetCurrentTopicRequestParams
   });
 
 export const shareTopicRequest = (topicId: string | number) =>
-  http.post(`/dictionary/topics/${topicId}/share`, { shareType: "all" });
+  http.post(`/dictionary/topics/${topicId}/share`, { shareType: 'all' });

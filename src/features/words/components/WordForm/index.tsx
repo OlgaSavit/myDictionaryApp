@@ -1,11 +1,11 @@
-import FormTextInput from "@/components/ui/form/FormTextInput";
-import { translateWordRequest } from "@/api/requests/words";
-import { useState } from "react";
-import { Controller, useFormContext } from "react-hook-form";
-import { View } from "react-native";
-import { HelperText, Menu, Switch, Text, TextInput } from "react-native-paper";
-import EmojiPicker, { type EmojiType } from "rn-emoji-keyboard";
-import { wordFormStyles } from "./styles";
+import FormTextInput from '@/components/ui/form/FormTextInput';
+import { translateWordRequest } from '@/api/requests/words';
+import { useState } from 'react';
+import { Controller, useFormContext } from 'react-hook-form';
+import { View } from 'react-native';
+import { HelperText, Menu, Switch, Text, TextInput } from 'react-native-paper';
+import EmojiPicker, { type EmojiType } from 'rn-emoji-keyboard';
+import { wordFormStyles } from './styles';
 
 const VERSION_OPTIONS = [1, 2, 3, 4, 5];
 
@@ -20,19 +20,17 @@ const WordForm = () => {
   const [isTranslating, setIsTranslating] = useState(false);
   const [emojiPickerOpen, setEmojiPickerOpen] = useState(false);
   const serverMessage =
-    typeof errors.root?.server?.message === "string"
-      ? errors.root.server.message
-      : undefined;
+    typeof errors.root?.server?.message === 'string' ? errors.root.server.message : undefined;
 
   const handleTranslate = async () => {
-    const word = watch("word");
+    const word = watch('word');
     if (!word?.trim()) return;
     setIsTranslating(true);
     try {
       const translation = await translateWordRequest(word.trim());
-      console.log("Translation:", translation);
-      if (typeof translation.translatedText === "string") {
-        setValue("wordTranslate", translation.translatedText, {
+      console.log('Translation:', translation);
+      if (typeof translation.translatedText === 'string') {
+        setValue('wordTranslate', translation.translatedText, {
           shouldValidate: true,
         });
       }
@@ -82,7 +80,7 @@ const WordForm = () => {
             anchor={
               <TextInput
                 label="Version"
-                value={value != null ? String(value) : ""}
+                value={value != null ? String(value) : ''}
                 mode="outlined"
                 editable={false}
                 right={<TextInput.Icon icon="chevron-down" />}
@@ -110,19 +108,21 @@ const WordForm = () => {
           <>
             <TextInput
               label="Emoji"
-              value={value ?? ""}
+              value={value ?? ''}
               mode="outlined"
               editable={false}
               right={
-                value
-                  ? <TextInput.Icon
-                      icon="close"
-                      onPress={() => setValue("emoji", null, { shouldValidate: true })}
-                    />
-                  : <TextInput.Icon
-                      icon="emoticon-outline"
-                      onPress={() => setEmojiPickerOpen(true)}
-                    />
+                value ? (
+                  <TextInput.Icon
+                    icon="close"
+                    onPress={() => setValue('emoji', null, { shouldValidate: true })}
+                  />
+                ) : (
+                  <TextInput.Icon
+                    icon="emoticon-outline"
+                    onPress={() => setEmojiPickerOpen(true)}
+                  />
+                )
               }
               onPressIn={() => setEmojiPickerOpen(true)}
             />
@@ -130,7 +130,7 @@ const WordForm = () => {
               open={emojiPickerOpen}
               onClose={() => setEmojiPickerOpen(false)}
               onEmojiSelected={(emoji: EmojiType) => {
-                setValue("emoji", (value ?? "") + emoji.emoji, { shouldValidate: true });
+                setValue('emoji', (value ?? '') + emoji.emoji, { shouldValidate: true });
               }}
             />
           </>

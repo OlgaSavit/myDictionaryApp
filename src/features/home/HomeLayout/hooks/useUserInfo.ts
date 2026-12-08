@@ -1,8 +1,8 @@
-import { getUserInfo } from "@/api/requests/user";
-import { useUserStore } from "@/store/user/store";
-import { useEffect, useState } from "react";
-import { parseAxiosError } from "@/api/parseAxiosError";
-import { getErrorMessage } from "@/api/getErrorMessage";
+import { getUserInfo } from '@/api/requests/user';
+import { useUserStore } from '@/store/user/store';
+import { useEffect, useState } from 'react';
+import { parseAxiosError } from '@/api/parseAxiosError';
+import { getErrorMessage } from '@/api/getErrorMessage';
 
 export const useUserInfo = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -21,7 +21,7 @@ export const useUserInfo = () => {
       } catch (e) {
         const { message, error: errField } = parseAxiosError(e);
         setError(
-          getErrorMessage(message) ?? getErrorMessage(errField) ?? "Failed to load user info."
+          getErrorMessage(message) ?? getErrorMessage(errField) ?? 'Failed to load user info.',
         );
         console.error(e);
       } finally {

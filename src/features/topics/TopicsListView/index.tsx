@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
-import { FlatList, ListRenderItem, View } from "react-native";
+import { useCallback, useMemo, useState } from 'react';
+import { FlatList, ListRenderItem, View } from 'react-native';
 import {
   ActivityIndicator,
   Button,
@@ -8,15 +8,15 @@ import {
   MD2Colors,
   Portal,
   Text,
-} from "react-native-paper";
-import { TopicCard } from "@/features/topics/TopicCard";
-import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
-import { TopicItem } from "@/features/topics/types";
-import { getTopicTitle } from "@/features/topics/utils";
-import { styles } from "./styles";
-import { APP_ROUTER_PATH } from "@/constants/router";
-import { useNavigation } from "@react-navigation/native";
-import { TopicNavigation } from "@/types/navigation";
+} from 'react-native-paper';
+import { TopicCard } from '@/features/topics/TopicCard';
+import { TopicPinAction } from '@/features/topics/hooks/useTopicPin';
+import { TopicItem } from '@/features/topics/types';
+import { getTopicTitle } from '@/features/topics/utils';
+import { styles } from './styles';
+import { APP_ROUTER_PATH } from '@/constants/router';
+import { useNavigation } from '@react-navigation/native';
+import { TopicNavigation } from '@/types/navigation';
 
 type TopicsListViewProps = {
   topics: TopicItem[];
@@ -35,10 +35,7 @@ type TopicsListViewProps = {
   onEndReachedThreshold?: number;
 };
 
-const TOPIC_SKELETON_ITEMS = Array.from(
-  { length: 6 },
-  (_, index) => `topic-skeleton-${index}`
-);
+const TOPIC_SKELETON_ITEMS = Array.from({ length: 6 }, (_, index) => `topic-skeleton-${index}`);
 
 const TopicCardSkeleton = () => (
   <Card style={styles.topicCard}>
@@ -57,7 +54,7 @@ export const TopicsListView = ({
   onEdit,
   onDelete,
   onPin,
-  pinAction = "pin",
+  pinAction = 'pin',
   isTopicPinPending,
   isTopicDeletePending,
   emptyText,
@@ -68,13 +65,11 @@ export const TopicsListView = ({
   const navigation = useNavigation<TopicNavigation>();
   const [topicToDelete, setTopicToDelete] = useState<TopicItem | null>(null);
   const deleteTitle = useMemo(
-    () => (topicToDelete ? getTopicTitle(topicToDelete) : ""),
-    [topicToDelete]
+    () => (topicToDelete ? getTopicTitle(topicToDelete) : ''),
+    [topicToDelete],
   );
   const isDeletePending =
-    topicToDelete?.id != null
-      ? Boolean(isTopicDeletePending?.(topicToDelete.id))
-      : false;
+    topicToDelete?.id != null ? Boolean(isTopicDeletePending?.(topicToDelete.id)) : false;
 
   const handleCloseDeleteDialog = () => {
     if (isDeletePending) {
@@ -92,18 +87,24 @@ export const TopicsListView = ({
     await onDelete(topicToDelete);
     setTopicToDelete(null);
   };
-  const goToTopic = useCallback((topic: TopicItem) => {
-    navigation.navigate(APP_ROUTER_PATH.topic, { topicId: topic.id, topicTitle: topic.title });
-  }, [navigation]);
+  const goToTopic = useCallback(
+    (topic: TopicItem) => {
+      navigation.navigate(APP_ROUTER_PATH.topic, { topicId: topic.id, topicTitle: topic.title });
+    },
+    [navigation],
+  );
 
-  const handleAddWord = useCallback((topic: TopicItem, word: string) => {
-    if (topic.id == null) return;
-    navigation.navigate(APP_ROUTER_PATH.wordForm, {
-      mode: "create",
-      topicId: Number(topic.id),
-      initialWord: word,
-    });
-  }, [navigation]);
+  const handleAddWord = useCallback(
+    (topic: TopicItem, word: string) => {
+      if (topic.id == null) return;
+      navigation.navigate(APP_ROUTER_PATH.wordForm, {
+        mode: 'create',
+        topicId: Number(topic.id),
+        initialWord: word,
+      });
+    },
+    [navigation],
+  );
 
   const renderTopic: ListRenderItem<TopicItem> = ({ item, index }) => (
     <TopicCard
@@ -156,9 +157,7 @@ export const TopicsListView = ({
         data={topics}
         renderItem={renderTopic}
         keyExtractor={(item) => String(item.id)}
-        contentContainerStyle={
-          topics.length === 0 ? styles.emptyContainer : styles.listContainer
-        }
+        contentContainerStyle={topics.length === 0 ? styles.emptyContainer : styles.listContainer}
         onEndReached={onEndReached}
         onEndReachedThreshold={onEndReachedThreshold}
         ListEmptyComponent={renderEmpty}
@@ -176,7 +175,7 @@ export const TopicsListView = ({
           <Dialog.Title>Delete topic?</Dialog.Title>
           <Dialog.Content>
             <Text variant="bodyMedium">
-              Are you sure you want to delete topic {deleteTitle ? `"${deleteTitle}"` : ""}?
+              Are you sure you want to delete topic {deleteTitle ? `"${deleteTitle}"` : ''}?
             </Text>
           </Dialog.Content>
           <Dialog.Actions>

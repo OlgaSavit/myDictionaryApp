@@ -1,7 +1,7 @@
-import { ScrollView, View } from "react-native";
-import { Button, Text, useTheme } from "react-native-paper";
-import { WordItemType } from "@/features/topics/types";
-import { getStyles } from "./styles";
+import { ScrollView, View } from 'react-native';
+import { Button, Text, useTheme } from 'react-native-paper';
+import { WordItemType } from '@/features/topics/types';
+import { getStyles } from './styles';
 
 export type SessionResult = {
   word: WordItemType;
@@ -34,10 +34,10 @@ export const SessionResults = ({ results, onRestart, onBack }: Props) => {
         </Text>
         <Text variant="bodyLarge" style={styles.scoreSubtext}>
           {correctCount === results.length
-            ? "Perfect score! 🎉"
+            ? 'Perfect score! 🎉'
             : correctCount === 0
-            ? "Keep practicing!"
-            : "Good effort, keep going!"}
+              ? 'Keep practicing!'
+              : 'Good effort, keep going!'}
         </Text>
       </View>
 

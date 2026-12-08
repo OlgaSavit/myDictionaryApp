@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { getTopUsers } from "@/api/requests/info";
-import { useInfoStore } from "@/store/info/store";
-import { parseAxiosError } from "@/api/parseAxiosError";
-import { getErrorMessage } from "@/api/getErrorMessage";
+import { useEffect, useState } from 'react';
+import { getTopUsers } from '@/api/requests/info';
+import { useInfoStore } from '@/store/info/store';
+import { parseAxiosError } from '@/api/parseAxiosError';
+import { getErrorMessage } from '@/api/getErrorMessage';
 
 export const useTopUsers = () => {
   const setTopUsers = useInfoStore((state) => state.setTopUsers);
@@ -21,7 +21,7 @@ export const useTopUsers = () => {
       } catch (e) {
         const { message, error: errField } = parseAxiosError(e);
         setError(
-          getErrorMessage(message) ?? getErrorMessage(errField) ?? "Failed to load top users."
+          getErrorMessage(message) ?? getErrorMessage(errField) ?? 'Failed to load top users.',
         );
         console.error(e);
       } finally {

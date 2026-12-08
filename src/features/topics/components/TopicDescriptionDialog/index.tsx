@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import { ScrollView, TextInput, StyleSheet } from "react-native";
-import { Button, Dialog, Portal, useTheme } from "react-native-paper";
+import { useState, useEffect } from 'react';
+import { ScrollView, TextInput, StyleSheet } from 'react-native';
+import { Button, Dialog, Portal, useTheme } from 'react-native-paper';
 
 type TopicDescriptionDialogProps = {
   title: string;

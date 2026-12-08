@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { TouchableOpacity, View } from "react-native";
-import { Icon, IconButton, Menu, SegmentedButtons, Text, useTheme } from "react-native-paper";
-import { Stage, StatusFilter } from "../../types";
-import { getStyles } from "./styles";
+import { useState } from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import { Icon, IconButton, Menu, SegmentedButtons, Text, useTheme } from 'react-native-paper';
+import { Stage, StatusFilter } from '../../types';
+import { getStyles } from './styles';
 
 type Props = {
   stage: Stage;
@@ -17,15 +17,15 @@ type Props = {
 type FilterOption = { value: StatusFilter; label: string };
 
 const FILTER_OPTIONS: FilterOption[] = [
-  { value: "all",       label: "All"       },
-  { value: "new",       label: "New"       },
-  { value: "translate", label: "Translate" },
-  { value: "write",     label: "Write"     },
-  { value: "done",      label: "Done"      },
+  { value: 'all', label: 'All' },
+  { value: 'new', label: 'New' },
+  { value: 'translate', label: 'Translate' },
+  { value: 'write', label: 'Write' },
+  { value: 'done', label: 'Done' },
 ];
 
 const FILTER_LABELS: Record<StatusFilter, string> = Object.fromEntries(
-  FILTER_OPTIONS.map((o) => [o.value, o.label])
+  FILTER_OPTIONS.map((o) => [o.value, o.label]),
 ) as Record<StatusFilter, string>;
 
 export const StudyToolbar = ({
@@ -58,11 +58,7 @@ export const StudyToolbar = ({
             <Text variant="labelLarge" style={styles.filterLabel}>
               {filterLabel}
             </Text>
-            <Icon
-              source="chevron-down"
-              size={16}
-              color={theme.colors.onSurfaceVariant}
-            />
+            <Icon source="chevron-down" size={16} color={theme.colors.onSurfaceVariant} />
           </TouchableOpacity>
         }
       >
@@ -70,7 +66,7 @@ export const StudyToolbar = ({
           <Menu.Item
             key={option.value}
             title={option.label}
-            trailingIcon={statusFilter === option.value ? "check" : undefined}
+            trailingIcon={statusFilter === option.value ? 'check' : undefined}
             onPress={() => {
               onStatusChange(option.value);
               setMenuVisible(false);
@@ -80,11 +76,9 @@ export const StudyToolbar = ({
       </Menu>
 
       <IconButton
-        icon={favoritesOnly ? "heart" : "heart-outline"}
+        icon={favoritesOnly ? 'heart' : 'heart-outline'}
         size={20}
-        iconColor={
-          favoritesOnly ? theme.colors.error : theme.colors.onSurfaceVariant
-        }
+        iconColor={favoritesOnly ? theme.colors.error : theme.colors.onSurfaceVariant}
         onPress={onToggleFavorites}
         accessibilityLabel="Favorites filter"
         accessibilityState={{ selected: favoritesOnly }}
@@ -97,24 +91,24 @@ export const StudyToolbar = ({
           density="small"
           buttons={[
             {
-              value: "learn",
-              icon: "eye-outline",
-              label: "",
-              accessibilityLabel: "Learn",
+              value: 'learn',
+              icon: 'eye-outline',
+              label: '',
+              accessibilityLabel: 'Learn',
               style: styles.segmentedButton,
             },
             {
-              value: "translate",
-              icon: "translate",
-              label: "",
-              accessibilityLabel: "Translate",
+              value: 'translate',
+              icon: 'translate',
+              label: '',
+              accessibilityLabel: 'Translate',
               style: styles.segmentedButton,
             },
             {
-              value: "write",
-              icon: "pencil-outline",
-              label: "",
-              accessibilityLabel: "Write",
+              value: 'write',
+              icon: 'pencil-outline',
+              label: '',
+              accessibilityLabel: 'Write',
               style: styles.segmentedButton,
             },
           ]}
