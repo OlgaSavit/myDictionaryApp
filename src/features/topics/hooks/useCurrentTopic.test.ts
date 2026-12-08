@@ -319,6 +319,39 @@ describe('useCurrentTopic — topicId change', () => {
   });
 });
 
+describe('useCurrentTopic — stale response', () => {
+  it('ignores a response from a superseded request when topicId changes mid-flight', async () => {
+    let resolveA!: (value: { data: TopicItem }) => void;
+    const promiseA = new Promise<{ data: TopicItem }>((resolve) => {
+      resolveA = resolve;
+    });
+    const topicA = makeTopic({ id: 10, title: 'Topic A' });
+    const topicB = makeTopic({ id: 20, title: 'Topic B' });
+
+    (getCurrentTopicRequest as jest.Mock)
+      .mockReturnValueOnce(promiseA)
+      .mockResolvedValueOnce({ data: topicB });
+
+    const { result, rerender } = renderHook(
+      ({ topicId }: { topicId: string }) => useCurrentTopic({ topicId }),
+      { initialProps: { topicId: '10' } },
+    );
+
+    // A is in-flight — switch to topic B before A resolves
+    rerender({ topicId: '20' });
+
+    // B resolves; screen shows Topic B
+    await waitFor(() => expect(result.current.topic?.title).toBe('Topic B'));
+
+    // A resolves late — screen must still show Topic B
+    await act(async () => {
+      resolveA({ data: topicA });
+    });
+
+    expect(result.current.topic?.title).toBe('Topic B');
+  });
+});
+
 describe('useCurrentTopic — isMyTopic', () => {
   it('is true when topic userId matches current user id', async () => {
     mockCurrentUserId('42');

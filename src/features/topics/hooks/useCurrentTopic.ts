@@ -6,7 +6,7 @@ import {
   updateWordStatusRequest,
 } from '@/api/requests/words';
 import { toErrorMessage } from '@/api/toErrorMessage';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { TopicItem, WordItemType } from '@/features/topics/types';
 import { useTopicStore } from '@/store/topic/store';
 import { useUserStore } from '@/store/user/store';
@@ -20,11 +20,14 @@ export const useCurrentTopic = ({ topicId }: Props) => {
   const [topic, setTopic] = useState<TopicItem | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const requestIdRef = useRef(0);
   const fetchTopic = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
     try {
       setIsLoading(true);
       setError(null);
       const response = await getCurrentTopicRequest({ topicId });
+      if (requestId !== requestIdRef.current) return;
       if (response) {
         const data = normalizeCurrentTopicResponse(response.data);
         setTopic({
@@ -33,8 +36,10 @@ export const useCurrentTopic = ({ topicId }: Props) => {
         });
       }
     } catch (e) {
+      if (requestId !== requestIdRef.current) return;
       setError(toErrorMessage(e));
     } finally {
+      if (requestId !== requestIdRef.current) return;
       setIsLoading(false);
     }
   }, [topicId, currentUserId]);
