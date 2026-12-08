@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated, Image, StyleSheet, View } from "react-native";
 import { Text } from "react-native-paper";
+import logo from "../../../../assets/logo-1024.png";
 
 type Props = {
   onFinish: () => void;
@@ -25,7 +26,7 @@ export const AppSplashScreen = ({ onFinish }: Props) => {
     <Animated.View style={[styles.container, { opacity }]}>
       <View style={styles.content}>
         <Image
-          source={require("../../../../assets/logo-1024.png")}
+          source={logo}
           style={styles.logo}
           resizeMode="contain"
         />

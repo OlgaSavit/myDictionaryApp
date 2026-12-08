@@ -1,4 +1,5 @@
 import type { StateCreator, StoreMutatorIdentifier } from 'zustand'
+import { logStoreChange } from '@/config/reactotron'
 
 export const reactotronLogger =
   (storeName: string) =>
@@ -11,19 +12,17 @@ export const reactotronLogger =
   ): StateCreator<T, Mps, Mcs> =>
   (set, get, api) => {
     const wrappedSet = ((partial: Parameters<typeof set>[0], replace?: boolean) => {
+      const prev = __DEV__ ? get() : null
+      if (replace === true) {
+        set(partial, true)
+      } else {
+        set(partial)
+      }
       if (__DEV__) {
-        const prev = get()
-        replace === true ? set(partial, true) : set(partial)
         const next = get()
         const changedKeys =
           typeof partial === 'function' ? 'fn update' : Object.keys(partial as object).join(', ')
-        require('reactotron-react-native').default.display({
-          name: `STORE / ${storeName}`,
-          preview: changedKeys,
-          value: { prev, next },
-        })
-      } else {
-        replace === true ? set(partial, true) : set(partial)
+        logStoreChange(storeName, prev, next, changedKeys)
       }
     }) as typeof set
     return config(wrappedSet, get, api)
