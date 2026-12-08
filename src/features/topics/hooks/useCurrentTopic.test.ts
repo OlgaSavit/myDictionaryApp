@@ -282,6 +282,35 @@ describe("useCurrentTopic — shareTopic", () => {
   });
 });
 
+describe("useCurrentTopic — topicId change", () => {
+  it("refetches when topicId prop changes", async () => {
+    const topicA = makeTopic({ id: 10, title: "Topic A" });
+    const topicB = makeTopic({ id: 20, title: "Topic B" });
+
+    (getCurrentTopicRequest as jest.Mock)
+      .mockResolvedValueOnce({ data: topicA })
+      .mockResolvedValueOnce({ data: topicB });
+
+    const { result, rerender } = renderHook(
+      ({ topicId }: { topicId: string }) => useCurrentTopic({ topicId }),
+      { initialProps: { topicId: "10" } }
+    );
+
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.topic?.title).toBe("Topic A");
+    expect(getCurrentTopicRequest).toHaveBeenCalledWith({ topicId: "10" });
+
+    rerender({ topicId: "20" });
+
+    await waitFor(() => {
+      expect(result.current.isLoading).toBe(false);
+      expect(result.current.topic?.title).toBe("Topic B");
+    });
+    expect(getCurrentTopicRequest).toHaveBeenCalledWith({ topicId: "20" });
+    expect(getCurrentTopicRequest).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe("useCurrentTopic — isMyTopic", () => {
   it("is true when topic userId matches current user id", async () => {
     mockCurrentUserId("42");

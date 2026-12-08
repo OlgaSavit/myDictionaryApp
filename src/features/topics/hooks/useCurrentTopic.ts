@@ -1,7 +1,7 @@
 import { getCurrentTopicRequest, shareTopicRequest } from "@/api/requests/topic";
 import { deleteWordRequest, updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
 import { isAxiosError } from "axios";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
 import { useUserStore } from "@/store/user/store";
@@ -23,7 +23,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
   const [topic, setTopic] = useState<TopicItem | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  async function fetchTopic() {
+  const fetchTopic = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -40,10 +40,11 @@ export const useCurrentTopic = ({topicId}:Props) => {
     } finally {
       setIsLoading(false);
     }
-  }
+  }, [topicId, currentUserId]);
+
   useEffect(() => {
     fetchTopic();
-  }, [currentTopicRefreshVersion])
+  }, [fetchTopic, currentTopicRefreshVersion])
 
   const toggleWordMarker = async (word: WordItemType) => {
     const newMarker = word.marker === "star-yellow" ? "star-blank" : "star-yellow";
