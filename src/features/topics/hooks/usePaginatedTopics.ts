@@ -146,6 +146,11 @@ export const usePaginatedTopics = <TResponse,>({
     }
 
     reloadFirstPage();
+    // reloadFirstPage and resetList are recreated each render and close over the
+    // current render's props (fetchPage, normalizeResponse, etc.). Listing them
+    // would re-run this effect on every render. This effect must only fire when
+    // `enabled` toggles; filter-change refetches are owned by the resetDeps effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [enabled]);
 
   useEffect(() => {
@@ -159,6 +164,12 @@ export const usePaginatedTopics = <TResponse,>({
     }
 
     reloadFirstPage();
+    // resetDeps is a caller-supplied DependencyList; ESLint cannot verify non-literal
+    // arrays. enabled is an early-exit guard here, not a trigger — enabled-toggle
+    // refetches are owned by the effect above. reloadFirstPage is recreated each render
+    // and closes over the current render's props; it is safe because the effect always
+    // uses the reloadFirstPage from the same render that fired.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, resetDeps);
 
   const refresh = () => {
