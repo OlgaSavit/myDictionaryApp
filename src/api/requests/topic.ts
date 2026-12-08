@@ -1,5 +1,6 @@
 import http from "@/api";
 import { TopicItem } from "@/features/topics/types";
+export { normalizeCurrentTopicResponse } from "./normalizeTopic";
 
 export type GetTopicsRequestParams = {
   page: number;

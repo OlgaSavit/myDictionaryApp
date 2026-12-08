@@ -1,18 +1,12 @@
 import { getCurrentTopicRequest, shareTopicRequest } from "@/api/requests/topic";
+import { normalizeCurrentTopicResponse } from "@/api/requests/normalizeTopic";
 import { deleteWordRequest, updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
-import { isAxiosError } from "axios";
+import { getErrorMessage } from "@/api/getErrorMessage";
+import { parseAxiosError } from "@/api/parseAxiosError";
 import { useCallback, useEffect, useState } from "react";
 import { TopicItem, WordItemType } from "@/features/topics/types";
 import { useTopicStore } from "@/store/topic/store";
 import { useUserStore } from "@/store/user/store";
-
-const extractErrorMessage = (e: unknown): string => {
-  if (isAxiosError(e)) {
-    return e.response?.data?.message ?? e.message;
-  }
-  if (e instanceof Error) return e.message;
-  return "An unknown error occurred";
-};
 
 type Props={
   topicId:string;
@@ -29,14 +23,15 @@ export const useCurrentTopic = ({topicId}:Props) => {
       setError(null);
       const response = await getCurrentTopicRequest({ topicId });
       if (response) {
-        const data = response.data;
+        const data = normalizeCurrentTopicResponse(response.data);
         setTopic({
           ...data,
-          isMyTopic: String(data.userId ?? data.user_id ?? "") === String(currentUserId ?? ""),
+          isMyTopic: String(data.userId ?? "") === String(currentUserId ?? ""),
         });
       }
     } catch (e) {
-      setError(extractErrorMessage(e));
+      const { message, error: errField } = parseAxiosError(e);
+      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
     } finally {
       setIsLoading(false);
     }
@@ -71,7 +66,8 @@ export const useCurrentTopic = ({topicId}:Props) => {
           ),
         };
       });
-      setError(extractErrorMessage(e));
+      const { message, error: errField } = parseAxiosError(e);
+      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
     }
   };
 
@@ -98,7 +94,8 @@ export const useCurrentTopic = ({topicId}:Props) => {
           ),
         };
       });
-      setError(extractErrorMessage(e));
+      const { message, error: errField } = parseAxiosError(e);
+      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
     }
   };
 
@@ -121,7 +118,8 @@ export const useCurrentTopic = ({topicId}:Props) => {
           words: prev.words ? [...prev.words, word] : [word],
         };
       });
-      setError(extractErrorMessage(e));
+      const { message, error: errField } = parseAxiosError(e);
+      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
     }
   };
 
@@ -132,7 +130,8 @@ export const useCurrentTopic = ({topicId}:Props) => {
       await shareTopicRequest(topicId);
       await fetchTopic();
     } catch (e) {
-      setError(extractErrorMessage(e));
+      const { message, error: errField } = parseAxiosError(e);
+      setError(getErrorMessage(message) ?? getErrorMessage(errField) ?? "An unknown error occurred");
     }
   };
 

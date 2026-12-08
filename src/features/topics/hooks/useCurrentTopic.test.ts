@@ -110,7 +110,7 @@ describe("useCurrentTopic — fetchTopic", () => {
     expect(result.current.error).toBe("Server error");
   });
 
-  it("sets error for non-axios failures", async () => {
+  it("sets a generic error for non-axios failures", async () => {
     (getCurrentTopicRequest as jest.Mock).mockRejectedValue(
       new Error("Network error")
     );
@@ -119,7 +119,9 @@ describe("useCurrentTopic — fetchTopic", () => {
 
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
-    expect(result.current.error).toBe("Network error");
+    // parseAxiosError returns empty payload for non-axios errors; the hook
+    // falls through to the generic fallback, consistent with other hooks.
+    expect(result.current.error).toBe("An unknown error occurred");
   });
 
   it("clears a previous error on successful refetch", async () => {
