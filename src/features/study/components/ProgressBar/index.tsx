@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
-import { Animated, View } from "react-native";
-import { Text, useTheme } from "react-native-paper";
-import { getStyles } from "./styles";
+import { useEffect, useRef } from 'react';
+import { Animated, View } from 'react-native';
+import { Text, useTheme } from 'react-native-paper';
+import { getStyles } from './styles';
 
 type Props = {
   current: number;
@@ -25,7 +25,7 @@ export const ProgressBar = ({ current, total }: Props) => {
   const fillStyle = {
     width: widthAnim.interpolate({
       inputRange: [0, 1],
-      outputRange: ["0%", "100%"],
+      outputRange: ['0%', '100%'],
     }),
   };
 
@@ -39,7 +39,7 @@ export const ProgressBar = ({ current, total }: Props) => {
         <Animated.View style={[styles.fill, fillStyle]} />
       </View>
       <Text variant="labelMedium" style={styles.label}>
-        {total === 0 ? "—" : `${current} / ${total}`}
+        {total === 0 ? '—' : `${current} / ${total}`}
       </Text>
     </View>
   );

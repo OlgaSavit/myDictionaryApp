@@ -1,5 +1,4 @@
-import { IUserInfo } from "@/store/user/types";
-
+import { IUserInfo } from '@/store/user/types';
 
 export type InfoStore = {
   topUsers: IUserInfo[] | [];

@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import { MD3Theme } from "react-native-paper";
+import { StyleSheet } from 'react-native';
+import { MD3Theme } from 'react-native-paper';
 
 export const getStyles = (theme: MD3Theme) =>
   StyleSheet.create({
@@ -10,24 +10,24 @@ export const getStyles = (theme: MD3Theme) =>
       gap: 24,
     },
     scoreBlock: {
-      alignItems: "center",
+      alignItems: 'center',
       gap: 8,
     },
     scoreText: {
-      fontWeight: "700",
+      fontWeight: '700',
     },
     scoreSubtext: {
       color: theme.colors.onSurfaceVariant,
     },
     statsRow: {
-      flexDirection: "row",
+      flexDirection: 'row',
       gap: 12,
     },
     statCard: {
       flex: 1,
       borderRadius: 12,
       paddingVertical: 16,
-      alignItems: "center",
+      alignItems: 'center',
       gap: 4,
     },
     statCardCorrect: {
@@ -37,7 +37,7 @@ export const getStyles = (theme: MD3Theme) =>
       backgroundColor: theme.colors.errorContainer,
     },
     statNumber: {
-      fontWeight: "700",
+      fontWeight: '700',
     },
     statNumberCorrect: {
       color: theme.colors.tertiary,
@@ -59,15 +59,15 @@ export const getStyles = (theme: MD3Theme) =>
       gap: 8,
     },
     wrongItem: {
-      flexDirection: "row",
-      justifyContent: "space-between",
+      flexDirection: 'row',
+      justifyContent: 'space-between',
       paddingVertical: 10,
       paddingHorizontal: 14,
       borderRadius: 10,
       backgroundColor: theme.colors.errorContainer,
     },
     wrongWord: {
-      fontWeight: "600",
+      fontWeight: '600',
     },
     wrongTranslate: {
       color: theme.colors.onSurfaceVariant,

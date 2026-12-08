@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import { MD3Theme } from "react-native-paper";
+import { StyleSheet } from 'react-native';
+import { MD3Theme } from 'react-native-paper';
 
 export const getStyles = (theme: MD3Theme) =>
   StyleSheet.create({
@@ -12,11 +12,11 @@ export const getStyles = (theme: MD3Theme) =>
       gap: 20,
     },
     translateText: {
-      textAlign: "center",
-      fontWeight: "700",
+      textAlign: 'center',
+      fontWeight: '700',
     },
     correctAnswer: {
-      textAlign: "center",
+      textAlign: 'center',
       color: theme.colors.tertiary,
     },
     checkButton: {
@@ -25,6 +25,6 @@ export const getStyles = (theme: MD3Theme) =>
     feedbackOverlay: {
       ...StyleSheet.absoluteFillObject,
       borderRadius: 16,
-      pointerEvents: "none",
+      pointerEvents: 'none',
     },
   });

@@ -1,14 +1,14 @@
-import { NormalizedTopicsResponse, TopicItem, TopicsApiResponse } from "@/features/topics/types";
+import { NormalizedTopicsResponse, TopicItem, TopicsApiResponse } from '@/features/topics/types';
 
 export const getTopicTitle = (topic: TopicItem, index?: number) =>
   topic.title ?? topic.name ?? topic.topic ?? `Topic ${index ? index + 1 : 1}`;
 
 const getBooleanTopicField = (value: unknown): boolean | undefined => {
-  if (typeof value === "boolean") {
+  if (typeof value === 'boolean') {
     return value;
   }
 
-  if (typeof value === "number") {
+  if (typeof value === 'number') {
     if (value === 1) {
       return true;
     }
@@ -18,12 +18,12 @@ const getBooleanTopicField = (value: unknown): boolean | undefined => {
     }
   }
 
-  if (typeof value === "string") {
-    if (value === "1" || value.toLowerCase() === "true") {
+  if (typeof value === 'string') {
+    if (value === '1' || value.toLowerCase() === 'true') {
       return true;
     }
 
-    if (value === "0" || value.toLowerCase() === "false") {
+    if (value === '0' || value.toLowerCase() === 'false') {
       return false;
     }
   }
@@ -31,10 +31,7 @@ const getBooleanTopicField = (value: unknown): boolean | undefined => {
   return undefined;
 };
 
-export const isTopicPinned = (
-  topic: TopicItem,
-  fallback?: boolean
-): boolean => {
+export const isTopicPinned = (topic: TopicItem, fallback?: boolean): boolean => {
   const pinnedValue = [
     topic.fasten,
     topic.pinned,
@@ -45,9 +42,9 @@ export const isTopicPinned = (
     topic.is_pinned,
   ]
     .map(getBooleanTopicField)
-    .find((value) => typeof value === "boolean");
+    .find((value) => typeof value === 'boolean');
 
-  if (typeof pinnedValue === "boolean") {
+  if (typeof pinnedValue === 'boolean') {
     return pinnedValue;
   }
 
@@ -55,17 +52,13 @@ export const isTopicPinned = (
 };
 export const normalizeTopicsResponse = (
   response: TopicsApiResponse,
-  page: number
+  page: number,
 ): NormalizedTopicsResponse => {
   const items = Array.isArray(response.data) ? response.data : [];
   const currentPage =
-    typeof response.meta?.current_page === "number"
-      ? response.meta.current_page
-      : page;
+    typeof response.meta?.current_page === 'number' ? response.meta.current_page : page;
   const lastPage =
-    typeof response.meta?.last_page === "number"
-      ? response.meta.last_page
-      : currentPage;
+    typeof response.meta?.last_page === 'number' ? response.meta.last_page : currentPage;
 
   return {
     items,

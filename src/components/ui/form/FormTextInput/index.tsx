@@ -1,6 +1,6 @@
-import { HelperText, TextInput } from "react-native-paper";
-import { Controller, RegisterOptions, useFormContext } from "react-hook-form";
-import { View } from "react-native";
+import { HelperText, TextInput } from 'react-native-paper';
+import { Controller, RegisterOptions, useFormContext } from 'react-hook-form';
+import { View } from 'react-native';
 
 type Props = {
   name: string;
@@ -8,14 +8,13 @@ type Props = {
   rules?: RegisterOptions;
 } & React.ComponentProps<typeof TextInput>;
 
-const FormTextInput=({name,label,rules,...props}:Props)=>{
+const FormTextInput = ({ name, label, rules, ...props }: Props) => {
   const {
     control,
     formState: { errors },
   } = useFormContext();
   const error = errors?.[name];
-  const message =
-    typeof error?.message === "string" ? error.message : undefined;
+  const message = typeof error?.message === 'string' ? error.message : undefined;
   return (
     <Controller
       control={control}
@@ -26,7 +25,7 @@ const FormTextInput=({name,label,rules,...props}:Props)=>{
           <TextInput
             label={label}
             value={value}
-            mode={props.mode ?? "outlined"}
+            mode={props.mode ?? 'outlined'}
             onChangeText={onChange}
             onBlur={onBlur}
             error={!!error}
@@ -41,5 +40,5 @@ const FormTextInput=({name,label,rules,...props}:Props)=>{
       )}
     />
   );
-}
+};
 export default FormTextInput;

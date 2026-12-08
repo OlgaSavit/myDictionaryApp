@@ -1,8 +1,8 @@
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { TopicStore } from "@/store/topic/types";
-import { reactotronLogger } from "@/store/middleware";
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { TopicStore } from '@/store/topic/types';
+import { reactotronLogger } from '@/store/middleware';
 
 export const useTopicStore = create<TopicStore>()(
   reactotronLogger('topic')(
@@ -16,8 +16,7 @@ export const useTopicStore = create<TopicStore>()(
         pinnedTopicState: {},
         setOnlyMy: (onlyMy) => set({ onlyMy }),
         toggleOnlyMy: () => set((state) => ({ onlyMy: !state.onlyMy })),
-        bumpRefreshVersion: () =>
-          set((state) => ({ refreshVersion: state.refreshVersion + 1 })),
+        bumpRefreshVersion: () => set((state) => ({ refreshVersion: state.refreshVersion + 1 })),
         bumpCurrentTopicRefreshVersion: () =>
           set((state) => ({ currentTopicRefreshVersion: state.currentTopicRefreshVersion + 1 })),
         setEditedTopic: (editedTopic) => set({ editedTopic }),
@@ -30,7 +29,7 @@ export const useTopicStore = create<TopicStore>()(
         removeDeletedTopicId: (topicId) =>
           set((state) => ({
             deletedTopicIds: state.deletedTopicIds.filter(
-              (deletedTopicId) => deletedTopicId !== topicId
+              (deletedTopicId) => deletedTopicId !== topicId,
             ),
           })),
         resetDeletedTopicIds: () => set({ deletedTopicIds: [] }),
@@ -44,12 +43,12 @@ export const useTopicStore = create<TopicStore>()(
         resetPinnedTopicState: () => set({ pinnedTopicState: {} }),
       }),
       {
-        name: "topic-store",
+        name: 'topic-store',
         storage: createJSONStorage(() => AsyncStorage),
         partialize: (state) => ({
           onlyMy: state.onlyMy,
         }),
-      }
-    )
-  )
+      },
+    ),
+  ),
 );

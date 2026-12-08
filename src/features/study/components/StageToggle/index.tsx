@@ -1,7 +1,7 @@
-import { View } from "react-native";
-import { IconButton, useTheme } from "react-native-paper";
-import { Stage } from "../../types";
-import { getStyles } from "./styles";
+import { View } from 'react-native';
+import { IconButton, useTheme } from 'react-native-paper';
+import { Stage } from '../../types';
+import { getStyles } from './styles';
 
 type StageConfig = {
   stage: Stage;
@@ -10,9 +10,9 @@ type StageConfig = {
 };
 
 const STAGES: StageConfig[] = [
-  { stage: "learn",     icon: "eye-outline",     label: "Learn"     },
-  { stage: "translate", icon: "translate",        label: "Translate" },
-  { stage: "write",     icon: "pencil-outline",   label: "Write"     },
+  { stage: 'learn', icon: 'eye-outline', label: 'Learn' },
+  { stage: 'translate', icon: 'translate', label: 'Translate' },
+  { stage: 'write', icon: 'pencil-outline', label: 'Write' },
 ];
 
 type Props = {

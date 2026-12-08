@@ -1,5 +1,5 @@
-import { PROGRESS_STATUS } from "@/constants/status";
-import { defaultColors } from "@/theme";
+import { PROGRESS_STATUS } from '@/constants/status';
+import { defaultColors } from '@/theme';
 
 export const PROGRESS_COLORS = {
   [PROGRESS_STATUS.NEW]: defaultColors.red,

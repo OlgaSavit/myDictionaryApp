@@ -1,60 +1,61 @@
-import { getCurrentTopicRequest, shareTopicRequest } from "@/api/requests/topic";
-import { deleteWordRequest, updateWordMarkerRequest, updateWordStatusRequest } from "@/api/requests/words";
-import { isAxiosError } from "axios";
-import { useEffect, useState } from "react";
-import { TopicItem, WordItemType } from "@/features/topics/types";
-import { useTopicStore } from "@/store/topic/store";
-import { useUserStore } from "@/store/user/store";
+import { getCurrentTopicRequest, shareTopicRequest } from '@/api/requests/topic';
+import { normalizeCurrentTopicResponse } from '@/api/requests/normalizeTopic';
+import {
+  deleteWordRequest,
+  updateWordMarkerRequest,
+  updateWordStatusRequest,
+} from '@/api/requests/words';
+import { toErrorMessage } from '@/api/toErrorMessage';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { TopicItem, WordItemType } from '@/features/topics/types';
+import { useTopicStore } from '@/store/topic/store';
+import { useUserStore } from '@/store/user/store';
 
-const extractErrorMessage = (e: unknown): string => {
-  if (isAxiosError(e)) {
-    return e.response?.data?.message ?? e.message;
-  }
-  if (e instanceof Error) return e.message;
-  return "An unknown error occurred";
+type Props = {
+  topicId: string;
 };
-
-type Props={
-  topicId:string;
-}
-export const useCurrentTopic = ({topicId}:Props) => {
+export const useCurrentTopic = ({ topicId }: Props) => {
   const currentTopicRefreshVersion = useTopicStore((state) => state.currentTopicRefreshVersion);
   const currentUserId = useUserStore((state) => state.user?.id ?? null);
   const [topic, setTopic] = useState<TopicItem | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  async function fetchTopic() {
+  const requestIdRef = useRef(0);
+  const fetchTopic = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
     try {
       setIsLoading(true);
       setError(null);
       const response = await getCurrentTopicRequest({ topicId });
+      if (requestId !== requestIdRef.current) return;
       if (response) {
-        const data = response.data;
+        const data = normalizeCurrentTopicResponse(response.data);
         setTopic({
           ...data,
-          isMyTopic: String(data.userId ?? data.user_id ?? "") === String(currentUserId ?? ""),
+          isMyTopic: String(data.userId ?? '') === String(currentUserId ?? ''),
         });
       }
     } catch (e) {
-      setError(extractErrorMessage(e));
+      if (requestId !== requestIdRef.current) return;
+      setError(toErrorMessage(e));
     } finally {
+      if (requestId !== requestIdRef.current) return;
       setIsLoading(false);
     }
-  }
+  }, [topicId, currentUserId]);
+
   useEffect(() => {
     fetchTopic();
-  }, [currentTopicRefreshVersion])
+  }, [fetchTopic, currentTopicRefreshVersion]);
 
   const toggleWordMarker = async (word: WordItemType) => {
-    const newMarker = word.marker === "star-yellow" ? "star-blank" : "star-yellow";
+    const newMarker = word.marker === 'star-yellow' ? 'star-blank' : 'star-yellow';
 
     setTopic((prev) => {
       if (!prev) return prev;
       return {
         ...prev,
-        words: prev.words?.map((w) =>
-          w.id === word.id ? { ...w, marker: newMarker } : w
-        ),
+        words: prev.words?.map((w) => (w.id === word.id ? { ...w, marker: newMarker } : w)),
       };
     });
 
@@ -65,12 +66,10 @@ export const useCurrentTopic = ({topicId}:Props) => {
         if (!prev) return prev;
         return {
           ...prev,
-          words: prev.words?.map((w) =>
-            w.id === word.id ? { ...w, marker: word.marker } : w
-          ),
+          words: prev.words?.map((w) => (w.id === word.id ? { ...w, marker: word.marker } : w)),
         };
       });
-      setError(extractErrorMessage(e));
+      setError(toErrorMessage(e));
     }
   };
 
@@ -79,9 +78,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
       if (!prev) return prev;
       return {
         ...prev,
-        words: prev.words?.map((w) =>
-          w.id === word.id ? { ...w, status } : w
-        ),
+        words: prev.words?.map((w) => (w.id === word.id ? { ...w, status } : w)),
       };
     });
 
@@ -92,12 +89,10 @@ export const useCurrentTopic = ({topicId}:Props) => {
         if (!prev) return prev;
         return {
           ...prev,
-          words: prev.words?.map((w) =>
-            w.id === word.id ? { ...w, status: word.status } : w
-          ),
+          words: prev.words?.map((w) => (w.id === word.id ? { ...w, status: word.status } : w)),
         };
       });
-      setError(extractErrorMessage(e));
+      setError(toErrorMessage(e));
     }
   };
 
@@ -120,7 +115,7 @@ export const useCurrentTopic = ({topicId}:Props) => {
           words: prev.words ? [...prev.words, word] : [word],
         };
       });
-      setError(extractErrorMessage(e));
+      setError(toErrorMessage(e));
     }
   };
 
@@ -131,9 +126,19 @@ export const useCurrentTopic = ({topicId}:Props) => {
       await shareTopicRequest(topicId);
       await fetchTopic();
     } catch (e) {
-      setError(extractErrorMessage(e));
+      setError(toErrorMessage(e));
     }
   };
 
-  return { topic, isLoading, error, clearError: () => setError(null), toggleWordMarker, changeWordStatus, deleteWord, shareTopic, isShared };
+  return {
+    topic,
+    isLoading,
+    error,
+    clearError: () => setError(null),
+    toggleWordMarker,
+    changeWordStatus,
+    deleteWord,
+    shareTopic,
+    isShared,
+  };
 };

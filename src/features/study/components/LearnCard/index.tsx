@@ -1,8 +1,8 @@
-import { Animated, Image, View } from "react-native";
-import { Card, IconButton, Text, useTheme } from "react-native-paper";
-import { WordItemType } from "@/features/topics/types";
-import { useAudioPlayer } from "@/features/words/WordCard/useAudioPlayer";
-import { getStyles } from "./styles";
+import { Animated, Image, View } from 'react-native';
+import { Card, IconButton, Text, useTheme } from 'react-native-paper';
+import { WordItemType } from '@/features/topics/types';
+import { useAudioPlayer } from '@/features/words/WordCard/useAudioPlayer';
+import { getStyles } from './styles';
 
 type Props = {
   word: WordItemType;
@@ -43,7 +43,7 @@ export const LearnCard = ({ word, animatedStyle }: Props) => {
 
           {word.voice ? (
             <IconButton
-              icon={isPlaying ? "volume-off" : "play-circle-outline"}
+              icon={isPlaying ? 'volume-off' : 'play-circle-outline'}
               size={40}
               iconColor={theme.colors.primary}
               disabled={isPlaying}
@@ -60,9 +60,7 @@ export const LearnCard = ({ word, animatedStyle }: Props) => {
         </Card.Content>
       </Card>
 
-      {animatedStyle ? (
-        <Animated.View style={[styles.feedbackOverlay, animatedStyle]} />
-      ) : null}
+      {animatedStyle ? <Animated.View style={[styles.feedbackOverlay, animatedStyle]} /> : null}
     </View>
   );
 };

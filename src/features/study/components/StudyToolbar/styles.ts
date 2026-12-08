@@ -1,18 +1,18 @@
-import { StyleSheet } from "react-native";
-import { MD3Theme } from "react-native-paper";
+import { StyleSheet } from 'react-native';
+import { MD3Theme } from 'react-native-paper';
 
 export const getStyles = (theme: MD3Theme) =>
   StyleSheet.create({
     row: {
-      flexDirection: "row",
-      alignItems: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
       paddingHorizontal: 4,
       paddingBottom: 8,
       gap: 4,
     },
     filterAnchor: {
-      flexDirection: "row",
-      alignItems: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
       gap: 4,
       paddingHorizontal: 6,
       paddingVertical: 6,
@@ -28,7 +28,7 @@ export const getStyles = (theme: MD3Theme) =>
     },
     segmented: {
       width: 180,
-      alignSelf: "flex-end",
+      alignSelf: 'flex-end',
     },
     segmentedButton: {
       width: 40,

@@ -1,20 +1,17 @@
-import { useState } from "react";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { useState } from 'react';
+import { yupResolver } from '@hookform/resolvers/yup';
 import {
   attachWordRequest,
   createWordRequest,
   updateWordRequest,
   WordPayload,
-} from "@/api/requests/words";
-import {
-  WordFormValues,
-  wordFormSchema,
-} from "@/features/words/components/WordForm/validation";
-import { WordItemType } from "@/features/topics/types";
-import { useTopicStore } from "@/store/topic/store";
-import { useForm } from "react-hook-form";
-import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
-import { parseAxiosError } from "@/api/parseAxiosError";
+} from '@/api/requests/words';
+import { WordFormValues, wordFormSchema } from '@/features/words/components/WordForm/validation';
+import { WordItemType } from '@/features/topics/types';
+import { useTopicStore } from '@/store/topic/store';
+import { useForm } from 'react-hook-form';
+import { getErrorMessage as getMessage } from '@/api/getErrorMessage';
+import { parseAxiosError } from '@/api/parseAxiosError';
 
 type UseWordFormOptions = {
   word?: WordItemType;
@@ -29,7 +26,7 @@ type AttachDialogState = {
 };
 
 const parseWordIdFromMessage = (message: unknown): number | undefined => {
-  if (typeof message !== "string") return undefined;
+  if (typeof message !== 'string') return undefined;
   const match = message.match(/wordId:\s*(\d+)/);
   if (match == null) return undefined;
   const parsed = parseInt(match[1], 10);
@@ -49,24 +46,24 @@ const normalizePayload = (data: WordFormValues, topicId: number): WordPayload =>
 export const useWordForm = (options: UseWordFormOptions) => {
   const bumpRefreshVersion = useTopicStore((state) => state.bumpRefreshVersion);
   const bumpCurrentTopicRefreshVersion = useTopicStore(
-    (state) => state.bumpCurrentTopicRefreshVersion
+    (state) => state.bumpCurrentTopicRefreshVersion,
   );
   const [attachDialog, setAttachDialog] = useState<AttachDialogState | null>(null);
 
   const methods = useForm<WordFormValues>({
     resolver: yupResolver(wordFormSchema),
     defaultValues: {
-      word: options?.word?.word ?? options?.initialWord ?? "",
-      wordPhonetic: options?.word?.wordPhonetic ?? "",
-      wordTranslate: options?.word?.wordTranslate ?? "",
+      word: options?.word?.word ?? options?.initialWord ?? '',
+      wordPhonetic: options?.word?.wordPhonetic ?? '',
+      wordTranslate: options?.word?.wordTranslate ?? '',
       version: options?.word?.version ?? 1,
-      emoji: options?.word?.emoji ?? "",
+      emoji: options?.word?.emoji ?? '',
       withVoice: true,
     },
   });
 
   const onSubmit = async (data: WordFormValues) => {
-    methods.clearErrors("root.server");
+    methods.clearErrors('root.server');
 
     try {
       const payload = normalizePayload(data, options.topicId);
@@ -99,17 +96,15 @@ export const useWordForm = (options: UseWordFormOptions) => {
         getMessage(errors.emoji);
 
       if (fieldError) {
-        methods.setError("word", { type: "server", message: fieldError });
+        methods.setError('word', { type: 'server', message: fieldError });
         return;
       }
 
       const fallbackMessage =
-        getMessage(message) ||
-        getMessage(error) ||
-        "Failed to save word. Please try again.";
+        getMessage(message) || getMessage(error) || 'Failed to save word. Please try again.';
 
-      methods.setError("root.server", {
-        type: "server",
+      methods.setError('root.server', {
+        type: 'server',
         message: fallbackMessage,
       });
     }
@@ -128,9 +123,9 @@ export const useWordForm = (options: UseWordFormOptions) => {
       options?.onSuccess?.();
     } catch {
       setAttachDialog(null);
-      methods.setError("root.server", {
-        type: "server",
-        message: "Failed to attach word. Please try again.",
+      methods.setError('root.server', {
+        type: 'server',
+        message: 'Failed to attach word. Please try again.',
       });
     }
   };

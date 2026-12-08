@@ -1,32 +1,27 @@
-import { act, renderHook, waitFor } from "@testing-library/react-native";
-import { usePaginatedTopics } from "@/features/topics/hooks/usePaginatedTopics";
-import { TopicItem } from "@/features/topics/types";
+import { act, renderHook, waitFor } from '@testing-library/react-native';
+import { usePaginatedTopics } from '@/features/topics/hooks/usePaginatedTopics';
+import { TopicItem } from '@/features/topics/types';
 
 type TestResponse = {
   items: TopicItem[];
   hasMore: boolean;
 };
 
-const createResponse = (
-  ids: Array<string | number>,
-  hasMore = false
-): TestResponse => ({
+const createResponse = (ids: Array<string | number>, hasMore = false): TestResponse => ({
   items: ids.map((id) => ({ id, title: `Topic ${id}` })),
   hasMore,
 });
 
-describe("usePaginatedTopics", () => {
-  it("loads the first page once on mount", async () => {
-    const fetchPage = jest.fn(async (page: number) =>
-      createResponse([`page-${page}`], true)
-    );
+describe('usePaginatedTopics', () => {
+  it('loads the first page once on mount', async () => {
+    const fetchPage = jest.fn(async (page: number) => createResponse([`page-${page}`], true));
 
     const { result } = renderHook(() =>
       usePaginatedTopics({
         fetchPage,
         normalizeResponse: (response: TestResponse) => response,
-        errorMessage: "Failed to load topics",
-      })
+        errorMessage: 'Failed to load topics',
+      }),
     );
 
     await waitFor(() => {
@@ -39,7 +34,7 @@ describe("usePaginatedTopics", () => {
     expect(result.current.hasMore).toBe(true);
   });
 
-  it("refreshes from the first page", async () => {
+  it('refreshes from the first page', async () => {
     const fetchPage = jest
       .fn<Promise<TestResponse>, [number]>()
       .mockResolvedValueOnce(createResponse([1], true))
@@ -49,8 +44,8 @@ describe("usePaginatedTopics", () => {
       usePaginatedTopics({
         fetchPage,
         normalizeResponse: (response: TestResponse) => response,
-        errorMessage: "Failed to load topics",
-      })
+        errorMessage: 'Failed to load topics',
+      }),
     );
 
     await waitFor(() => {
@@ -71,7 +66,7 @@ describe("usePaginatedTopics", () => {
     expect(fetchPage).toHaveBeenNthCalledWith(2, 1);
   });
 
-  it("loads the next page and merges topics", async () => {
+  it('loads the next page and merges topics', async () => {
     const fetchPage = jest
       .fn<Promise<TestResponse>, [number]>()
       .mockResolvedValueOnce(createResponse([1, 2], true))
@@ -81,8 +76,8 @@ describe("usePaginatedTopics", () => {
       usePaginatedTopics({
         fetchPage,
         normalizeResponse: (response: TestResponse) => response,
-        errorMessage: "Failed to load topics",
-      })
+        errorMessage: 'Failed to load topics',
+      }),
     );
 
     await waitFor(() => {
@@ -103,7 +98,7 @@ describe("usePaginatedTopics", () => {
     expect(result.current.hasMore).toBe(false);
   });
 
-  it("reloads when reset dependencies change", async () => {
+  it('reloads when reset dependencies change', async () => {
     const fetchPage = jest
       .fn<Promise<TestResponse>, [number]>()
       .mockResolvedValueOnce(createResponse([1], true))
@@ -113,7 +108,7 @@ describe("usePaginatedTopics", () => {
       usePaginatedTopics({
         fetchPage,
         normalizeResponse: (response: TestResponse) => response,
-        errorMessage: "Failed to load topics",
+        errorMessage: 'Failed to load topics',
         resetDeps: [props.onlyMy],
       });
 

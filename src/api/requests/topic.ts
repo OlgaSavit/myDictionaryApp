@@ -1,5 +1,8 @@
-import http from "@/api";
-import { TopicItem } from "@/features/topics/types";
+import http from '@/api';
+import { TopicItem } from '@/features/topics/types';
+export { normalizeCurrentTopicResponse } from './normalizeTopic';
+
+const LANG_DIRECT = 'en-uk';
 
 export type GetTopicsRequestParams = {
   page: number;
@@ -16,65 +19,62 @@ export type TopicPayload = {
 };
 
 const normalizeOnlyMyParam = (onlyMy?: boolean | 0 | 1): 0 | 1 | undefined => {
-  if (typeof onlyMy === "boolean") {
+  if (typeof onlyMy === 'boolean') {
     return onlyMy ? 1 : 0;
   }
 
   return onlyMy;
 };
 
-export const getTopicsRequest = ({ page, onlyMy }: GetTopicsRequestParams) =>
-  http.get("/dictionary/topics", {
+const getTopicsListRequest = (path: string, { page, onlyMy }: GetTopicsRequestParams) =>
+  http.get(path, {
     params: {
-      langDirect: "en-uk",
+      langDirect: LANG_DIRECT,
       page,
       onlyMy: normalizeOnlyMyParam(onlyMy),
     },
   });
 
-export const getTopicsFastenRequest = ({ page, onlyMy }: GetTopicsRequestParams) =>
-  http.get("/dictionary/topics/fasten", {
-    params: {
-      langDirect: "en-uk",
-      page,
-      onlyMy: normalizeOnlyMyParam(onlyMy),
-    },
-  });
+export const getTopicsRequest = (params: GetTopicsRequestParams) =>
+  getTopicsListRequest('/dictionary/topics', params);
+
+export const getTopicsFastenRequest = (params: GetTopicsRequestParams) =>
+  getTopicsListRequest('/dictionary/topics/fasten', params);
 
 export const createTopicRequest = (payload: TopicPayload) =>
-  http.post("/dictionary/topics", {
-    langDirect: "en-uk",
+  http.post('/dictionary/topics', {
+    langDirect: LANG_DIRECT,
     ...payload,
   });
 
 export const updateTopicRequest = (topicId: string | number, payload: TopicPayload) =>
   http.put(`/dictionary/topics/${topicId}`, {
-    langDirect: "en-uk",
+    langDirect: LANG_DIRECT,
     ...payload,
   });
 
+const fastenStateRequest = (topicId: string | number, action: 'fasten' | 'unfasten') =>
+  http.post(`/dictionary/topics/${topicId}/${action}`, { langDirect: LANG_DIRECT });
+
 export const fastenTopicRequest = (topicId: string | number) =>
-  http.post(`/dictionary/topics/${topicId}/fasten`, {
-    langDirect: "en-uk",
-  });
+  fastenStateRequest(topicId, 'fasten');
 
 export const unfastenTopicRequest = (topicId: string | number) =>
-  http.post(`/dictionary/topics/${topicId}/unfasten`, {
-    langDirect: "en-uk",
-  });
+  fastenStateRequest(topicId, 'unfasten');
 
 export const deleteTopicRequest = (topicId: string | number) =>
   http.delete(`/dictionary/topics/${topicId}`, {
     data: {
-      langDirect: "en-uk",
+      langDirect: LANG_DIRECT,
     },
   });
+
 export const getCurrentTopicRequest = ({ topicId }: GetCurrentTopicRequestParams) =>
   http.get<never, { data: TopicItem }>(`/dictionary/topics/${topicId}`, {
     params: {
-      langDirect: "en-uk",
+      langDirect: LANG_DIRECT,
     },
   });
 
 export const shareTopicRequest = (topicId: string | number) =>
-  http.post(`/dictionary/topics/${topicId}/share`, { shareType: "all" });
+  http.post(`/dictionary/topics/${topicId}/share`, { shareType: 'all' });

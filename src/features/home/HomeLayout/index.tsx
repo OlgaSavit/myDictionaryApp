@@ -1,12 +1,12 @@
-import {  View } from "react-native";
-import { styles } from "./styles";
-import { ActivityIndicator, MD2Colors } from "react-native-paper";
-import { WordProgressCard } from "@/components/ui/WordProgressCard";
-import { useUserInfo } from "@/features/home/HomeLayout/hooks/useUserInfo";
-import { useUserStore } from "@/store/user/store";
-import { useInfoStore } from "@/store/info/store";
-import { TopUsers } from "@/components/ui/TopUsers";
-import { useTopUsers } from "@/features/home/HomeLayout/hooks/useTopUsers";
+import { View } from 'react-native';
+import { styles } from './styles';
+import { ActivityIndicator, MD2Colors } from 'react-native-paper';
+import { WordProgressCard } from '@/components/ui/WordProgressCard';
+import { useUserInfo } from '@/features/home/HomeLayout/hooks/useUserInfo';
+import { useUserStore } from '@/store/user/store';
+import { useInfoStore } from '@/store/info/store';
+import { TopUsers } from '@/components/ui/TopUsers';
+import { useTopUsers } from '@/features/home/HomeLayout/hooks/useTopUsers';
 
 export const HomeLayout = () => {
   const { isLoading } = useUserInfo();
@@ -50,4 +50,4 @@ export const HomeLayout = () => {
       </View>
     </View>
   );
-}
+};

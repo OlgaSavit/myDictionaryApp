@@ -1,23 +1,23 @@
-import { useForm } from "react-hook-form";
-import { LoginFormType, loginSchema } from "@/features/auth/login/components/LoginForm/validation";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { userLoginRequest } from "@/api/requests/auth";
-import { useAuthStore } from "@/store/auth/store";
-import { getErrorMessage as getMessage } from "@/api/getErrorMessage";
-import { parseAxiosError } from "@/api/parseAxiosError";
+import { useForm } from 'react-hook-form';
+import { LoginFormType, loginSchema } from '@/features/auth/login/components/LoginForm/validation';
+import { yupResolver } from '@hookform/resolvers/yup';
+import { userLoginRequest } from '@/api/requests/auth';
+import { useAuthStore } from '@/store/auth/store';
+import { getErrorMessage as getMessage } from '@/api/getErrorMessage';
+import { parseAxiosError } from '@/api/parseAxiosError';
 
 export const useLogin = () => {
   const setToken = useAuthStore((state) => state.setToken);
   const methods = useForm<LoginFormType>({
     resolver: yupResolver(loginSchema),
     defaultValues: {
-      email: "",
-      password: "",
+      email: '',
+      password: '',
     },
   });
 
-  const onSubmit =async (data: LoginFormType) => {
-    methods.clearErrors("root.server");
+  const onSubmit = async (data: LoginFormType) => {
+    methods.clearErrors('root.server');
 
     try {
       const response = await userLoginRequest(data);
@@ -32,30 +32,27 @@ export const useLogin = () => {
       }
     } catch (e) {
       const { errors, message, error } = parseAxiosError(e);
-      const fields: (keyof LoginFormType)[] = ["email", "password"];
+      const fields: (keyof LoginFormType)[] = ['email', 'password'];
       let hasFieldErrors = false;
 
       fields.forEach((field) => {
         const fieldError = getMessage(errors[field]);
         if (fieldError) {
           hasFieldErrors = true;
-          methods.setError(field, { type: "server", message: fieldError });
+          methods.setError(field, { type: 'server', message: fieldError });
         }
       });
 
       if (!hasFieldErrors) {
         const fallbackMessage =
-          getMessage(message) ||
-          getMessage(error) ||
-          "Login failed. Please try again.";
+          getMessage(message) || getMessage(error) || 'Login failed. Please try again.';
 
-        methods.setError("root.server", { type: "server", message: fallbackMessage });
+        methods.setError('root.server', { type: 'server', message: fallbackMessage });
       }
       console.error(e);
     }
-
   };
   const submit = methods.handleSubmit(onSubmit);
   const isLoading = methods.formState.isSubmitting;
   return { methods, submit, isLoading };
-}
+};

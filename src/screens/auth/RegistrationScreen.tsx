@@ -1,10 +1,10 @@
-import { Button, Portal, Snackbar, Text, useTheme } from "react-native-paper";
-import FormScreenLayout from "@/components/ui/layout/FormScreenLayout";
-import RegistrationForm from "@/features/auth/registration/components/RegistrationForm";
-import { FormProvider } from "react-hook-form";
-import { useRegistration } from "@/features/auth/registration/hooks/useRegistration";
-import { useNavigation } from "@react-navigation/native";
-import { useEffect, useRef, useState } from "react";
+import { Button, Portal, Snackbar, Text, useTheme } from 'react-native-paper';
+import FormScreenLayout from '@/components/ui/layout/FormScreenLayout';
+import RegistrationForm from '@/features/auth/registration/components/RegistrationForm';
+import { FormProvider } from 'react-hook-form';
+import { useRegistration } from '@/features/auth/registration/hooks/useRegistration';
+import { useNavigation } from '@react-navigation/native';
+import { useEffect, useRef, useState } from 'react';
 
 function RegistrationScreen() {
   const navigation = useNavigation();
@@ -24,7 +24,7 @@ function RegistrationScreen() {
       redirectTimeoutRef.current = setTimeout(() => {
         navigation.reset({
           index: 0,
-          routes: [{ name: "Login" } as never],
+          routes: [{ name: 'Login' } as never],
         });
       }, 1500);
     },
@@ -41,12 +41,7 @@ function RegistrationScreen() {
     <FormProvider {...methods}>
       <FormScreenLayout
         footer={
-          <Button
-            mode="outlined"
-            onPress={submit}
-            loading={isLoading}
-            disabled={isLoading}
-          >
+          <Button mode="outlined" onPress={submit} loading={isLoading} disabled={isLoading}>
             Register
           </Button>
         }
@@ -59,7 +54,7 @@ function RegistrationScreen() {
             duration={1500}
             style={{
               backgroundColor: colors.success,
-              position: "absolute",
+              position: 'absolute',
               left: 16,
               right: 16,
               bottom: 24,

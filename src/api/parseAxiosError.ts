@@ -13,8 +13,7 @@ export const parseAxiosError = (e: unknown): AxiosErrorPayload => {
   }
 
   const raw = e.response?.data;
-  const data =
-    typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const data = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
 
   const errorsRaw = data.errors;
   const errors =

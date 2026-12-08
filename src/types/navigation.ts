@@ -1,10 +1,7 @@
-import {
-  CompositeNavigationProp,
-  NavigatorScreenParams,
-} from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { APP_ROUTER_PATH } from "@/constants/router";
-import { TopicItem, WordItemType } from "@/features/topics/types";
+import { CompositeNavigationProp, NavigatorScreenParams } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import { APP_ROUTER_PATH } from '@/constants/router';
+import { TopicItem, WordItemType } from '@/features/topics/types';
 
 export type HomeStackParamList = {
   [APP_ROUTER_PATH.home]: undefined;
@@ -12,15 +9,13 @@ export type HomeStackParamList = {
 
 export type TopicStackParamList = {
   [APP_ROUTER_PATH.topicList]: undefined;
-  [APP_ROUTER_PATH.topic]: { topicId: string | number, topicTitle?: string };
+  [APP_ROUTER_PATH.topic]: { topicId: string | number; topicTitle?: string };
   [APP_ROUTER_PATH.topicPinned]: undefined;
   [APP_ROUTER_PATH.topicFilter]: undefined;
-  [APP_ROUTER_PATH.topicForm]:
-    | { mode: "create" }
-    | { mode: "edit"; topic: TopicItem };
+  [APP_ROUTER_PATH.topicForm]: { mode: 'create' } | { mode: 'edit'; topic: TopicItem };
   [APP_ROUTER_PATH.wordForm]:
-    | { mode: "create"; topicId: number; initialWord?: string }
-    | { mode: "edit"; topicId: number; word: WordItemType };
+    | { mode: 'create'; topicId: number; initialWord?: string }
+    | { mode: 'edit'; topicId: number; word: WordItemType };
 };
 
 export type SettingsStackParamList = {

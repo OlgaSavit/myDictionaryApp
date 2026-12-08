@@ -10,7 +10,7 @@ const makeAxiosError = (status: number, data: unknown) => {
 describe('parseAxiosError', () => {
   it('returns status and flat error fields from an axios error', () => {
     const result = parseAxiosError(
-      makeAxiosError(422, { message: 'Invalid input', error: 'Unprocessable' })
+      makeAxiosError(422, { message: 'Invalid input', error: 'Unprocessable' }),
     );
     expect(result.status).toBe(422);
     expect(result.message).toBe('Invalid input');
@@ -20,7 +20,7 @@ describe('parseAxiosError', () => {
 
   it('returns nested errors object', () => {
     const result = parseAxiosError(
-      makeAxiosError(422, { errors: { email: 'Already taken', password: ['Too short'] } })
+      makeAxiosError(422, { errors: { email: 'Already taken', password: ['Too short'] } }),
     );
     expect(result.errors).toEqual({ email: 'Already taken', password: ['Too short'] });
   });

@@ -1,11 +1,11 @@
-import { StyleSheet } from "react-native";
-import { MD3Theme } from "react-native-paper";
+import { StyleSheet } from 'react-native';
+import { MD3Theme } from 'react-native-paper';
 
 export const getStyles = (theme: MD3Theme) =>
   StyleSheet.create({
     wrapper: {
-      flexDirection: "row",
-      alignItems: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
       paddingHorizontal: 16,
       paddingVertical: 10,
       gap: 10,
@@ -15,16 +15,16 @@ export const getStyles = (theme: MD3Theme) =>
       height: 4,
       borderRadius: 2,
       backgroundColor: theme.colors.surfaceVariant,
-      overflow: "hidden",
+      overflow: 'hidden',
     },
     fill: {
-      height: "100%",
+      height: '100%',
       borderRadius: 2,
       backgroundColor: theme.colors.primary,
     },
     label: {
       color: theme.colors.onSurfaceVariant,
       minWidth: 36,
-      textAlign: "right",
+      textAlign: 'right',
     },
   });

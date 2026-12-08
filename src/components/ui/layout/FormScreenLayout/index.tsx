@@ -1,12 +1,6 @@
-import { ReactNode } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  View,
-  StyleSheet,
-} from "react-native";
-import { useTheme } from "react-native-paper";
+import { ReactNode } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, View, StyleSheet } from 'react-native';
+import { useTheme } from 'react-native-paper';
 
 type Props = {
   children: ReactNode;
@@ -19,15 +13,12 @@ export default function FormScreenLayout({ children, footer }: Props) {
   return (
     <KeyboardAvoidingView
       style={[styles.flex, { backgroundColor: theme.colors.background }]}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-      keyboardVerticalOffset={Platform.OS === "ios" ? 0 : 0}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
     >
       <View style={[styles.flex, { backgroundColor: theme.colors.background }]}>
         <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            { backgroundColor: theme.colors.background },
-          ]}
+          contentContainerStyle={[styles.content, { backgroundColor: theme.colors.background }]}
           keyboardShouldPersistTaps="handled"
         >
           {children}
