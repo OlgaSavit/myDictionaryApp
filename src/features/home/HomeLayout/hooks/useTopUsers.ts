@@ -10,27 +10,26 @@ export const useTopUsers = () => {
   const [error, setError] = useState<string | undefined>(undefined);
 
   useEffect(() => {
+    async function fetchTopUsers() {
+      try {
+        setIsLoading(true);
+        setError(undefined);
+        const response = await getTopUsers();
+        if (response) {
+          setTopUsers(response.data);
+        }
+      } catch (e) {
+        const { message, error: errField } = parseAxiosError(e);
+        setError(
+          getErrorMessage(message) ?? getErrorMessage(errField) ?? "Failed to load top users."
+        );
+        console.error(e);
+      } finally {
+        setIsLoading(false);
+      }
+    }
     fetchTopUsers();
   }, []);
-
-  async function fetchTopUsers() {
-    try {
-      setIsLoading(true);
-      setError(undefined);
-      const response = await getTopUsers();
-      if (response) {
-        setTopUsers(response.data);
-      }
-    } catch (e) {
-      const { message, error: errField } = parseAxiosError(e);
-      setError(
-        getErrorMessage(message) ?? getErrorMessage(errField) ?? "Failed to load top users."
-      );
-      console.error(e);
-    } finally {
-      setIsLoading(false);
-    }
-  }
 
   return { isLoading, error };
 };
