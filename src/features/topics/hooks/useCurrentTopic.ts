@@ -5,8 +5,7 @@ import {
   updateWordMarkerRequest,
   updateWordStatusRequest,
 } from '@/api/requests/words';
-import { getErrorMessage } from '@/api/getErrorMessage';
-import { parseAxiosError } from '@/api/parseAxiosError';
+import { toErrorMessage } from '@/api/toErrorMessage';
 import { useCallback, useEffect, useState } from 'react';
 import { TopicItem, WordItemType } from '@/features/topics/types';
 import { useTopicStore } from '@/store/topic/store';
@@ -34,10 +33,7 @@ export const useCurrentTopic = ({ topicId }: Props) => {
         });
       }
     } catch (e) {
-      const { message, error: errField } = parseAxiosError(e);
-      setError(
-        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
-      );
+      setError(toErrorMessage(e));
     } finally {
       setIsLoading(false);
     }
@@ -68,10 +64,7 @@ export const useCurrentTopic = ({ topicId }: Props) => {
           words: prev.words?.map((w) => (w.id === word.id ? { ...w, marker: word.marker } : w)),
         };
       });
-      const { message, error: errField } = parseAxiosError(e);
-      setError(
-        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
-      );
+      setError(toErrorMessage(e));
     }
   };
 
@@ -94,10 +87,7 @@ export const useCurrentTopic = ({ topicId }: Props) => {
           words: prev.words?.map((w) => (w.id === word.id ? { ...w, status: word.status } : w)),
         };
       });
-      const { message, error: errField } = parseAxiosError(e);
-      setError(
-        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
-      );
+      setError(toErrorMessage(e));
     }
   };
 
@@ -120,10 +110,7 @@ export const useCurrentTopic = ({ topicId }: Props) => {
           words: prev.words ? [...prev.words, word] : [word],
         };
       });
-      const { message, error: errField } = parseAxiosError(e);
-      setError(
-        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
-      );
+      setError(toErrorMessage(e));
     }
   };
 
@@ -134,10 +121,7 @@ export const useCurrentTopic = ({ topicId }: Props) => {
       await shareTopicRequest(topicId);
       await fetchTopic();
     } catch (e) {
-      const { message, error: errField } = parseAxiosError(e);
-      setError(
-        getErrorMessage(message) ?? getErrorMessage(errField) ?? 'An unknown error occurred',
-      );
+      setError(toErrorMessage(e));
     }
   };
 
