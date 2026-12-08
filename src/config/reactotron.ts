@@ -9,9 +9,8 @@ type HttpErrorLike = {
 // Dynamic require keeps reactotron-react-native out of production bundles.
 // Metro replaces __DEV__ at build time and removes the false branch entirely,
 // so the package is never bundled in production.
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 const reactotron: ReactotronReactNative | null = __DEV__
-  ? require('reactotron-react-native').default
+  ? require('reactotron-react-native').default // eslint-disable-line @typescript-eslint/no-require-imports
   : null;
 if (reactotron !== null) {
   reactotron.configure({ name: 'MyDictionaryApp' }).useReactNative().connect();
