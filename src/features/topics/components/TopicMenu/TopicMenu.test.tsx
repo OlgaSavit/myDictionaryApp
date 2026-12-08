@@ -3,7 +3,6 @@ import { PaperProvider } from "react-native-paper";
 import { TopicMenu } from "./index";
 
 const defaultProps = {
-  onClose: jest.fn(),
   onCreateWord: jest.fn(),
   wordVisible: true,
   translationVisible: true,

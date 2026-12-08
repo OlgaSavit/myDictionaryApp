@@ -80,7 +80,6 @@ export const TopicScreen = ({ route, navigation }: Props) => {
             })
           }
           menuVisible={menuVisible}
-          onCloseMenu={onCloseMenu}
           onCreateWord={() => {
             onCloseMenu();
             navigation.navigate(APP_ROUTER_PATH.wordForm, { mode: "create", topicId: Number(topicId) });

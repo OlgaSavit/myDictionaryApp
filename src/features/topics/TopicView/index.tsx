@@ -17,7 +17,6 @@ type TopicViewProps = {
   translationVisible: boolean;
   onEditWord?: (word: WordItemType) => void;
   menuVisible: boolean;
-  onCloseMenu: () => void;
   onCreateWord: () => void;
   onAddWord?: (word: string) => void;
   toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
@@ -55,7 +54,6 @@ export const TopicView = ({
   translationVisible,
   onEditWord,
   menuVisible,
-  onCloseMenu,
   onCreateWord,
   onAddWord,
   toggleVisibleState,
@@ -102,7 +100,7 @@ export const TopicView = ({
     <View style={styles.container}>
       {menuVisible && (
         <TopicMenu
-          onClose={onCloseMenu}
+
           onCreateWord={onCreateWord}
           wordVisible={wordVisible}
           translationVisible={translationVisible}

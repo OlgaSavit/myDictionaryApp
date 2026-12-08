@@ -3,7 +3,6 @@ import { getStyles } from "./styles";
 import { Menu, useTheme, Text, Switch } from "react-native-paper";
 
 type Props = {
-  onClose: () => void;
   onCreateWord: () => void;
   wordVisible: boolean;
   translationVisible: boolean;
@@ -30,7 +29,6 @@ const SwitchComponent = ({ label, value }: SwitchProps) => {
 };
 
 export const TopicMenu = ({
-  onClose,
   onCreateWord,
   wordVisible,
   translationVisible,
