@@ -27,7 +27,7 @@ export const useRegistration = (options?: Options) => {
     methods.clearErrors("root.server");
 
     try {
-      const response = await userRegistrationRequest(data);
+      await userRegistrationRequest(data);
 
       options?.onSuccess?.();
     } catch (e) {

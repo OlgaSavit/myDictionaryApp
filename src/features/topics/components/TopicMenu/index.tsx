@@ -1,7 +1,6 @@
 import { View } from "react-native";
 import { getStyles } from "./styles";
 import { Menu, useTheme, Text, Switch } from "react-native-paper";
-import { useState } from "react";
 
 type Props = {
   onClose: () => void;

@@ -112,7 +112,7 @@ export const usePaginatedTopics = <TResponse,>({
       setError(null);
       paginationRef.current.page = pageToLoad;
       paginationRef.current.hasMore = normalizedResponse.hasMore;
-    } catch (fetchError) {
+    } catch {
       if (requestId !== requestIdRef.current) {
         return;
       }

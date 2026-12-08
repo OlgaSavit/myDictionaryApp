@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { TouchableOpacity, View } from "react-native";
 import { Icon, IconButton, Menu, Text, useTheme } from "react-native-paper";
-import { CHANGEABLE_STATUSES } from "@/constants/status";
 import { StatusFilter } from "../../types";
 import { getStyles } from "./styles";
 
