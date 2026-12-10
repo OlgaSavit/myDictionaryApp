@@ -52,4 +52,5 @@ yarn.lock
 
 # screenshots
 *.png
-!assets/**/*.png
+!assets/**/*.pngpackage-lock.json
+package-lock.json
