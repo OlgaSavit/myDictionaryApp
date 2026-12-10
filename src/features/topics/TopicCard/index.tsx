@@ -1,18 +1,12 @@
-import { useState } from "react";
-import { useIsFocused } from "@react-navigation/native";
-import { StyleSheet, View } from "react-native";
-import {
-  Card,
-  IconButton,
-  Menu,
-  Text,
-  useTheme,
-} from "react-native-paper";
+import { useState } from 'react';
+import { useIsFocused } from '@react-navigation/native';
+import { StyleSheet, View } from 'react-native';
+import { Card, IconButton, Menu, Text, useTheme } from 'react-native-paper';
 
-import { TopicDescriptionDialog } from "@/features/topics/components/TopicDescriptionDialog";
-import { TopicPinAction } from "@/features/topics/hooks/useTopicPin";
-import { TopicItem } from "@/features/topics/types";
-import { getTopicTitle } from "@/features/topics/utils";
+import { TopicDescriptionDialog } from '@/features/topics/components/TopicDescriptionDialog';
+import { TopicPinAction } from '@/features/topics/hooks/useTopicPin';
+import { TopicItem } from '@/features/topics/types';
+import { getTopicTitle } from '@/features/topics/utils';
 
 type TopicCardProps = {
   topic: TopicItem;
@@ -33,7 +27,7 @@ const getTopicStats = (topic: TopicItem) => ({
 });
 
 const getPinIcon = (pinAction: TopicPinAction) =>
-  pinAction === "unpin" ? "pin-off-outline" : "pin-outline";
+  pinAction === 'unpin' ? 'pin-off-outline' : 'pin-outline';
 
 export const TopicCard = ({
   topic,
@@ -42,8 +36,8 @@ export const TopicCard = ({
   onEdit,
   onPin,
   onAddWord,
-                            goToTopic,
-  pinAction = "pin",
+  goToTopic,
+  pinAction = 'pin',
   isPinLoading = false,
 }: TopicCardProps) => {
   const theme = useTheme();
@@ -52,8 +46,7 @@ export const TopicCard = ({
   const [isMenuVisible, setIsMenuVisible] = useState(false);
   const [isDescriptionVisible, setIsDescriptionVisible] = useState(false);
   const isMyTopic = topic.isMyTopic !== false;
-  const description =
-    typeof topic.description === "string" ? topic.description.trim() : "";
+  const description = typeof topic.description === 'string' ? topic.description.trim() : '';
   const hasDescription = description.length > 0;
 
   const handleCloseMenu = () => setIsMenuVisible(false);
@@ -79,10 +72,7 @@ export const TopicCard = ({
     <>
       <Card
         onPress={() => goToTopic?.(topic)}
-        style={[
-          styles.card,
-          { backgroundColor: theme.colors.elevation.level2 },
-        ]}
+        style={[styles.card, { backgroundColor: theme.colors.elevation.level2 }]}
       >
         <Card.Content style={styles.content}>
           <View style={styles.info}>
@@ -94,19 +84,13 @@ export const TopicCard = ({
               {getTopicTitle(topic, index)}
             </Text>
             <View style={styles.statsRow}>
-              <Text
-                style={[styles.statText, { color: theme.colors.onSurface }]}
-              >
+              <Text style={[styles.statText, { color: theme.colors.onSurface }]}>
                 All: {stats.all}
               </Text>
-              <Text
-                style={[styles.statText, { color: theme.colors.onSurface }]}
-              >
+              <Text style={[styles.statText, { color: theme.colors.onSurface }]}>
                 Done: {stats.done}
               </Text>
-              <Text
-                style={[styles.statText, { color: theme.colors.onSurface }]}
-              >
+              <Text style={[styles.statText, { color: theme.colors.onSurface }]}>
                 Translate: {stats.translate}
               </Text>
             </View>
@@ -140,20 +124,12 @@ export const TopicCard = ({
                   backgroundColor: theme.colors.elevation.level3,
                 }}
               >
-                <Menu.Item
-                  leadingIcon="delete-outline"
-                  onPress={handleDelete}
-                  title="Delete"
-                />
-                <Menu.Item
-                  leadingIcon="pencil"
-                  onPress={handleEdit}
-                  title="Edit"
-                />
+                <Menu.Item leadingIcon="delete-outline" onPress={handleDelete} title="Delete" />
+                <Menu.Item leadingIcon="pencil" onPress={handleEdit} title="Edit" />
                 <Menu.Item
                   leadingIcon={getPinIcon(pinAction)}
                   onPress={handlePin}
-                  title={pinAction === "unpin" ? "Unpin" : "Pin"}
+                  title={pinAction === 'unpin' ? 'Unpin' : 'Pin'}
                   disabled={isPinLoading}
                 />
               </Menu>
@@ -190,9 +166,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   content: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     gap: 12,
   },
   info: {
@@ -200,19 +176,18 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   actions: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   title: {
-    fontWeight: "500",
+    fontWeight: '500',
   },
   statsRow: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 14,
   },
   statText: {
     fontSize: 13,
   },
-
 });

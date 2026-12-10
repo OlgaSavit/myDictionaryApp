@@ -1,8 +1,8 @@
-import { Appbar, useTheme } from "react-native-paper";
-import { useNavigation } from "@react-navigation/native";
-import { NativeStackHeaderProps } from "@react-navigation/native-stack";
-import { View } from "react-native";
-import { APP_ROUTER_PATH } from "@/constants/router";
+import { Appbar, useTheme } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackHeaderProps } from '@react-navigation/native-stack';
+import { View } from 'react-native';
+import { APP_ROUTER_PATH } from '@/constants/router';
 
 type HeaderPanelProps = NativeStackHeaderProps;
 
@@ -22,7 +22,7 @@ const HeaderPanel = ({ back, options, route }: HeaderPanelProps) => {
         paddingHorizontal: 12,
       }}
     >
-      <View style={{ minWidth: 100,    justifyContent: "center" }}>
+      <View style={{ minWidth: 100, justifyContent: 'center' }}>
         {options.headerLeft
           ? options.headerLeft({
               tintColor: theme.colors.onBackground,
@@ -40,17 +40,17 @@ const HeaderPanel = ({ back, options, route }: HeaderPanelProps) => {
         titleStyle={{ color: theme.colors.onPrimaryContainer }}
 
         title={
-          typeof options.headerTitle === "string"
+          typeof options.headerTitle === 'string'
             ? options.headerTitle
-            : options.title ?? route.name
+            : (options.title ?? route.name)
         }
-        mode={"center-aligned"}
+        mode={'center-aligned'}
       />
       <View
         style={{
           minWidth: 100,
-          alignItems: "flex-end",
-          justifyContent: "center",
+          alignItems: 'flex-end',
+          justifyContent: 'center',
         }}
       >
         {options.headerRight?.({

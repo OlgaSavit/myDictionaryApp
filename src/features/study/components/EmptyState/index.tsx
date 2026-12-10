@@ -1,6 +1,6 @@
-import { View } from "react-native";
-import { Button, Text, useTheme } from "react-native-paper";
-import { getStyles } from "./styles";
+import { View } from 'react-native';
+import { Button, Text, useTheme } from 'react-native-paper';
+import { getStyles } from './styles';
 
 type Props = {
   onReset: () => void;

@@ -1,17 +1,15 @@
-import FormTextInput from "@/components/ui/form/FormTextInput";
-import { useFormContext } from "react-hook-form";
-import { View } from "react-native";
-import { HelperText } from "react-native-paper";
-import { topicFormStyles } from "./styles";
+import FormTextInput from '@/components/ui/form/FormTextInput';
+import { useFormContext } from 'react-hook-form';
+import { View } from 'react-native';
+import { HelperText } from 'react-native-paper';
+import { topicFormStyles } from './styles';
 
 const TopicForm = () => {
   const {
     formState: { errors },
   } = useFormContext();
   const serverMessage =
-    typeof errors.root?.server?.message === "string"
-      ? errors.root.server.message
-      : undefined;
+    typeof errors.root?.server?.message === 'string' ? errors.root.server.message : undefined;
 
   return (
     <View style={topicFormStyles.wrapper}>

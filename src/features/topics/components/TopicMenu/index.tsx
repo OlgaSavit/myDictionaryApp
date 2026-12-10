@@ -1,14 +1,12 @@
-import { View } from "react-native";
-import { getStyles } from "./styles";
-import { Menu, useTheme, Text, Switch } from "react-native-paper";
-import { useState } from "react";
+import { View } from 'react-native';
+import { getStyles } from './styles';
+import { Menu, useTheme, Text, Switch } from 'react-native-paper';
 
 type Props = {
-  onClose: () => void;
   onCreateWord: () => void;
   wordVisible: boolean;
   translationVisible: boolean;
-  toggleVisibleState: ({ key }: { key: "word" | "translation" }) => void;
+  toggleVisibleState: ({ key }: { key: 'word' | 'translation' }) => void;
   isShared: boolean;
   isMyTopic: boolean;
   onShare: () => void;
@@ -16,22 +14,18 @@ type Props = {
 type SwitchProps = {
   label: string;
   value: boolean;
-}
+};
 
 const SwitchComponent = ({ label, value }: SwitchProps) => {
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 2 }}>
-      <Switch
-        value={value}
-        style={{ transform: [{ scale: 0.65 }], marginLeft: -16 }}
-      />
-      <Text variant={"bodyLarge"}>{label}</Text>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+      <Switch value={value} style={{ transform: [{ scale: 0.65 }], marginLeft: -16 }} />
+      <Text variant={'bodyLarge'}>{label}</Text>
     </View>
   );
 };
 
 export const TopicMenu = ({
-  onClose,
   onCreateWord,
   wordVisible,
   translationVisible,
@@ -55,24 +49,19 @@ export const TopicMenu = ({
         </>
       ) : null}
       <Menu.Item
-        onPress={() => toggleVisibleState({ key: "word" })}
-        title={<SwitchComponent label={"Show word"} value={wordVisible} />}
+        onPress={() => toggleVisibleState({ key: 'word' })}
+        title={<SwitchComponent label={'Show word'} value={wordVisible} />}
       ></Menu.Item>
       <Menu.Item
-        onPress={() => toggleVisibleState({ key: "translation" })}
-        title={
-          <SwitchComponent
-            label={"Show translation"}
-            value={translationVisible}
-          />
-        }
+        onPress={() => toggleVisibleState({ key: 'translation' })}
+        title={<SwitchComponent label={'Show translation'} value={translationVisible} />}
       />
       {isMyTopic ? (
         <Menu.Item
           leadingIcon="share-variant"
           onPress={isShared ? undefined : onShare}
           disabled={isShared}
-          title={isShared ? "Shared" : "Share topic"}
+          title={isShared ? 'Shared' : 'Share topic'}
         />
       ) : null}
     </View>

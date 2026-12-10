@@ -1,10 +1,13 @@
-import { ParamListBase, useNavigation } from "@react-navigation/native";
-import { useLayoutEffect } from "react";
-import { NativeStackNavigationProp, NativeStackNavigationOptions } from "@react-navigation/native-stack";
+import { ParamListBase, useNavigation } from '@react-navigation/native';
+import { useLayoutEffect } from 'react';
+import {
+  NativeStackNavigationProp,
+  NativeStackNavigationOptions,
+} from '@react-navigation/native-stack';
 
 type HeaderOptions = Pick<
   NativeStackNavigationOptions,
-  "headerTitle" | "headerRight" | "headerLeft"
+  'headerTitle' | 'headerRight' | 'headerLeft'
 >;
 
 type IProps = {

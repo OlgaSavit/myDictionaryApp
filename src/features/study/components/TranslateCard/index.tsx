@@ -1,10 +1,10 @@
-import { useState } from "react";
-import { Animated, TouchableOpacity, View } from "react-native";
-import { Button, Card, Icon, Text, useTheme } from "react-native-paper";
-import { WordItemType } from "@/features/topics/types";
-import { getStyles } from "./styles";
+import { useState } from 'react';
+import { Animated, TouchableOpacity, View } from 'react-native';
+import { Button, Card, Icon, Text, useTheme } from 'react-native-paper';
+import { WordItemType } from '@/features/topics/types';
+import { getStyles } from './styles';
 
-type CheckState = "idle" | "correct" | "wrong";
+type CheckState = 'idle' | 'correct' | 'wrong';
 
 type Props = {
   word: WordItemType;
@@ -17,17 +17,17 @@ export const TranslateCard = ({ word, options, onCheck, animatedStyle }: Props) 
   const theme = useTheme();
   const styles = getStyles(theme);
   const [selected, setSelected] = useState<string | null>(null);
-  const [checkState, setCheckState] = useState<CheckState>("idle");
+  const [checkState, setCheckState] = useState<CheckState>('idle');
 
   const handleCheck = () => {
     if (selected === null) return;
     const correct = selected === word.wordTranslate;
-    setCheckState(correct ? "correct" : "wrong");
+    setCheckState(correct ? 'correct' : 'wrong');
     onCheck(correct);
   };
 
   const getOptionStyle = (option: string) => {
-    if (checkState === "idle") {
+    if (checkState === 'idle') {
       return selected === option ? styles.optionSelected : null;
     }
     if (option === word.wordTranslate) return styles.optionCorrect;
@@ -36,9 +36,9 @@ export const TranslateCard = ({ word, options, onCheck, animatedStyle }: Props) 
   };
 
   const getOptionIcon = (option: string): string | null => {
-    if (checkState === "idle") return null;
-    if (option === word.wordTranslate) return "check-circle-outline";
-    if (option === selected) return "close-circle-outline";
+    if (checkState === 'idle') return null;
+    if (option === word.wordTranslate) return 'check-circle-outline';
+    if (option === selected) return 'close-circle-outline';
     return null;
   };
 
@@ -67,23 +67,19 @@ export const TranslateCard = ({ word, options, onCheck, animatedStyle }: Props) 
                   key={option}
                   style={[styles.option, getOptionStyle(option)]}
                   onPress={() => {
-                    if (checkState !== "idle") return;
+                    if (checkState !== 'idle') return;
                     setSelected(option);
                   }}
                   accessibilityRole="radio"
                   accessibilityLabel={option}
                   accessibilityState={{ checked: selected === option }}
-                  disabled={checkState !== "idle"}
+                  disabled={checkState !== 'idle'}
                 >
                   <Text variant="bodyLarge" style={styles.optionText}>
                     {option}
                   </Text>
                   {icon ? (
-                    <Icon
-                      source={icon}
-                      size={20}
-                      color={getOptionIconColor(option)}
-                    />
+                    <Icon source={icon} size={20} color={getOptionIconColor(option)} />
                   ) : null}
                 </TouchableOpacity>
               );
@@ -93,7 +89,7 @@ export const TranslateCard = ({ word, options, onCheck, animatedStyle }: Props) 
           <Button
             mode="contained"
             style={styles.checkButton}
-            disabled={selected === null || checkState !== "idle"}
+            disabled={selected === null || checkState !== 'idle'}
             onPress={handleCheck}
           >
             Check
@@ -101,9 +97,7 @@ export const TranslateCard = ({ word, options, onCheck, animatedStyle }: Props) 
         </Card.Content>
       </Card>
 
-      {animatedStyle ? (
-        <Animated.View style={[styles.feedbackOverlay, animatedStyle]} />
-      ) : null}
+      {animatedStyle ? <Animated.View style={[styles.feedbackOverlay, animatedStyle]} /> : null}
     </View>
   );
 };

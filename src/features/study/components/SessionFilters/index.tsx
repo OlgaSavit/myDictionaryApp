@@ -1,9 +1,8 @@
-import { useState } from "react";
-import { TouchableOpacity, View } from "react-native";
-import { Icon, IconButton, Menu, Text, useTheme } from "react-native-paper";
-import { CHANGEABLE_STATUSES } from "@/constants/status";
-import { StatusFilter } from "../../types";
-import { getStyles } from "./styles";
+import { useState } from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import { Icon, IconButton, Menu, Text, useTheme } from 'react-native-paper';
+import { StatusFilter } from '../../types';
+import { getStyles } from './styles';
 
 type FilterOption = {
   value: StatusFilter;
@@ -11,15 +10,15 @@ type FilterOption = {
 };
 
 const FILTER_OPTIONS: FilterOption[] = [
-  { value: "all",       label: "All"       },
-  { value: "new",       label: "New"       },
-  { value: "translate", label: "Translate" },
-  { value: "write",     label: "Write"     },
-  { value: "done",      label: "Done"      },
+  { value: 'all', label: 'All' },
+  { value: 'new', label: 'New' },
+  { value: 'translate', label: 'Translate' },
+  { value: 'write', label: 'Write' },
+  { value: 'done', label: 'Done' },
 ];
 
 const FILTER_LABELS: Record<StatusFilter, string> = Object.fromEntries(
-  FILTER_OPTIONS.map((o) => [o.value, o.label])
+  FILTER_OPTIONS.map((o) => [o.value, o.label]),
 ) as Record<StatusFilter, string>;
 
 type Props = {
@@ -63,7 +62,7 @@ export const SessionFilters = ({
           <Menu.Item
             key={option.value}
             title={option.label}
-            trailingIcon={statusFilter === option.value ? "check" : undefined}
+            trailingIcon={statusFilter === option.value ? 'check' : undefined}
             onPress={() => {
               onStatusChange(option.value);
               setMenuVisible(false);
@@ -73,7 +72,7 @@ export const SessionFilters = ({
       </Menu>
 
       <IconButton
-        icon={favoritesOnly ? "heart" : "heart-outline"}
+        icon={favoritesOnly ? 'heart' : 'heart-outline'}
         iconColor={favoritesOnly ? theme.colors.error : theme.colors.onSurfaceVariant}
         onPress={onToggleFavorites}
         accessibilityRole="button"

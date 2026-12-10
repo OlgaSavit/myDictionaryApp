@@ -1,5 +1,5 @@
-import { StyleSheet } from "react-native";
-import { MD3Theme } from "react-native-paper";
+import { StyleSheet } from 'react-native';
+import { MD3Theme } from 'react-native-paper';
 
 export const getStyles = (theme: MD3Theme) =>
   StyleSheet.create({
@@ -14,18 +14,18 @@ export const getStyles = (theme: MD3Theme) =>
       paddingRight: 16,
     },
     topRow: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-between",
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
     },
     statusRow: {
-      flexDirection: "row",
-      alignItems: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
       gap: 6,
       paddingHorizontal: 8,
       paddingVertical: 2,
       borderRadius: 6,
-      overflow: "hidden",
+      overflow: 'hidden',
     },
     statusDot: {
       width: 8,
@@ -36,30 +36,30 @@ export const getStyles = (theme: MD3Theme) =>
       color: theme.colors.onSurfaceVariant,
     },
     topActions: {
-      flexDirection: "row",
-      alignItems: "center",
+      flexDirection: 'row',
+      alignItems: 'center',
       marginRight: -8,
     },
     bodyRow: {
-      flexDirection: "row",
-      alignItems: "flex-end",
+      flexDirection: 'row',
+      alignItems: 'flex-end',
       marginTop: 4,
     },
     textBlock: {
       flex: 1,
     },
     wordRowWrapper: {
-      position: "relative",
-      overflow: "hidden",
+      position: 'relative',
+      overflow: 'hidden',
       borderRadius: 4,
-      alignSelf: "flex-start",
-      flexDirection: "row",
-      alignItems: "baseline",
-      flexWrap: "wrap",
+      alignSelf: 'flex-start',
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      flexWrap: 'wrap',
       gap: 6,
     },
     wordBlurOverlay: {
-      position: "absolute",
+      position: 'absolute',
       top: 0,
       left: 0,
       right: 0,
@@ -68,21 +68,21 @@ export const getStyles = (theme: MD3Theme) =>
     statusIconWrapper: {
       width: 24,
       height: 24,
-      alignItems: "center",
-      justifyContent: "center",
+      alignItems: 'center',
+      justifyContent: 'center',
     },
     wordRow: {},
     wordText: {
-      fontWeight: "700",
+      fontWeight: '700',
     },
     phoneticText: {
       color: theme.colors.outline,
     },
     translateWrapper: {
-      position: "relative",
-      overflow: "hidden",
+      position: 'relative',
+      overflow: 'hidden',
       borderRadius: 4,
-      alignSelf: "flex-start",
+      alignSelf: 'flex-start',
       marginTop: 2,
     },
     translateText: {

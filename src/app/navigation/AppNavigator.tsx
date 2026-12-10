@@ -1,10 +1,10 @@
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import ProfileScreen from "@/screens/Profile";
-import TabsNavigator from "@/app/navigation/BottomTabs";
-import HeaderPanel from "@/components/ui/layout/HeaderPanel";
-import { APP_ROUTER_PATH, ROUTE_TITLES } from "@/constants/router";
-import { RootStackParamList } from "@/types/navigation";
-import { StudyScreen } from "@/screens/study/StudyScreen/StudyScreen";
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import ProfileScreen from '@/screens/Profile';
+import TabsNavigator from '@/app/navigation/BottomTabs';
+import HeaderPanel from '@/components/ui/layout/HeaderPanel';
+import { APP_ROUTER_PATH, ROUTE_TITLES } from '@/constants/router';
+import { RootStackParamList } from '@/types/navigation';
+import { StudyScreen } from '@/screens/study/StudyScreen/StudyScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -14,12 +14,7 @@ export default function AppNavigator() {
       screenOptions={{
         header: ({ options, route, back, navigation }) => {
           return (
-            <HeaderPanel
-              options={options}
-              route={route}
-              back={back}
-              navigation={navigation}
-            />
+            <HeaderPanel options={options} route={route} back={back} navigation={navigation} />
           );
         },
       }}

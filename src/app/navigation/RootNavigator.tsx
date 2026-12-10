@@ -1,16 +1,10 @@
-import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import AppNavigator from "./AppNavigator";
-import AuthNavigator from "./AuthNavigator";
-import { useAuthStore } from "@/store/auth/store";
-import { useTheme } from "react-native-paper";
+import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import AppNavigator from './AppNavigator';
+import AuthNavigator from './AuthNavigator';
+import { useAuthStore } from '@/store/auth/store';
+import { useTheme } from 'react-native-paper';
 
-
-const Stack = createNativeStackNavigator();
-
-
-
-export default function RootNavigator( ) {
+export default function RootNavigator() {
   const token = useAuthStore((state) => state.token);
   const theme = useTheme();
   const isAuth = !!token;
@@ -31,7 +25,7 @@ export default function RootNavigator( ) {
 
   return (
     <NavigationContainer theme={navigationTheme}>
-      {isAuth ? <AppNavigator  /> : <AuthNavigator />}
+      {isAuth ? <AppNavigator /> : <AuthNavigator />}
     </NavigationContainer>
   );
 }

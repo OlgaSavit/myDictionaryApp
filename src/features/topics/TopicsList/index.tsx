@@ -1,9 +1,9 @@
-import { TopicItem } from "@/features/topics/types";
-import { useTopicDelete } from "@/features/topics/hooks/useTopicDelete";
-import { TopicsListView } from "@/features/topics/TopicsListView";
-import { useTopicPin } from "@/features/topics/hooks/useTopicPin";
-import { useTopics } from "@/features/topics/hooks/useTopics";
-import { isTopicPinned } from "@/features/topics/utils";
+import { TopicItem } from '@/features/topics/types';
+import { useTopicDelete } from '@/features/topics/hooks/useTopicDelete';
+import { TopicsListView } from '@/features/topics/TopicsListView';
+import { useTopicPin } from '@/features/topics/hooks/useTopicPin';
+import { useTopics } from '@/features/topics/hooks/useTopics';
+import { isTopicPinned } from '@/features/topics/utils';
 
 type TopicsLayoutProps = {
   onlyMy: boolean;
@@ -11,8 +11,7 @@ type TopicsLayoutProps = {
 };
 
 export const TopicsList = ({ onlyMy, onEdit }: TopicsLayoutProps) => {
-  const { topics, isLoading, isLoadingMore, error, loadMore, refresh } =
-    useTopics({ onlyMy });
+  const { topics, isLoading, isLoadingMore, error, loadMore, refresh } = useTopics({ onlyMy });
   const { toggleTopicPin, isTopicPinPending } = useTopicPin();
   const { deleteTopic, isTopicDeletePending } = useTopicDelete();
 

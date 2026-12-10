@@ -1,7 +1,7 @@
-import { useCallback, useState } from "react";
-import { deleteTopicRequest } from "@/api/requests/topic";
-import { TopicItem } from "@/features/topics/types";
-import { useTopicStore } from "@/store/topic/store";
+import { useCallback, useState } from 'react';
+import { deleteTopicRequest } from '@/api/requests/topic';
+import { TopicItem } from '@/features/topics/types';
+import { useTopicStore } from '@/store/topic/store';
 
 export const useTopicDelete = () => {
   const addDeletedTopicId = useTopicStore((state) => state.addDeletedTopicId);
@@ -16,7 +16,7 @@ export const useTopicDelete = () => {
       }
 
       setPendingTopicIds((current) =>
-        current.includes(topic.id) ? current : [...current, topic.id]
+        current.includes(topic.id) ? current : [...current, topic.id],
       );
 
       try {
@@ -28,16 +28,16 @@ export const useTopicDelete = () => {
         }
       } finally {
         setPendingTopicIds((current) =>
-          current.filter((pendingTopicId) => pendingTopicId !== topic.id)
+          current.filter((pendingTopicId) => pendingTopicId !== topic.id),
         );
       }
     },
-    [addDeletedTopicId, editedTopic?.id, setEditedTopic]
+    [addDeletedTopicId, editedTopic?.id, setEditedTopic],
   );
 
   const isTopicDeletePending = useCallback(
     (topicId: string | number) => pendingTopicIds.includes(topicId),
-    [pendingTopicIds]
+    [pendingTopicIds],
   );
 
   return {

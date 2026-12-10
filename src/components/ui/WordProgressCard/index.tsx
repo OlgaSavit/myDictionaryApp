@@ -1,7 +1,7 @@
-import {   Card, Text } from "react-native-paper";
-import { View } from "react-native";
-import { PROGRESS_COLORS } from "@/constants/colors";
-import { PROGRESS_STATUS } from "@/constants/status";
+import { Card, Text } from 'react-native-paper';
+import { View } from 'react-native';
+import { PROGRESS_COLORS } from '@/constants/colors';
+import { PROGRESS_STATUS } from '@/constants/status';
 type IProps = {
   username: string;
   wordsDone?: number;
@@ -11,7 +11,7 @@ type IProps = {
   testedWords?: number;
 };
 export const WordProgressCard = ({
-  username = "Olga",
+  username = 'Olga',
   wordsDone,
   wordsTranslate,
   wordsWrite,
@@ -20,27 +20,27 @@ export const WordProgressCard = ({
 }: IProps) => {
   const statsInfo = [
     {
-      label: "Words Total ",
+      label: 'Words Total ',
       status: PROGRESS_STATUS.TOTAL,
       value: topicWords ?? 0,
     },
     {
-      label: "Words Tested",
+      label: 'Words Tested',
       status: PROGRESS_STATUS.TESTED,
-      value: testedWords??0,
+      value: testedWords ?? 0,
     },
     {
-      label: "Words Done",
+      label: 'Words Done',
       status: PROGRESS_STATUS.DONE,
       value: wordsDone ?? 0,
     },
     {
-      label: "Words Translate",
+      label: 'Words Translate',
       status: PROGRESS_STATUS.TRANSLATE,
       value: wordsTranslate ?? 0,
     },
     {
-      label: "Words Write",
+      label: 'Words Write',
       status: PROGRESS_STATUS.WRITE,
       value: wordsWrite ?? 0,
     },
@@ -49,26 +49,23 @@ export const WordProgressCard = ({
     <Card>
       <Card.Content>
         <Text variant="titleLarge">
-          Your progress,<Text style={{ fontWeight: "600" }}>{username}</Text>
+          Your progress,<Text style={{ fontWeight: '600' }}>{username}</Text>
         </Text>
         <View
           style={{
-            display: "flex",
-            flexDirection: "column",
+            display: 'flex',
+            flexDirection: 'column',
             gap: 8,
             marginTop: 16,
           }}
         >
           {statsInfo?.map((item, index) => (
-            <View
-              key={index}
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
-            >
-              <Text style={{ fontWeight: "600" }}>{item.label}:</Text>
+            <View key={index} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text style={{ fontWeight: '600' }}>{item.label}:</Text>
               <Text
                 style={{
                   color: PROGRESS_COLORS[item.status],
-                  fontWeight: "600",
+                  fontWeight: '600',
                 }}
               >
                 {item.value}

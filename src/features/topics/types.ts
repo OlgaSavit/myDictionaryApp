@@ -28,18 +28,18 @@
 //   words?: unknown[];
 //   [key: string]: unknown;
 // };
-export type SharesItem={
-  approve:boolean;
-  createdAt:string;
-  id:number;
-  langDirect:string;
-  owner:string;
-  shareFor?:string;
-  shareType:string;
-  title:string;
-  topicId:number;
-  updatedAt:string;
-}
+export type SharesItem = {
+  approve: boolean;
+  createdAt: string;
+  id: number;
+  langDirect: string;
+  owner: string;
+  shareFor?: string;
+  shareType: string;
+  title: string;
+  topicId: number;
+  updatedAt: string;
+};
 export type WordItemType = {
   createdAt: string;
   emoji: string | null;
@@ -109,4 +109,4 @@ export type NormalizedTopicsResponse = {
 };
 export type TopicApiResponse = {
   data: TopicItem;
-}
+};

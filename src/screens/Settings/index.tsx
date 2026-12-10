@@ -1,12 +1,12 @@
-import { useState } from "react";
-import { View } from "react-native";
-import ScreenLayout from "@/components/ui/layout/ScreenLayout";
-import { Text, Switch, Divider, Button, Dialog, Portal } from "react-native-paper";
-import { useUIStore } from "@/store/ui/store";
-import WrapperHorizontal from "@/components/ui/layout/WrapperHorizontal";
-import { useAuthStore } from "@/store/auth/store";
+import { useState } from 'react';
+import { View } from 'react-native';
+import ScreenLayout from '@/components/ui/layout/ScreenLayout';
+import { Text, Switch, Divider, Button, Dialog, Portal } from 'react-native-paper';
+import { useUIStore } from '@/store/ui/store';
+import WrapperHorizontal from '@/components/ui/layout/WrapperHorizontal';
+import { useAuthStore } from '@/store/auth/store';
 
-const SettingsScreen=()=>{
+const SettingsScreen = () => {
   const themeMode = useUIStore((s) => s.themeMode);
   const toggleTheme = useUIStore((s) => s.toggleTheme);
   const clearToken = useAuthStore((s) => s.clearToken);
@@ -25,15 +25,15 @@ const SettingsScreen=()=>{
         <View>
           <View
             style={{
-              flexDirection: "row",
-              alignItems: "center",
-              justifyContent:'space-between',
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'space-between',
               gap: 16,
               paddingVertical: 16,
             }}
           >
-            <Text variant={"titleMedium"}>Dark theme</Text>
-            <Switch value={themeMode === "dark"} onValueChange={toggleTheme} />
+            <Text variant={'titleMedium'}>Dark theme</Text>
+            <Switch value={themeMode === 'dark'} onValueChange={toggleTheme} />
           </View>
           <Divider />
           <Button
@@ -61,5 +61,5 @@ const SettingsScreen=()=>{
       </Portal>
     </ScreenLayout>
   );
-}
+};
 export default SettingsScreen;
