@@ -9,14 +9,16 @@ export type WordPayload = {
   version?: number;
   emoji?: string;
   topicIds: number[];
-  withVoice?: boolean;
 };
 
 export const createWordRequest = (payload: WordPayload) =>
-  http.post("/dictionary/words", { langDirect: "en-uk", ...payload });
+  http.post<WordPayload, { data: { id: number } }>("/dictionary/words", { langDirect: "en-uk", ...payload });
 
 export const updateWordRequest = (wordId: number, payload: WordPayload) =>
   http.put(`/dictionary/words/${wordId}`, { langDirect: "en-uk", ...payload });
+
+export const generateWordVoiceRequest = (wordId: number) =>
+  http.put(`/dictionary/words/${wordId}/voice`);
 
 export const translateWordRequest = (
   text: string

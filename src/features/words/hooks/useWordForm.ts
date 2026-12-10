@@ -3,6 +3,7 @@ import { yupResolver } from "@hookform/resolvers/yup";
 import {
   attachWordRequest,
   createWordRequest,
+  generateWordVoiceRequest,
   updateWordRequest,
   WordPayload,
 } from "@/api/requests/words";
@@ -43,7 +44,6 @@ const normalizePayload = (data: WordFormValues, topicId: number): WordPayload =>
   version: data.version ?? undefined,
   emoji: data.emoji?.trim() || undefined,
   topicIds: [topicId],
-  withVoice: data.withVoice ?? true,
 });
 
 export const useWordForm = (options: UseWordFormOptions) => {
@@ -73,8 +73,14 @@ export const useWordForm = (options: UseWordFormOptions) => {
 
       if (options?.word?.id != null) {
         await updateWordRequest(options.word.id, payload);
+        if (data.withVoice) {
+          await generateWordVoiceRequest(options.word.id);
+        }
       } else {
-        await createWordRequest(payload);
+        const created = await createWordRequest(payload);
+        if (data.withVoice) {
+          await generateWordVoiceRequest(created.data.id);
+        }
       }
 
       bumpCurrentTopicRefreshVersion();
