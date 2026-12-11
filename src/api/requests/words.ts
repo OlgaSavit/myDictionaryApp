@@ -9,7 +9,6 @@ export type WordPayload = {
   version?: number;
   emoji?: string;
   topicIds: number[];
-  withVoice?: boolean;
 };
 
 export const createWordRequest = (payload: WordPayload) =>
@@ -33,3 +32,5 @@ export const attachWordRequest = (wordId: number, topicId: number) =>
   http.post(`/dictionary/words/${wordId}/attach`, { topicId });
 
 export const deleteWordRequest = (wordId: number) => http.delete(`/dictionary/words/${wordId}`);
+export const generateWordVoiceRequest = (wordId: number) =>
+  http.put(`/dictionary/words/${wordId}/voice`);
