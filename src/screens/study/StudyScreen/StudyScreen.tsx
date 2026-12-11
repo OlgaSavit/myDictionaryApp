@@ -1,11 +1,11 @@
-import { useMemo, useState,useEffect } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { PanResponder, ScrollView, View } from 'react-native';
 import { IconButton, useTheme } from 'react-native-paper';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { APP_ROUTER_PATH } from '@/constants/router';
 import { RootStackParamList } from '@/types/navigation';
 import { useCurrentTopic } from '@/features/topics/hooks/useCurrentTopic';
-import { useTopicStore } from "@/store/topic/store";
+import { useTopicStore } from '@/store/topic/store';
 import { useCustomHeader } from '@/hooks/useCustomHeader';
 import { useStudySession } from '@/features/study/hooks/useStudySession';
 import { useResultFeedback } from '@/features/study/hooks/useResultFeedback';
@@ -28,7 +28,7 @@ export const StudyScreen = ({ route, navigation }: Props) => {
   useCustomHeader({ title: topicTitle ?? 'Study' });
 
   const bumpCurrentTopicRefreshVersion = useTopicStore(
-    (state) => state.bumpCurrentTopicRefreshVersion
+    (state) => state.bumpCurrentTopicRefreshVersion,
   );
 
   useEffect(() => {
